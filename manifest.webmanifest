@@ -1,0 +1,21 @@
+{
+  "name": "صحبة — تقرّبنا إلى الله",
+  "short_name": "صحبة",
+  "description": "صحبة تقرّبنا إلى الله. تذكير بالصلاة برفق، للأسرة كلها. مجاني بلا إعلانات ولا حسابات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?src=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0F6B3F",
+  "theme_color": "#0F6B3F",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
