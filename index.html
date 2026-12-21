@@ -10357,6 +10357,7 @@ const FAM_PN = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', mag
 let F = store.get('qurra.fam', null) || { role: '' };
 F.wh = F.wh || {};
 let famMsg = '', famInv = null, famJoinOn = false, famOpenCid = '', famKidV = '', famConfirm = '', famBusy = false, famTimer = 0;
+let famReqOn = false, famReq = null, famReqTimer = 0, famRPend = null, famRManual = false, famScanMode = 'inv';
 let famPend = null, famScanOn = false, famScanStream = null, famScanTimer = 0, famScanBusy = false, famScanLast = '';
 const famSave = () => store.set('qurra.fam', F);
 const famBase = () => window.QURRA_FAM_API || FAM_API;
@@ -10372,7 +10373,7 @@ async function famCall(path, body) {
 function famUnlink(why) { const was = F.role; F = { role: '', wh: {} }; famSave(); famInv = null; famConfirm = ''; if (why) toast(why); if (famPageOn() && was) renderApp(); }
 const famCodeFrom = (t) => { const s = String(t || '').trim(); const tail = s.indexOf('/') >= 0 ? s.slice(s.lastIndexOf('/') + 1) : s; return tail.toUpperCase().replace(/[^A-Z2-9]/g, ''); };
 const famGroups = (c) => (c.match(/.{1,4}/g) || []).join('-');
-const FAM_ERR = { name: 'اكتب اسمك أولًا.', used: 'هذا الكود استُعمل من قبل. اطلب كودًا جديدًا من وليّ الأمر.', expired: 'انتهت صلاحية الكود. اطلب كودًا جديدًا.', code: 'الكود غير صحيح.', net: 'تعذّر الاتصال. تأكد من الإنترنت.' };
+const FAM_ERR = { name: 'اكتب اسمك أولًا.', used: 'هذا الكود استُعمل من قبل. اطلب كودًا جديدًا من وليّ الأمر.', expired: 'انتهت صلاحية الكود. اطلب كودًا جديدًا.', code: 'الكود غير صحيح.', net: 'تعذّر الاتصال. تأكد من الإنترنت.', full: 'وصلتَ للحد الأقصى من الأعضاء.', th: 'تعذّر إنشاء الرمز على هذا الجهاز.' };
 /* معاينة الدعوة قبل الانضمام: يرى المدعوّ اسم الأسرة التي سينضم إليها ويؤكد، فلا يحدث ربط بالخطأ */
 async function famPeek(code) {
   famJoinOn = true; famPend = null; famMsg = 'جارٍ التحقق من الدعوة…'; renderApp();
@@ -10403,6 +10404,65 @@ function famTileHTML() {
   const sub = F.role === 'p' ? (F.view && F.view.kids ? (F.view.kids.length ? ar(F.view.kids.length) + ' من الأبناء · افتح البطاقات' : 'أضف ابنك الأول') : 'افتح بطاقات الأبناء') : F.role === 'c' ? 'هاتفك مرتبط بأسرتك ✓' : 'اربط أولادك بهدوء، أو اربط هاتفك بأسرتك';
   return '<button class="qg qgw" data-act="hgo" data-v="fam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.4c3 0 5.5 2 5.5 5.2"/></svg><span><b>متابعة الأسرة</b><small>' + esc(sub) + '</small></span></button>';
 }
+/* ---- ربط يبدؤه الابن (تحديث 150): الابن يعرض رمزًا (QR) على لابتوبه أو هاتفه، ووليّ الأمر يمسحه من هاتفه ويؤكد.
+   مفتاح الابن يولّده جهازه بنفسه ولا يخرج منه؛ الخادم لا يعرف إلا هاشه، فلا يُسلَّم للابن أي سرّ عبر الشبكة. ---- */
+const famB64 = (u8) => btoa(String.fromCharCode.apply(null, Array.from(u8))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const famCryptoOk = () => !!(window.crypto && crypto.subtle && crypto.getRandomValues);
+async function famSha(s) { return famB64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))); }
+function famReqStop() { clearInterval(famReqTimer); famReqTimer = 0; }
+function famReqClose() { famReqStop(); famReq = null; famReqOn = false; famMsg = ''; }
+async function famReqNew() {
+  const name = ((($('#famReqName') || {}).value) || '').trim().slice(0, 30);
+  if (!name) { famMsg = 'اكتب اسمك أولًا.'; renderApp(); return; }
+  if (!famCryptoOk()) { famMsg = 'هذا المتصفح لا يدعم إنشاء الرمز. استعمل رابط الدعوة من وليّ الأمر بدلًا من ذلك.'; renderApp(); return; }
+  famMsg = 'جارٍ إنشاء الرمز…'; renderApp();
+  let tok, th; try { tok = famB64(crypto.getRandomValues(new Uint8Array(24))); th = await famSha(tok); } catch (e) { famMsg = FAM_ERR.th; renderApp(); return; }
+  const r = await famCall('/api/reqnew', { name, th });
+  if (r.j && r.j.ok) { famReq = { code: r.j.code, tok, th, name, exp: r.j.exp }; famMsg = ''; famReqStop(); famReqTimer = setInterval(famReqPoll, 2500); }
+  else famMsg = r.st === 429 ? 'محاولات كثيرة اليوم. جرّب غدًا.' : (FAM_ERR[(r.j && r.j.err) || 'net'] || 'تعذّر إنشاء الرمز.');
+  renderApp();
+}
+async function famReqPoll() {
+  if (!famReq || F.role) { famReqStop(); return; }
+  const r = await famCall('/api/reqpoll', { code: famReq.code, th: famReq.th });
+  if (!famReq) return;
+  if (r.j && r.j.ok && r.j.st === 'ok') {
+    F = { role: 'c', fid: r.j.fid, tok: famReq.tok, cid: r.j.cid, name: r.j.name || famReq.name, fl: r.j.fl || '', wh: {} }; famSave();
+    famReqClose(); famJoinOn = false; famPend = null; famPush(true); toast('تم ربط هذا الجهاز بأسرتك ✓'); if (famPageOn()) renderApp(); return;
+  }
+  if (r.j && r.j.err === 'expired') { famReqClose(); famMsg = 'انتهت صلاحية الرمز. أنشئ رمزًا جديدًا.'; famReqOn = true; if (famPageOn()) renderApp(); return; }
+  if (Date.now() > famReq.exp + 60000) { famReqClose(); famMsg = 'انتهت صلاحية الرمز. أنشئ رمزًا جديدًا.'; famReqOn = true; if (famPageOn()) renderApp(); }
+}
+/* جهة وليّ الأمر: معاينة الطلب ثم التأكيد */
+async function famRPeek(code) {
+  famRPend = null; famRManual = true; famMsg = 'جارٍ التحقق من الرمز…'; renderApp();
+  const r = await famCall('/api/reqpeek', { code });
+  if (r.j && r.j.ok) { famRPend = { code, name: r.j.name || '' }; famMsg = ''; famRManual = false; } else famMsg = FAM_ERR[(r.j && r.j.err) || 'net'] || 'تعذّر التحقق من الرمز.';
+  renderApp();
+}
+async function famROk() {
+  if (!famRPend || famBusy) return; famMsg = 'جارٍ الربط…'; renderApp();
+  const r = await famCall('/api/reqok', { tok: F.tok, code: famRPend.code });
+  if (r.st === 401) { famUnlink('لم يعد هذا الهاتف مرتبطًا بالأسرة.'); return; }
+  if (r.j && r.j.ok) { const nm = famRPend.name; famRPend = null; famMsg = ''; toast('تم ربط ' + nm + ' بأسرتك ✓'); famFetch(); }
+  else { famMsg = FAM_ERR[(r.j && r.j.err) || 'net'] || 'تعذّر الربط.'; if (r.j && (r.j.err === 'used' || r.j.err === 'expired' || r.j.err === 'code')) famRPend = null; }
+  renderApp();
+}
+function famReqHTML() {
+  const msg = famMsg ? '<p class="hint">' + esc(famMsg) + '</p>' : '';
+  if (!famReq) return '<div class="sec"><h3>ربط هذا الجهاز بأسرتك</h3><p>اكتب اسمك، ثم يظهر لك رمز QR. وليّ الأمر يفتح «صحبة» على هاتفه ← متابعة الأسرة ← <b>ربط جهاز ابن بمسح رمزه</b> ويمسحه ويؤكد.</p><input id="famReqName" class="tin" maxlength="30" placeholder="اكتب اسمك كما يعرفك وليّ الأمر" autocomplete="off">' + msg + '<div class="btns"><button class="btn" data-act="famReqNew">اعرض الرمز</button><button class="btn ghost" data-act="famReqCancel">رجوع</button></div></div>';
+  const link = famBase() + '/r/' + famReq.code; let qr = ''; try { qr = qrSvg(link, 240); } catch (e) { /* تجاهل */ }
+  return '<div class="sec finv"><h3>أرِ هذا الرمز لوليّ الأمر</h3><p>على هاتف وليّ الأمر: «صحبة» ← متابعة الأسرة ← <b>ربط جهاز ابن بمسح رمزه</b>، ويوجّه الكاميرا إلى الرمز. ثم يضغط «تأكيد الربط».</p><div class="fqr">' + qr + '</div><div class="fcode" dir="ltr">' + famGroups(famReq.code) + '</div><p class="hint">بانتظار تأكيد وليّ الأمر… ينتهي الرمز بعد ١٥ دقيقة.</p><div class="btns"><button class="btn ghost" data-act="famReqCancel">إلغاء</button></div><p class="note">يبقى المفتاح السرّي على هذا الجهاز فقط. إن لم يكن وليّ الأمر أمامك فأرسل له رابط الرمز: ' + esc(link) + '</p></div>';
+}
+function famReqParentHTML() {
+  let h = '<div class="sec"><h3>ابنك أمامك على لابتوب أو هاتف؟</h3><p>على جهازه: «صحبة» ← متابعة الأسرة ← «اعرض رمزًا لوليّ الأمر». ثم امسح رمزه من هنا.</p>';
+  if (famRPend) h += '<div class="fconf"><p>هل تريد ربط جهاز <b>' + esc(famRPend.name || 'ابن') + '</b> بأسرتك؟ سترى هنا صلواته الخمس ووِرده وصيامه فقط.</p><div class="btns"><button class="btn" data-act="famROk">تأكيد الربط</button><button class="btn ghost" data-act="famRNo">ليس ابني · إلغاء</button></div></div>';
+  else {
+    h += '<div class="btns"><button class="btn" data-act="famReqScan">ربط جهاز ابن بمسح رمزه</button><button class="btn ghost" data-act="famRManual">أكتب الكود بدل المسح</button></div>';
+    if (famRManual) h += '<input id="famRCode" class="tin" dir="ltr" placeholder="الصق رابط الرمز أو كوده هنا" autocomplete="off"><div class="btns"><button class="btn ghost" data-act="famRCodeGo">متابعة بالكود</button></div>';
+  }
+  return h + '</div>';
+}
 /* ---- مسح رمز الدعوة بكاميرا التطبيق ---- */
 function famScanClose() {
   famScanOn = false; clearInterval(famScanTimer); famScanTimer = 0;
@@ -10421,17 +10481,23 @@ async function famScanTick(video, cv, cx, bd) {
     if (!txt) { const d = cx.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h); for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; txt = qrReadGray(g, w, h); }
     if (txt && famScanOn) {
       const code = famCodeFrom(txt);
+      if (famScanMode === 'req') {
+        if (code.length === 16 && /(\/r\/|^[A-Za-z2-9\s-]{16,24}$)/.test(txt)) { famScanClose(); famRPeek(code); return; }
+        if (txt !== famScanLast) { famScanLast = txt; const m = document.getElementById('fsmsg'); if (m) m.textContent = /\/j\/|join\//.test(txt) ? 'هذا رمز دعوة وليس طلب ربط من جهاز ابنك.' : 'هذا رمز آخر وليس رمز ربط من صحبة. وجّه الكاميرا إلى الرمز على جهاز ابنك.'; }
+        return;
+      }
       if (code.length === 16 && /(\/j\/|join\/|^[A-Za-z2-9\s-]{16,24}$)/.test(txt)) { famScanClose(); famPeek(code); return; }
-      if (txt !== famScanLast) { famScanLast = txt; const m = document.getElementById('fsmsg'); if (m) m.textContent = 'هذا رمز آخر وليس دعوة من صحبة. وجّه الكاميرا إلى رمز الدعوة.'; }
+      if (txt !== famScanLast) { famScanLast = txt; const m = document.getElementById('fsmsg'); if (m) m.textContent = /\/r\//.test(txt) ? 'هذا طلب ربط من جهاز ابنك. أرِه لوليّ الأمر ليمسحه من هاتفه.' : 'هذا رمز آخر وليس دعوة من صحبة. وجّه الكاميرا إلى رمز الدعوة.'; }
     }
   } catch (e) { /* تجاهل */ } finally { famScanBusy = false; }
 }
-async function famScanOpen() {
+async function famScanOpen(mode) {
   if (famScanOn) return;
-  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { famJoinOn = true; famMsg = 'الكاميرا غير متاحة هنا. الصق الرابط أو الكود.'; renderApp(); return; }
+  famScanMode = mode === 'req' ? 'req' : 'inv';
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { if (famScanMode === 'req') { famRManual = true; famMsg = 'الكاميرا غير متاحة هنا. الصق رابط الرمز أو كوده.'; } else { famJoinOn = true; famMsg = 'الكاميرا غير متاحة هنا. الصق الرابط أو الكود.'; } renderApp(); return; }
   famScanOn = true; famScanLast = '';
   const el = document.createElement('div'); el.id = 'famScan'; el.className = 'fscan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'مسح رمز دعوة الأسرة');
-  el.innerHTML = '<video playsinline muted autoplay></video><div class="fsframe" aria-hidden="true"></div><div class="fsbar"><p id="fsmsg">وجّه الكاميرا إلى رمز الدعوة على هاتف وليّ الأمر</p><div class="btns"><button class="btn ghost" data-act="famScanManual">أدخل الكود بدل المسح</button><button class="btn" data-act="famScanClose">إلغاء</button></div></div>';
+  el.innerHTML = '<video playsinline muted autoplay></video><div class="fsframe" aria-hidden="true"></div><div class="fsbar"><p id="fsmsg">' + (famScanMode === 'req' ? 'وجّه الكاميرا إلى الرمز الظاهر على جهاز ابنك' : 'وجّه الكاميرا إلى رمز الدعوة على هاتف وليّ الأمر') + '</p><div class="btns"><button class="btn ghost" data-act="famScanManual">أدخل الكود بدل المسح</button><button class="btn" data-act="famScanClose">إلغاء</button></div></div>';
   document.body.appendChild(el);
   const video = el.querySelector('video'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
   let bd = null; try { if (window.BarcodeDetector) bd = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { bd = null; }
@@ -10441,8 +10507,8 @@ async function famScanOpen() {
     famScanStream = st; video.srcObject = st; try { await video.play(); } catch (e) { /* تجاهل */ }
     famScanTimer = setInterval(() => famScanTick(video, cv, cx, bd), 230);
   } catch (e) {
-    famScanClose(); famJoinOn = true;
-    famMsg = e && /NotAllowed|Permission/i.test(e.name || '') ? 'لم تسمح للتطبيق باستعمال الكاميرا. اسمح له من إعدادات الهاتف، أو الصق الكود.' : 'تعذّر تشغيل الكاميرا. الصق الكود بدلًا من ذلك.';
+    famScanClose(); if (famScanMode === 'req') famRManual = true; else famJoinOn = true;
+    famMsg = e && /NotAllowed|Permission/i.test(e.name || '') ? 'لم تسمح للتطبيق باستعمال الكاميرا. اسمح له من إعدادات الجهاز، أو الصق الكود.' : 'تعذّر تشغيل الكاميرا. الصق الكود بدلًا من ذلك.';
     renderApp();
   }
 }
@@ -10547,6 +10613,7 @@ function famInvHTML() {
 function famParentHTML() {
   const V = F.view, kids = V ? V.kids : [];
   let h = (F.label ? '<p class="note">أسرتك: <b>' + esc(F.label) + '</b></p>' : '') + '<div class="btns"><button class="btn" data-act="famInvite" data-r="c">+ ضيف ابنًا أو ابنة</button><button class="btn ghost" data-act="famInvite" data-r="p">+ وليّ أمر ثانٍ (الأم)</button></div>';
+  h += famReqParentHTML();
   if (famMsg) h += '<p class="hint">' + esc(famMsg) + '</p>';
   if (famInv) h += famInvHTML();
   if (!V) h += '<p class="hint">جارٍ جلب البيانات… إن طال الأمر فتأكد من الإنترنت.</p>';
@@ -10563,6 +10630,7 @@ function famChildHTML() {
   return h;
 }
 function famChooseHTML() {
+  if (famReqOn) return famReqHTML();
   if (famJoinOn) {
     const msg = famMsg ? '<p class="hint">' + esc(famMsg) + '</p>' : '';
     if (famPend) {
@@ -10571,7 +10639,7 @@ function famChooseHTML() {
     }
     return '<div class="sec"><h3>الانضمام إلى أسرة</h3><p>امسح الرمز الذي يعرضه وليّ الأمر على هاتفه، أو الصق الرابط أو الكود الذي أرسله لك.</p><div class="btns"><button class="btn" data-act="famScanOpen">مسح رمز الدعوة بالكاميرا</button></div><input id="famCode" class="tin" dir="ltr" placeholder="الصق الرابط أو الكود هنا" autocomplete="off">' + msg + '<div class="btns"><button class="btn ghost" data-act="famCodeGo">متابعة بالكود</button><button class="btn ghost" data-act="famJoinBack">رجوع</button></div></div>';
   }
-  return '<div class="sec"><h3>تابع صلاة أولادك بهدوء</h3><p>وليّ الأمر ينشئ أسرة ثم يدعو كل ابن بالرمز أو برابط خاص يُستعمل مرة واحدة. تظهر عنده بطاقة لكل ابن: صلواته الخمس اليوم، ووِرده، وصيامه، وآخر ٧ أيام.</p><p>بلا حسابات ولا كلمات سر ولا موقع. يُرسَل فقط اسم الابن الذي كتبه بنفسه وحالة العبادات التي سجّلها.</p></div>' + (famMsg ? '<p class="hint">' + esc(famMsg) + '</p>' : '') + '<div class="sec"><h3>أنا وليّ أمر</h3><input id="famLabel" class="tin" maxlength="30" placeholder="اسم أسرتك (مثل: أسرة أبو سهيلة)" autocomplete="off"><div class="btns"><button class="btn" data-act="famCreate">إنشاء أسرة</button></div></div><div class="sec"><h3>أنا ابن أو ابنة، أو وليّ أمر ثانٍ</h3><div class="btns"><button class="btn" data-act="famScanOpen">مسح رمز الدعوة بالكاميرا</button><button class="btn ghost" data-act="famJoinOpen">لدي كود أو رابط دعوة</button></div></div>';
+  return '<div class="sec"><h3>تابع صلاة أولادك بهدوء</h3><p>وليّ الأمر ينشئ أسرة ثم يدعو كل ابن بالرمز أو برابط خاص يُستعمل مرة واحدة. تظهر عنده بطاقة لكل ابن: صلواته الخمس اليوم، ووِرده، وصيامه، وآخر ٧ أيام.</p><p>بلا حسابات ولا كلمات سر ولا موقع. يُرسَل فقط اسم الابن الذي كتبه بنفسه وحالة العبادات التي سجّلها.</p></div>' + (famMsg ? '<p class="hint">' + esc(famMsg) + '</p>' : '') + '<div class="sec"><h3>أنا وليّ أمر</h3><input id="famLabel" class="tin" maxlength="30" placeholder="اسم أسرتك (مثل: أسرة أبو سهيلة)" autocomplete="off"><div class="btns"><button class="btn" data-act="famCreate">إنشاء أسرة</button></div></div><div class="sec"><h3>أنا ابن أو ابنة، أو وليّ أمر ثانٍ</h3><div class="btns"><button class="btn" data-act="famScanOpen">مسح رمز الدعوة بالكاميرا</button><button class="btn ghost" data-act="famJoinOpen">لدي كود أو رابط دعوة</button></div><p class="note">ابنك يستعمل لابتوبًا؟ أسهل طريقة: على لابتوبه اضغط الزر التالي ليظهر رمز يمسحه وليّ الأمر من هاتفه.</p><div class="btns"><button class="btn ghost" data-act="famReqOpen">اعرض رمزًا لوليّ الأمر ليمسحه</button></div></div>';
 }
 function famHTML() {
   return '<div class="wrap fam">' + backBar('متابعة الأسرة', 'صلاة الأولاد بهدوء') + (F.role === 'p' ? famParentHTML() : F.role === 'c' ? famChildHTML() : famChooseHTML()) + '</div>';
@@ -10581,9 +10649,17 @@ async function famAct(a, d) {
     case 'famCreate': { const label = ((($('#famLabel') || {}).value) || '').trim().slice(0, 30); famMsg = 'جارٍ إنشاء الأسرة…'; renderApp(); const r = await famCall('/api/create', { name: label }); if (r.j && r.j.ok) { F = { role: 'p', fid: r.j.fid, tok: r.j.tok, label, wh: {}, view: { t: Date.now(), kids: [], parents: 1 }, vt: Date.now() }; famSave(); famMsg = ''; } else famMsg = r.st === 429 ? 'محاولات كثيرة اليوم. جرّب غدًا.' : 'تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول ثانية.'; renderApp(); return true; }
     case 'famJoinOpen': famJoinOn = true; famPend = null; famMsg = ''; renderApp(); return true;
     case 'famJoinBack': famJoinOn = false; famPend = null; famMsg = ''; renderApp(); return true;
-    case 'famScanOpen': famScanOpen(); return true;
+    case 'famScanOpen': famScanOpen('inv'); return true;
+    case 'famReqScan': famRManual = false; famScanOpen('req'); return true;
+    case 'famRManual': famRManual = !famRManual; famMsg = ''; renderApp(); return true;
+    case 'famRCodeGo': { const code = famCodeFrom(($('#famRCode') || {}).value); if (code.length !== 16) { famMsg = 'الكود غير مكتمل. الصق رابط الرمز كاملًا أو الكود (١٦ حرفًا).'; renderApp(); return true; } famRPeek(code); return true; }
+    case 'famROk': famROk(); return true;
+    case 'famRNo': famRPend = null; famMsg = ''; renderApp(); return true;
+    case 'famReqOpen': famReqOn = true; famReq = null; famMsg = ''; renderApp(); return true;
+    case 'famReqNew': famReqNew(); return true;
+    case 'famReqCancel': famReqClose(); renderApp(); return true;
     case 'famScanClose': famScanClose(); return true;
-    case 'famScanManual': famScanClose(); famJoinOn = true; famPend = null; famMsg = ''; renderApp(); return true;
+    case 'famScanManual': { const rq = famScanMode === 'req'; famScanClose(); famMsg = ''; if (rq) { famRManual = true; famRPend = null; } else { famJoinOn = true; famPend = null; } renderApp(); return true; }
     case 'famCodeGo': { const code = famCodeFrom(($('#famCode') || {}).value); if (code.length !== 16) { famMsg = 'الكود غير مكتمل. الصق الرابط كاملًا أو الكود (١٦ حرفًا).'; renderApp(); return true; } famPeek(code); return true; }
     case 'famJoin': {
       const code = famPend ? famPend.code : famCodeFrom(($('#famCode') || {}).value), name = ((($('#famName') || {}).value) || '').trim();
@@ -11889,14 +11965,14 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 function pcAlert(win, dk, stage) {
   if (!pcOn() || stage === 'pre' || stage === 'prep') return;
   const nm = 'حان وقت صلاة ' + pname(win.key, dk);
-  try { if (pcHelper()) fetch('/focus', { cache: 'no-store' }).catch(() => {}); } catch (e) { /* تجاهل */ }
+  try { if (pcHelper()) fetch('/flash', { cache: 'no-store' }).catch(() => {}); } catch (e) { /* تجاهل */ }
   try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(nm, { body: 'اضغط «قمتُ للصلاة» في نافذة صحبة', requireInteraction: true, tag: 'sohba-call' }); n.onclick = () => { try { window.focus(); } catch (e) { /* تجاهل */ } }; } } catch (e) { /* تجاهل */ }
   clearInterval(pcBlink); let on = false; const base = 'Sohba - صحبة';
   pcBlink = setInterval(() => { if (!ov) { clearInterval(pcBlink); document.title = base; return; } on = !on; document.title = on ? '● ' + nm : base; }, 900);
 }
 function pcHTML() {
   if (S.mode === undefined || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return '';
-  const st = pcHelper() ? (pcSt === 'ok' ? 'المساعد يعمل: النافذة ستظهر فوق كل شيء وقت الصلاة.' : pcSt === 'bad' ? 'المساعد لا يستجيب. أعد تشغيل صحبة من ملف «تشغيل صحبة.bat».' : 'جارٍ الفحص…') : 'للحصول على الرفع التلقائي فوق كل شيء ثبّت «صحبة لويندوز» (مجلد windows في ملفات المشروع).';
+  const st = pcHelper() ? (pcSt === 'ok' ? 'المساعد يعمل: يفتح صحبة وحده قبل الأذان إن كانت مغلقة (مصغّرة في شريط المهام)، وتومض أيقونتها وقت الصلاة.' : pcSt === 'bad' ? 'المساعد لا يستجيب. أعد تشغيل صحبة من ملف «تشغيل صحبة.bat».' : 'جارٍ الفحص…') : 'للحصول على الرفع التلقائي فوق كل شيء ثبّت «صحبة لويندوز» (مجلد windows في ملفات المشروع).';
   const perm = 'Notification' in window ? Notification.permission : 'denied';
   return '<div class="sec"><h3>وضع الكمبيوتر أو التابلت</h3><p>للطفل الذي يستخدم كمبيوترًا أو تابلت ويندوز: تبقى الشاشة صاحية، وتنبّه النافذة وقت الصلاة ولا تُغلق إلا بنقرة «قمتُ للصلاة».</p><p class="hint">' + esc(st) + '</p>'
     + '<div class="btns"><button class="btn ghost" data-act="pcToggle" aria-pressed="' + pcOn() + '">' + (pcOn() ? 'وضع الكمبيوتر: يعمل' : 'وضع الكمبيوتر: متوقف') + '</button>'
@@ -11907,7 +11983,19 @@ function pcAct(a) {
   if (a === 'pcNotif') { try { Notification.requestPermission().then(() => { renderApp(); renderLayer(); }); } catch (e) { /* تجاهل */ } return true; }
   return false;
 }
-setTimeout(() => { pcPing(); pcKeepAwake(); try { if (pcHelper()) document.title = 'Sohba - صحبة'; } catch (e) { /* تجاهل */ } }, 1500);
+/* تحديث 149 (طلب محمد 20/12): نرسل للمساعد مواعيد الأذان القادمة (اليوم والغد) ليفتح النافذة وحده قبل الأذان بدقيقة ونصف إن كانت مغلقة. */
+function pcSendSchedule() {
+  if (!pcHelper() || !pcOn()) return;
+  try {
+    const out = [], tz = city().tz;
+    [0, 1].forEach((k) => { dayWins(PT.civilDate(now() + k * 864e5, tz)).list.forEach((w) => { if (w && w.start && w.start > now() - 36e5) out.push(Math.round(w.start)); }); });
+    out.sort((a, b) => a - b);
+    fetch('/schedule', { method: 'POST', cache: 'no-store', body: JSON.stringify({ t: out }) }).catch(() => {});
+  } catch (e) { /* تجاهل */ }
+}
+setTimeout(() => { pcPing(); pcKeepAwake(); pcSendSchedule(); try { if (pcHelper()) document.title = 'Sohba - صحبة'; } catch (e) { /* تجاهل */ } }, 1500);
+setInterval(pcSendSchedule, 20 * 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pcSendSchedule(); });
 
 /* ======================================================================
    عبادات إضافية: الشروق والضحى، قيام الليل، العيدان، وفضل الدعوة.
