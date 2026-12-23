@@ -10689,36 +10689,84 @@ async function famAct(a, d) {
 }
 function famActSync(a, d) { if (typeof a === 'string' && a.indexOf('fam') === 0 && a.length > 3) { famAct(a, d); return true; } return false; }
 
-/* ===== «نسخة جديدة متاحة» (تحديث 136): إضافة فقط، لا تمسّ الأذان ولا الموقع =====
-   يسأل GitHub (مستودع صحبة العام) عن آخر إصدار مرة كل ١٢ ساعة على الأكثر. الرقم في اسم الوسم v130 = رقم البناء.
-   لا يُنزَّل شيء تلقائيًا: يظهر زر يفتح رابط التنزيل في المتصفح ثم يثبّته المستخدم بنفسه. */
-const UPD_API = 'https://api.github.com/repos/sohbah-app/sohba/releases/latest';
-const UPD_DL = 'https://github.com/sohbah-app/sohba/releases/latest/download/Sohba.apk';
-let UPD = store.get('qurra.upd', null) || { n: 0, t: 0, later: 0, laterN: 0 };
-const updSave = () => store.set('qurra.upd', UPD);
+/* ===== زرّ «تحديث» في كل النسخ (تحديث 153): إضافة فقط، لا تمسّ الأذان ولا الموقع =====
+   يقرأ ملف version.json من موقع صحبة على GitHub (رقم آخر بناء ورابط الأندرويد والويندوز) كل نصف ساعة على الأكثر، وعند فتح التطبيق.
+   أندرويد: ينزّل الـAPK داخل التطبيق ويفتح شاشة التثبيت (ضغطة «تثبيت» واحدة يطلبها أندرويد دائمًا، ولا يمكن تخطيها).
+   آيفون والويب: يمسح نسخة الواجهة المخزّنة ويعيد التحميل، بلا تثبيت. ويندوز: يفتح رابط ملف التثبيت. */
+const UPD_JSON = 'https://sohbah-app.github.io/sohba/version.json';
+const UPD_APK_DEF = 'https://github.com/sohbah-app/sohba/releases/download/test/Sohba-test.apk';
+const UPD_EXE_DEF = 'https://github.com/sohbah-app/sohba/releases/download/test/Sohba-PC-Setup.exe';
+let UPD = store.get('qurra.upd2', null) || { n: 0, t: 0, later: 0, laterN: 0, apk: '', exe: '' };
+let updUI = { st: '', pct: 0, msg: '' }, updListen = false, updReopened = false;
+const updSave = () => store.set('qurra.upd2', UPD);
+const updPW = () => { try { return window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android' && window.Capacitor.Plugins && window.Capacitor.Plugins.SohbaPower; } catch (e) { return null; } };
+const updKind = () => (updPW() ? 'android' : (location.hostname === 'localhost' && location.port === '8765' ? 'pc' : 'web'));
 function updNewer() { return UPD.n > APP_BUILD && !(UPD.laterN === UPD.n && Date.now() < UPD.later); }
+const updRedraw = () => { try { if ((typeof tab !== 'undefined' && tab === 'home') || (typeof mv !== 'undefined' && mv === 'upd')) renderApp(); } catch (e) { /* تجاهل */ } };
+function updProgressHTML() {
+  if (updUI.st === 'dl') return '<p class="hint">جارٍ التنزيل… ' + ar(updUI.pct) + '٪. اترك التطبيق مفتوحًا.</p>';
+  if (updUI.st === 'done') return '<p class="hint">اكتمل التنزيل. اضغط «تثبيت» في الشاشة التي ظهرت. لو لم تظهر اضغط الزر أدناه.</p><button class="btn gold" data-act="updOpen">فتح التثبيت</button>';
+  if (updUI.st === 'perm') return '<p class="hint">اسمح لصحبة بتثبيت التطبيقات في الشاشة التي فُتحت، ثم ارجع واضغط «تحديث الآن» مرة أخرى. هذا يُطلب مرة واحدة فقط.</p>';
+  if (updUI.st === 'fail') return '<p class="hint">تعذّر التنزيل (' + esc(updUI.msg || '') + '). تأكد من الإنترنت وأعد المحاولة.</p>';
+  if (updUI.st === 'web') return '<p class="hint">جارٍ التحديث…</p>';
+  return '';
+}
 function updBannerHTML() {
-  if (!updNewer()) return '';
-  return '<div class="updcard"><p><b>نسخة جديدة من صحبة متاحة</b> (بناء ' + ar(UPD.n) + '). ستُنزَّل من المتصفح ثم تثبّتها فوق القديمة، وتبقى بياناتك.</p><button class="btn" data-act="updGo">تنزيل</button><button class="btn ghost" data-act="updLater">لاحقًا</button></div>';
+  if (!updNewer() && !updUI.st) return '';
+  const k = updKind(), how = k === 'android' ? 'ستُنزَّل هنا ثم تضغط «تثبيت» مرة واحدة، وتبقى بياناتك.' : k === 'pc' ? 'سيُنزَّل ملف التثبيت، شغّله فوق القديم وتبقى بياناتك.' : 'ضغطة واحدة وتتحدّث الصفحة، وتبقى بياناتك.';
+  return '<div class="updcard" style="flex-wrap:wrap"><p><b>نسخة جديدة من صحبة متاحة</b> (بناء ' + ar(UPD.n) + '). ' + how + '</p><button class="btn" data-act="updGo">تحديث الآن</button><button class="btn ghost" data-act="updLater">لاحقًا</button>' + updProgressHTML() + '</div>';
+}
+/* صفحة «تحديث التطبيق» في «المزيد»: تظهر دائمًا، فيه زر تحقق يدوي */
+function updPageHTML() {
+  const newer = UPD.n > APP_BUILD;
+  return '<div class="wrap nvp"><div class="top"><div class="brand">تحديث التطبيق<small>نسختك: بناء ' + ar(APP_BUILD) + (UPD.n ? ' · أحدث نسخة: بناء ' + ar(UPD.n) : '') + '</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>'
+    + '<div class="sec"><h3>' + (newer ? 'تتوفر نسخة جديدة' : UPD.n ? 'أنت على أحدث نسخة' : 'لم نتحقق بعد') + '</h3>'
+    + (UPD.msg ? '<p class="hint">' + esc(UPD.msg) + '</p>' : '')
+    + '<div class="btns">' + (newer ? '<button class="btn gold" data-act="updGo">تحديث الآن</button>' : '') + '<button class="btn ghost" data-act="updNow">تحقق الآن</button></div>' + updProgressHTML() + '</div></div>';
 }
 async function updCheck(force) {
   try {
-    if (!force && Date.now() - (UPD.t || 0) < 12 * 3600e3) return;
-    if (navigator.onLine === false) return;
+    if (!force && Date.now() - (UPD.t || 0) < 30 * 60e3) return;
+    if (navigator.onLine === false) { if (force) { UPD.msg = 'لا يوجد اتصال بالإنترنت.'; updRedraw(); } return; }
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, to = ctl && setTimeout(() => ctl.abort(), 9000);
-    let r; try { r = await fetch(UPD_API, { headers: { Accept: 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined }); } finally { if (to) clearTimeout(to); }
-    if (!r.ok) return; const j = await r.json(); const m = /(\d+)/.exec(String((j && j.tag_name) || '')); if (!m) return;
-    UPD.n = +m[1]; UPD.t = Date.now(); updSave();
-    if (updNewer() && typeof tab !== 'undefined' && tab === 'home') renderApp();
-  } catch (e) { /* لا إنترنت أو حدّ الطلبات: نعيد المحاولة لاحقًا */ }
+    let r; try { r = await fetch(UPD_JSON + '?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined }); } finally { if (to) clearTimeout(to); }
+    if (!r.ok) { if (force) { UPD.msg = 'تعذّر الوصول إلى الخادم الآن.'; updRedraw(); } return; }
+    const j = await r.json(); const n = +(j && j.build); if (!n) return;
+    UPD.n = n; UPD.apk = (j.apk || '').indexOf('https://github.com/sohbah-app/sohba/') === 0 ? j.apk : UPD_APK_DEF; UPD.exe = (j.exe || '').indexOf('https://github.com/sohbah-app/sohba/') === 0 ? j.exe : UPD_EXE_DEF;
+    UPD.t = Date.now(); UPD.msg = force ? (n > APP_BUILD ? '' : 'أنت على أحدث نسخة.') : UPD.msg; updSave(); updRedraw();
+  } catch (e) { if (force) { UPD.msg = 'تعذّر التحقق الآن. أعد المحاولة.'; updRedraw(); } /* لا إنترنت: نعيد المحاولة لاحقًا */ }
+}
+async function updGo() {
+  const k = updKind();
+  if (k === 'android') {
+    const pw = updPW(); updUI = { st: 'dl', pct: 0, msg: '' }; updRedraw();
+    try {
+      if (!updListen) { updListen = true; pw.addListener('updState', (ev) => { updUI = { st: ev.st === 'progress' ? 'dl' : ev.st, pct: ev.pct || 0, msg: ev.why || '' }; updRedraw(); }); }
+      const r = await pw.updInstall({ url: UPD.apk || UPD_APK_DEF });
+      if (r && r.needPerm) { updUI = { st: 'perm', pct: 0, msg: '' }; updRedraw(); }
+    } catch (e) { updUI = { st: 'fail', pct: 0, msg: String((e && e.message) || e).slice(0, 60) }; updRedraw(); }
+  } else if (k === 'pc') {
+    try { window.open(UPD.exe || UPD_EXE_DEF, '_blank', 'noopener'); } catch (e) { location.href = UPD.exe || UPD_EXE_DEF; }
+  } else {
+    updUI = { st: 'web', pct: 0, msg: '' }; updRedraw();
+    try { const regs = (navigator.serviceWorker && (await navigator.serviceWorker.getRegistrations())) || []; for (const g of regs) await g.unregister(); } catch (e) { /* تجاهل */ }
+    try { const ks = (window.caches && (await caches.keys())) || []; for (const key of ks) if (key.indexOf('qurra-shell-') === 0) await caches.delete(key); } catch (e) { /* تجاهل */ }
+    location.replace(location.pathname + '?u=' + Date.now());
+  }
 }
 function updAct(a) {
-  if (a === 'updGo') { try { window.open(UPD_DL, '_blank', 'noopener'); } catch (e) { location.href = UPD_DL; } return true; }
-  if (a === 'updLater') { UPD.laterN = UPD.n; UPD.later = Date.now() + 3 * 864e5; updSave(); renderApp(); return true; }
+  if (a === 'updGo') { updGo(); return true; }
+  if (a === 'updNow') { UPD.msg = 'جارٍ التحقق…'; updRedraw(); updCheck(true); return true; }
+  if (a === 'updOpen') { try { updPW().updOpen(); } catch (e) { /* تجاهل */ } return true; }
+  if (a === 'updLater') { UPD.laterN = UPD.n; UPD.later = Date.now() + 864e5; updSave(); renderApp(); return true; }
   return false;
 }
-setTimeout(() => updCheck(false), 9000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => updCheck(false), 1500); });
+setTimeout(() => updCheck(false), 6000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  setTimeout(() => updCheck(false), 1500);
+  if (updUI.st === 'done' && !updReopened) { updReopened = true; try { updPW().updOpen(); } catch (e) { /* تجاهل */ } } /* رجع التطبيق بعد التنزيل: نعيد فتح التثبيت إن لم يُفتح */
+});
 
   /* ======================================================================
      «ختمتي» (تحديث 120): خطة ختمة بالمدة أو بالورد اليومي، وبطاقة الورد، وتتبّع التقدّم،
@@ -11325,7 +11373,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) setT
   };
   function comingHTML(t, lines) { return '<div class="wrap"><div class="top"><div class="brand">' + t + '</div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div><div class="sec soon"><h3>قريبًا بإذن الله</h3>' + lines.map((x) => '<p>• ' + x + '</p>').join('') + '<p class="note">يُضاف بعد مراجعة المحتوى مع مختصّ.</p></div></div>'; }
   function moreBase() {
-    const it = [...(edOwner() ? [['studio', 'استوديو التطبيق', 'عدّل الألوان والنصوص والأقسام بنفسك']] : []), ['ctl', 'التحكم في كل شيء', 'شغّل أو أوقف أي تذكير أو صوت من مكان واحد'], ['evlog', 'سجل الأصوات والأحداث', 'عدّاد الثواني وكل ما حدث، تنسخه وترسله'], ['taat', 'طاعاتي اليوم', 'صلواتك وأذكارك ووردك'], ['ready', 'جاهزية التذكير', 'الصوت والإشعارات في الخلفية'], ['mqmode', 'كتم الهاتف وقت الصلاة', 'تلقائي بعد الأذان، ووضع المسجد بالموقع'], ...(nshList().length ? [['nsh', 'الأناشيد', 'اسمعها واضبط وقتها']] : []), ['cust', 'منبهاتي', 'أذان أو نشيد أو نص تذكير في ساعتك'], ['qibla', 'القبلة', 'اتجاه الكعبة من موقعك'], ['hijri', 'التقويم الهجري', 'مع المناسبات'], ['tasbih', 'السبحة', 'عدّاد إلكتروني'], ['fasts', 'صيامي', 'تذكير وتقارير'], ['duha', 'الضحى والقيام', 'الشروق والإشراق وقيام الليل'], ['eid', 'العيدان', 'المواعيد والتكبير'], ['dawa', 'فضل الدعوة', 'وسنّة حسنة تبقى'], ['radio', 'الإذاعة والتلاوات', 'بث مباشر وتلاوات القرّاء'], ['ruqyah', 'الرقية الشرعية', 'مكتوبة ومسموعة من الكتاب والسنة'], ...(S.mode === 'adult' ? [['journey', 'رحلتي نحو الحرمين', 'محطات وأوسمة هادئة']] : []), ['mosques', 'مساجد قريبة', 'تفتح خريطة هاتفك'], ['umrah', 'العمرة', 'خطوات وعدّاد الطواف والسعي'], ['hajj', 'الحج', 'المناسك يومًا بيوم'], ['share', 'شارك التطبيق', 'صدقة جارية'], ['settings', 'الإعدادات', 'الصوت والأوقات']];
+    const it = [...(edOwner() ? [['studio', 'استوديو التطبيق', 'عدّل الألوان والنصوص والأقسام بنفسك']] : []), ['ctl', 'التحكم في كل شيء', 'شغّل أو أوقف أي تذكير أو صوت من مكان واحد'], ['upd', 'تحديث التطبيق', 'تحقق من نسخة جديدة وحدّث بضغطة واحدة'], ['evlog', 'سجل الأصوات والأحداث', 'عدّاد الثواني وكل ما حدث، تنسخه وترسله'], ['taat', 'طاعاتي اليوم', 'صلواتك وأذكارك ووردك'], ['ready', 'جاهزية التذكير', 'الصوت والإشعارات في الخلفية'], ['mqmode', 'كتم الهاتف وقت الصلاة', 'تلقائي بعد الأذان، ووضع المسجد بالموقع'], ...(nshList().length ? [['nsh', 'الأناشيد', 'اسمعها واضبط وقتها']] : []), ['cust', 'منبهاتي', 'أذان أو نشيد أو نص تذكير في ساعتك'], ['qibla', 'القبلة', 'اتجاه الكعبة من موقعك'], ['hijri', 'التقويم الهجري', 'مع المناسبات'], ['tasbih', 'السبحة', 'عدّاد إلكتروني'], ['fasts', 'صيامي', 'تذكير وتقارير'], ['duha', 'الضحى والقيام', 'الشروق والإشراق وقيام الليل'], ['eid', 'العيدان', 'المواعيد والتكبير'], ['dawa', 'فضل الدعوة', 'وسنّة حسنة تبقى'], ['radio', 'الإذاعة والتلاوات', 'بث مباشر وتلاوات القرّاء'], ['ruqyah', 'الرقية الشرعية', 'مكتوبة ومسموعة من الكتاب والسنة'], ...(S.mode === 'adult' ? [['journey', 'رحلتي نحو الحرمين', 'محطات وأوسمة هادئة']] : []), ['mosques', 'مساجد قريبة', 'تفتح خريطة هاتفك'], ['umrah', 'العمرة', 'خطوات وعدّاد الطواف والسعي'], ['hajj', 'الحج', 'المناسك يومًا بيوم'], ['share', 'شارك التطبيق', 'صدقة جارية'], ['settings', 'الإعدادات', 'الصوت والأوقات']];
     it.push(['fam', 'متابعة الأسرة', 'تابع صلاة أولادك أو اربط هاتفك بأسرتك']);
     if (womenOn()) it.splice(3, 0, ['mine', 'خاص بي', 'للسيدات وحدهن']);
     else if (S.gender === 'f' && (S.age || 0) >= 9 && S.w && S.w.hide) it.splice(3, 0, ['wshow', 'خاص بي (مخفي)', 'اضغط لإظهاره من جديد']);
@@ -11362,6 +11410,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) setT
     if (mv === 'ctl') return ctlHTML();
     if (mv === 'studio' && edOwner()) return studioHTML();
     if (mv === 'evlog') return evlogHTML();
+    if (mv === 'upd') return typeof updPageHTML === 'function' ? updPageHTML() : '';
     if (mv === 'radio') return radioHTML();
     if (mv === 'ruqyah') return ruqyahHTML();
     if (mv === 'journey' && S.mode === 'adult') return '<div class="wrap nvp"><div class="top"><div class="brand">رحلتي نحو الحرمين<small>رحلة رمزية تحفّزك على الثبات</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>' + journeyUI() + '</div>';
@@ -11371,7 +11420,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) setT
     if (mv === 'mine' && womenOn()) return mineHTML();
     const it0 = edTiles(moreBase()), custom = Array.isArray(S.edOrder) && S.edOrder.length;
     /* تجميع الأقسام تحت عناوين واضحة (ما لم يرتّبها المالك بنفسه) */
-    const GR = [['تحكّم وتذكيرات', ['studio', 'ctl', 'cust', 'nsh', 'mqmode', 'ready', 'evlog', 'fam']], ['عبادتي كل يوم', ['taat', 'tasbih', 'fasts', 'duha', 'mine', 'wshow', 'qibla', 'hijri', 'eid']], ['قرآن واستماع', ['radio', 'ruqyah']], ['تعلّم وتزوّد', ['dawa', 'journey', 'umrah', 'hajj']], ['أدوات', ['mosques', 'share', 'settings']]];
+    const GR = [['تحكّم وتذكيرات', ['studio', 'ctl', 'cust', 'nsh', 'mqmode', 'ready', 'upd', 'evlog', 'fam']], ['عبادتي كل يوم', ['taat', 'tasbih', 'fasts', 'duha', 'mine', 'wshow', 'qibla', 'hijri', 'eid']], ['قرآن واستماع', ['radio', 'ruqyah']], ['تعلّم وتزوّد', ['dawa', 'journey', 'umrah', 'hajj']], ['أدوات', ['mosques', 'share', 'settings']]];
     const gOf = (id) => { const i = GR.findIndex((g) => g[1].includes(id)); return i < 0 ? GR.length - 1 : i; };
     const it = custom ? it0 : it0.map((x, i) => [x, i]).sort((a, b) => gOf(a[0][0]) - gOf(b[0][0]) || GR[gOf(a[0][0])][1].indexOf(a[0][0]) - GR[gOf(b[0][0])][1].indexOf(b[0][0]) || a[1] - b[1]).map((p) => p[0]);
     const ic = { mosques: 'mosque', settings: 'gear', wshow: 'mine', studio: 'gear', ctl: 'gear', sched: 'cust', evlog: 'taat', mqmode: 'mosque' };
@@ -11407,7 +11456,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) setT
   }
   function moreAct(a, d) {
     switch (a) {
-      case 'mopen': tab = 'more'; av = null; mv = d.v; wf = null; if (mv === 'fasts') fv = 'day'; if (mv === 'hijri') hcur = null; renderApp(); return true;
+      case 'mopen': tab = 'more'; av = null; mv = d.v; wf = null; if (mv === 'fasts') fv = 'day'; if (mv === 'hijri') hcur = null; if (mv === 'upd' && typeof updCheck === 'function') updCheck(true); renderApp(); return true;
       case 'mback': if (mv === 'qibla') qStop(); mv = null; renderApp(); return true;
       case 'm_settings': act('settings', {}); return true;
       case 'm_nsh': act('vsOpenNsh', { from: 'more' }); return true;
@@ -12804,7 +12853,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 141;
+const APP_BUILD = 153;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
