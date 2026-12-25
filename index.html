@@ -1193,6 +1193,22 @@ body[data-mode=teen] .mqc .mqb .mqx,body[data-theme=space] .mqc .mqb .mqx{color:
 .gaprow button.btn{min-width:0;width:auto;padding:8px 12px;font-size:14px}
 .gaprow select[data-adhsel]{flex:1;min-width:0}
 
+/* تحديث 154: وقت دخول الصلاة، أوقات الخمس تحت الأسماء، تعديل الأيام، زر التحديث */
+.focus .since{font-size:19px;font-weight:800;margin:-2px 0 4px;color:#fff}
+.hero .bar small.lt,.lights .light small.lt,.names span small.lt{display:block;margin-top:2px;font-size:10px;font-weight:700;color:var(--lit);letter-spacing:.2px;white-space:nowrap}
+.names span{display:inline-block;text-align:center}
+.updchip{font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--card);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;cursor:pointer}
+.updchip.new{background:var(--accent);color:#fff}
+.dnudge{display:flex;gap:6px;align-items:stretch;margin:0 0 12px}
+.dnudge .dn1{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;font:inherit;font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:10px 12px;cursor:pointer}
+.dnudge .dn1 b{color:var(--accent);white-space:nowrap}
+.dnudge .dn2{font:inherit;width:38px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--soft);cursor:pointer}
+.dylist{display:grid;gap:8px;margin-top:8px}
+.dyrow{display:flex;align-items:center;gap:10px;font:inherit;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.dyrow .dn{flex:1;font-weight:700}.dyrow .dn small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.dyrow .dd{display:flex;gap:4px}.dyrow .dd i{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.12)}.dyrow .dd i.on{background:var(--accent)}.dyrow .dd i.half{background:var(--accent);opacity:.55}
+.dyrow .dno{font-size:12px;color:#B3541E;font-weight:700}.dyrow .dok{color:var(--accent);font-weight:800}.dyrow .dgo{color:var(--soft)}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -8311,18 +8327,19 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   const LANTERN = (on, half) => { const ic = themeIcon(); return ic ? '<svg viewBox="0 0 24 28" class="ln ic' + (on ? ' on' : '') + (half ? ' half' : '') + '" aria-hidden="true">' + ICONS[ic]() + '</svg>' : LANTERN_BASE(on, half); };
   const LANTERN_BASE = (on, half) => '<svg viewBox="0 0 24 28" class="ln' + (on ? ' on' : '') + (half ? ' half' : '') + '" aria-hidden="true"><path class="hook" d="M12 1.5v3.2"/><rect class="cap" x="7.5" y="4.5" width="9" height="3" rx="1.4"/><path class="body" d="M8.2 7.5h7.6l1.7 12.2a2 2 0 0 1-2 2.3H8.5a2 2 0 0 1-2-2.3z"/><ellipse class="flame" cx="12" cy="14.5" rx="2.2" ry="3.4"/><rect class="base" x="8" y="22" width="8" height="2.2" rx="1.1"/></svg>';
 
-  function lightsHTML(states, dk) {
+  function lightsHTML(states, dk, times) {
+    const tm = (i) => (times && times[i] ? '<small class="lt">' + times[i] + '</small>' : '');
     const n = states.filter(Boolean).length;
     const label = 'نورك اليوم: ' + n + ' من 5';
     if (S.mode === 'child') {
-      return '<div class="lights" role="img" aria-label="' + label + '">' + PRAYERS.map((p, i) => '<div class="light">' + LANTERN(!!states[i], states[i] === 'qada') + pname(p.k, dk) + '</div>').join('') + '</div>';
+      return '<div class="lights" role="img" aria-label="' + label + '">' + PRAYERS.map((p, i) => '<div class="light">' + LANTERN(!!states[i], states[i] === 'qada') + pname(p.k, dk) + tm(i) + '</div>').join('') + '</div>';
     }
     if (S.mode === 'teen') {
       const r = 40, C = 2 * Math.PI * r, seg = 44, gap = (C - seg * 5) / 5;
       const arcs = states.map((s, i) => '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + (s ? 'var(--lit)' : 'rgba(255,255,255,.16)') + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + seg + ' ' + (C - seg) + '" stroke-dashoffset="' + (-(i * (seg + gap))) + '" transform="rotate(-90 50 50)" opacity="' + (s === 'qada' ? '.6' : '1') + '"/>').join('');
-      return '<svg class="ring" width="132" height="132" viewBox="0 0 100 100" role="img" aria-label="' + label + '">' + arcs + '<text x="50" y="58" text-anchor="middle" font-size="26">' + n + '/5</text></svg><div class="names">' + PRAYERS.map((p) => '<span>' + pname(p.k, dk) + '</span>').join('') + '</div>';
+      return '<svg class="ring" width="132" height="132" viewBox="0 0 100 100" role="img" aria-label="' + label + '">' + arcs + '<text x="50" y="58" text-anchor="middle" font-size="26">' + n + '/5</text></svg><div class="names">' + PRAYERS.map((p, i) => '<span>' + pname(p.k, dk) + tm(i) + '</span>').join('') + '</div>';
     }
-    return '<div class="bars" role="img" aria-label="' + label + '">' + PRAYERS.map((p, i) => '<div class="bar' + (states[i] ? ' on' : '') + (states[i] === 'qada' ? ' half' : '') + '"><i></i>' + pname(p.k, dk) + '</div>').join('') + '</div>';
+    return '<div class="bars" role="img" aria-label="' + label + '">' + PRAYERS.map((p, i) => '<div class="bar' + (states[i] ? ' on' : '') + (states[i] === 'qada' ? ' half' : '') + '"><i></i>' + pname(p.k, dk) + tm(i) + '</div>').join('') + '</div>';
   }
 
   /* ---------- زمن التسجيل، التقارير، الجوائز، الألعاب ---------- */
@@ -8401,9 +8418,50 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     return '<div class="sheet"><div class="wrap"><div class="top"><div class="brand">' + (kid ? 'نورك' : 'تقريري') + '</div><button class="icon-btn" data-act="repClose">تم</button></div>'
       + '<div class="sec">' + tab + '<p class="muted" style="margin:8px 0 4px">' + label + '</p>' + body + '</div>'
       + (!R.counted ? '' : '<div class="sec"><h3>' + (adult ? 'مشاركة (اختيارية)' : watch() === 'light' ? 'ملخّصك للأهل (إن أحببت)' : 'شارك أبوك وأمك فرحتك') + '</h3>' + (adult ? '' : '<p>هذا ما سيُرسَل بالضبط، وأنت تراه قبل الإرسال:</p>') + '<pre class="prev" id="reptxt">' + esc(txt) + '</pre><div class="btns"><button class="btn" data-act="repShare">' + (adult ? 'مشاركة' : 'أرسل لهم') + '</button></div></div>')
+      + '<div class="sec"><h3>أيام فاتني تسجيلها</h3><p>اضغط على اليوم لتسجّل ما صلّيته ونسيت تسجيله.</p><div class="dylist">' + dayListHTML(7) + '</div></div>'
       + '<div class="sec"><h3>نسخة احتياطية من سجلّي</h3><p>السجل محفوظ على هذا الجهاز فقط. احفظ نسخة لتستعيدها لو غيّرت الجهاز.</p><div class="btns"><button class="btn ghost" data-act="logExport">حفظ نسخة</button><label class="btn ghost" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">استعادة<input type="file" accept="application/json,.json" data-file="logimport" hidden></label></div></div>'
       + '</div></div>';
   }
+  /* ---------- تحديث 154: تعديل الأيام الماضية (صلّيتُ ونسيتُ أضغط ثم عدّى اليوم) ---------- */
+  let dayEd = null;
+  const DAY_LONG = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const dayLong = (d) => DAY_LONG[new Date(Date.UTC(d.y, d.m - 1, d.d)).getUTCDay()];
+  function pdState(d) {
+    const dk = PT.dateKey(d), L = LOG[dk] || {}, W = dayWins(d), t = now(); let done = 0, qada = 0, none = 0;
+    W.list.forEach((w) => { const v = L[w.key]; if (v === 'done') done++; else if (v === 'qada') qada++; else if (w.end < t && w.end > (S.since || 0)) none++; });
+    return { dk, d, L, W, done, qada, none };
+  }
+  function dayListHTML(n) {
+    const ymd = PT.civilDate(now(), city().tz); let h = '';
+    for (let i = 1; i <= (n || 7); i++) {
+      const d = PT.addDays(ymd, -i), s = pdState(d);
+      h += '<button class="dyrow" data-act="dayOpen" data-dk="' + s.dk + '"><span class="dn">' + (i === 1 ? 'أمس' : dayLong(d)) + '<small>' + ar(d.d) + '/' + ar(d.m) + '</small></span><span class="dd">' + PRAYERS.map((p) => '<i class="' + (s.L[p.k] === 'done' ? 'on' : s.L[p.k] === 'qada' ? 'half' : '') + '"></i>').join('') + '</span>'
+        + (s.none ? '<span class="dno">' + ar(s.none) + ' لم تُسجَّل</span>' : '<span class="dok">✓</span>') + '<span class="dgo">›</span></button>';
+    }
+    return h;
+  }
+  /* تنبيه هادئ في الرئيسية: صلوات خرج وقتها في آخر ثلاثة أيام ولم تُسجَّل */
+  function dayNudgeHTML() {
+    try {
+      if (!S.onboarded) return '';
+      const ymd = PT.civilDate(now(), city().tz), tk = PT.dateKey(ymd); if (S.dnx === tk) return '';
+      let tot = 0, pick = null;
+      for (let i = 1; i <= 3; i++) { const s = pdState(PT.addDays(ymd, -i)); if (s.none) { tot += s.none; if (!pick) pick = s; } }
+      if (!tot) return '';
+      return '<div class="dnudge"><button class="dn1" data-act="dayOpen" data-dk="' + pick.dk + '"><span>فاتك تسجيل ' + ar(tot) + (tot === 1 ? ' صلاة' : tot === 2 ? ' صلاتين' : ' صلوات') + ' في الأيام الماضية. ' + g('إن كنت صلّيتها', 'إن كنتِ صلّيتها') + ' سجّلها الآن.</span><b>سجّل ›</b></button><button class="dn2" data-act="dayNudgeX" aria-label="إخفاء اليوم">✕</button></div>';
+    } catch (e) { console.error('dayNudge', e && e.message); return ''; }
+  }
+  function dayEdHTML() {
+    if (!dayEd) return '';
+    const q = dayEd.dk.split('-').map(Number), d = { y: q[0], m: q[1], d: q[2] }, W = dayWins(d), L = LOG[dayEd.dk] || {};
+    const rows = W.list.map((w) => {
+      const s = L[w.key] || null, b = (v, tx) => '<button class="btn ghost" data-act="daySet" data-k="' + w.key + '" data-v="' + v + '" aria-pressed="' + (s === v) + '">' + tx + '</button>';
+      return '<div class="tkrow"><div class="n">' + pname(w.key, dayEd.dk) + '<small>' + fmt(w.start) + (s === 'done' ? ' · في وقتها ✓ تم الحفظ' : s === 'qada' ? ' · قضاء ✓ تم الحفظ' : '') + '</small></div><div class="tkb">' + b('done', 'في وقتها') + b('qada', 'قضاء') + (s ? b('none', 'لم أصلِّ') : '') + '</div></div>';
+    }).join('');
+    return '<div class="sheet"><div class="wrap"><div class="top"><div class="brand">' + dayLong(d) + ' ' + ar(d.d) + '/' + ar(d.m) + '<small>سجّل ما صلّيته ونسيت تسجيله</small></div><button class="icon-btn" data-act="dayClose">تم</button></div>'
+      + '<div class="sec"><p class="hint">اختر لكل صلاة: «في وقتها» أو «قضاء». ويدخل ما تختاره في تقريرك فورًا.</p>' + rows + '</div></div></div>';
+  }
+
   /* الألعاب: سهلة وقصيرة، ولكل لعبة 5 محاولات (قلوب). بعد كل صلاة مسجّلة تُفتح تذكرة للعبة الدور.
      لو نجح الطفل تنتقل الدوّارة إلى لعبة جديدة، ولو لم ينجح تبقى اللعبة نفسها وتُفتح له من جديد بعد الصلاة التالية. */
   let game = null, gameT = null, rep = null; const gameTO = [];
@@ -8705,12 +8763,12 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     const sunHTML = (h.W.times && h.W.times.sunrise) ? (() => { const sr = h.W.times.sunrise, inSr = h.t >= sr && h.t < sr + 20 * MIN; return '<div class="srow top' + (inSr ? ' now' : '') + '"><div class="n">الشروق<small>' + (h.t >= sr ? 'دخل وقت الشروق' : 'يخرج به وقت الفجر') + '</small></div><div class="t">' + fmt(sr) + '</div><span class="s">' + (inSr ? 'الآن' : h.t >= sr ? 'مضى' : 'لم يحن') + '</span></div>'; })() : '';
     const hi = S.name ? 'السلام عليكم يا ' + esc(S.name) : 'السلام عليكم';
     return '<div class="wrap"><div class="top"><div class="brand"><span class="blogo" aria-hidden="true"></span><span>' + APP + '<small>صحبة تقرّبنا إلى الله</small></span></div><div class="topbtns"><button class="icon-btn" data-act="fontGo" aria-label="تغيير الخط" style="font-weight:800;font-family:var(--font)">Aa</button><button class="icon-btn pal" data-act="tpToggle" aria-label="تغيير الشكل واللون" aria-expanded="' + !!tpOpen + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.400 0 2-.900 2-1.800 0-1.200-1-1.500-1-2.700 0-1 .800-1.500 1.800-1.500H17a4 4 0 0 0 4-4c0-4.400-4-8-9-8z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button><button class="icon-btn" data-act="settings" aria-label="الإعدادات">الإعدادات</button></div></div>' + (tpOpen ? themeStrip() : '')
-      + (typeof nvHomeCard === 'function' ? nvHomeCard() : '') + '<div class="hirow">' + avatarHTML(64) + '<div class="hic"><b>' + hi + '</b><span class="hid"><i>' + esc(greg(h.t)) + '</i><i>' + esc(hijri(h.t)) + '</i></span></div></div>'
+      + (typeof nvHomeCard === 'function' ? nvHomeCard() : '') + '<div class="hirow">' + avatarHTML(64) + '<div class="hic"><b>' + hi + '</b><span class="hid"><i>' + esc(greg(h.t)) + '</i><i>' + esc(hijri(h.t)) + '</i>' + (typeof updChipHTML === 'function' ? updChipHTML() : '') + '</span></div></div>' + (typeof updBannerHTML === 'function' ? updBannerHTML() : '') + dayNudgeHTML()
       + (typeof mqHomeCard === 'function' ? mqHomeCard() : '')
       + '<section class="hero"><div class="hero-row"><span>' + esc(city().n) + '</span><span class="count">نورك اليوم ' + n + ' من 5</span></div>'
-      + '<div class="focus"><div class="lbl" id="hlbl">' + heroLbl(h) + '</div><div class="nm">' + pname(h.focus.key, PT.dateKey(PT.civilDate(h.focus.start, h.loc.tz))) + '</div><div class="cd" id="cd">' + cd(h.toGo) + '</div><div class="sub">' + (heroNext(h) ? 'يخرج وقتها بعد' : h.sub) + '</div>' + heroNextHTML(h) + '</div>' + lightsHTML(states, h.dk) + '</section>'
+      + '<div class="focus"><div class="lbl" id="hlbl">' + heroLbl(h) + '</div><div class="nm">' + pname(h.focus.key, PT.dateKey(PT.civilDate(h.focus.start, h.loc.tz))) + '</div><div class="since">' + (h.t >= h.focus.start ? 'دخل وقتها ' : 'يدخل وقتها ') + fmt(h.focus.start) + (h.focus.start - h.t > 12 * 3600e3 ? ' (غدًا)' : '') + '</div><div class="cd" id="cd">' + cd(h.toGo) + '</div><div class="sub">' + (heroNext(h) ? 'يخرج وقتها بعد' : h.sub) + '</div>' + heroNextHTML(h) + '</div>' + lightsHTML(states, h.dk, h.W.list.map((w) => fmt(w.start).replace(' ', ''))) + '</section>'
       + sunHTML + '<div class="list">' + rows + '</div>' + thirdsHTML()
-      + (typeof updBannerHTML === 'function' ? updBannerHTML() : '') + quickGridHTML() + ctlHomeTop()
+      + quickGridHTML() + ctlHomeTop()
       + taatCardHTML()
       + homeCardsHTML(h, () => '<div class="btns"><button class="btn" data-act="repOpen">' + (S.mode === 'child' ? 'نورك هذا الأسبوع' : 'تقريري') + '</button><button class="btn ghost" data-act="demo">جرّب النداء</button></div>' + '<p class="qibla"><button class="qlink" data-act="mopen" data-v="qibla">القبلة من ' + esc(city().n) + ': ' + dirName(qiblaBearing(h.loc.lat, h.loc.lng)) + ' (' + Math.round(qiblaBearing(h.loc.lat, h.loc.lng)) + '°) ›</button></p>')
       + (isNative() ? '<p class="note">التنبيهات تصل حتى والهاتف مقفل. المواقيت تُحسب على جهازك بدون إنترنت.</p></div>' : '<p class="note">نموذج تجريبي: يعمل والصفحة مفتوحة. التطبيق الحقيقي سينبّه حتى لو الهاتف مقفل. المواقيت تُحسب على جهازك بدون إنترنت.</p></div>');
@@ -8916,6 +8974,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     if (ov) h += overlayHTML();
     if (tv) h += tvHTML();
     if (rep) h += reportHTML();
+    if (dayEd) h += dayEdHTML();
     if (game) h += gameHTML();
     if (draw) h += drawScreenHTML();
     L.innerHTML = h;
@@ -9275,6 +9334,17 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
       ev.push({ id: 'fk', t: W.sunrise + 30 * MIN, title: 'جمعة مباركة', body: g('اقرأ سورة الكهف اليوم، وأكثر من الصلاة على النبي ﷺ', 'اقرئي سورة الكهف اليوم، وأكثري من الصلاة على النبي ﷺ') });
       ev.push(male ? { id: 'fj', t: W.dhuhr - 75 * MIN, title: 'تجهّز للجمعة', body: 'اغتسل وتطيّب والبس أجمل ثيابك، وبكّر إلى المسجد' } : { id: 'fj', t: W.dhuhr - 75 * MIN, title: 'اقترب وقت الجمعة', body: 'إن كنتِ ستحضرين الصلاة مع الجماعة فتجهّزي وبكّري، وإلا فصلّي الظهر في وقتها' });
       ev.push({ id: 'fh', t: W.asr + 5 * MIN, title: 'ساعة الإجابة', body: g('ادعُ الله كثيرًا، فمن أرجى أوقات الإجابة في الجمعة آخر ساعة قبل المغرب', 'ادعي الله كثيرًا، فمن أرجى أوقات الإجابة في الجمعة آخر ساعة قبل المغرب') });
+    }
+    if (S.friRem !== false) { /* تحديث 154: الإكثار من الصلاة على النبي ﷺ ليلة الجمعة ويومها */
+      const sl = 'اللهم صلِّ وسلِّم على نبينا محمد ﷺ';
+      if (isFri(PT.dateKey(PT.addDays(ymd, 1)))) {
+        ev.push({ id: 'sl1', t: W.maghrib + 25 * MIN, title: 'دخلت ليلة الجمعة', body: g('أكثر من الصلاة على النبي ﷺ. ', 'أكثري من الصلاة على النبي ﷺ. ') + sl });
+        ev.push({ id: 'sl2', t: clockNear(ymd, '23:00', W.isha + 3 * 3600e3), title: 'ليلة الجمعة', body: g('قبل أن تنام: أكثر من الصلاة على النبي ﷺ. ', 'قبل أن تنامي: أكثري من الصلاة على النبي ﷺ. ') + sl });
+      }
+      if (isFri(dk)) {
+        ev.push({ id: 'sl3', t: W.dhuhr + 60 * MIN, title: 'بعد صلاة الجمعة', body: g('أكثر من الصلاة على النبي ﷺ. ', 'أكثري من الصلاة على النبي ﷺ. ') + sl });
+        ev.push({ id: 'sl4', t: W.asr + 30 * MIN, title: 'يوم الجمعة', body: g('أكثر من الصلاة على النبي ﷺ قبل أن ينقضي يومك. ', 'أكثري من الصلاة على النبي ﷺ قبل أن ينقضي يومك. ') + sl });
+      }
     }
     if (S.ramRem !== false && ramOnDate(ymd)) {
       const tm = dayWins(PT.addDays(ymd, 1)).times;
@@ -10754,7 +10824,18 @@ async function updGo() {
     location.replace(location.pathname + '?u=' + Date.now());
   }
 }
+function updChipHTML() {
+  if (updUI.st === 'dl') return '<button class="updchip new" data-act="updChip">جارٍ التنزيل… ' + ar(updUI.pct) + '٪</button>';
+  const nw = UPD.n > APP_BUILD;
+  return '<button class="updchip' + (nw ? ' new' : '') + '" data-act="updChip">' + (nw ? 'تحديث متاح · اضغط للتحديث' : 'تحديث التطبيق') + '</button>';
+}
 function updAct(a) {
+  if (a === 'updChip') {
+    if (UPD.n > APP_BUILD) { updGo(); return true; }
+    toast('جارٍ التحقق من وجود تحديث…');
+    updCheck(true).then(() => { toast(UPD.n > APP_BUILD ? 'توجد نسخة جديدة. اضغط الزر مرة أخرى للتحديث.' : 'أنت على أحدث نسخة (بناء ' + ar(APP_BUILD) + ')'); renderApp(); });
+    return true;
+  }
   if (a === 'updGo') { updGo(); return true; }
   if (a === 'updNow') { UPD.msg = 'جارٍ التحقق…'; updRedraw(); updCheck(true); return true; }
   if (a === 'updOpen') { try { updPW().updOpen(); } catch (e) { /* تجاهل */ } return true; }
@@ -12256,6 +12337,7 @@ const VS_PRAYER = [
 ];
 const VS_EXTRA = [
   ['is', 'صلاة الإشراق', 'sh', [-60, 120, 5]], ['du', 'صلاة الضحى', 'sh', [-60, 120, 5]], ['fk', 'صباح الجمعة', 'sh', [-60, 120, 5]], ['fj', 'التجهز للجمعة', 'sh', [-60, 60, 5]],
+  ['sl1', 'الصلاة على النبي ﷺ: بعد مغرب الخميس', 'sh', [-60, 120, 5]], ['sl2', 'الصلاة على النبي ﷺ: الحادية عشرة ليلة الجمعة', 'sh', [-60, 120, 5]], ['sl3', 'الصلاة على النبي ﷺ: بعد صلاة الجمعة', 'sh', [-60, 120, 5]], ['sl4', 'الصلاة على النبي ﷺ: بعد عصر الجمعة', 'sh', [-60, 120, 5]],
   ['rt', 'التراويح (رمضان)', 'sh', [-60, 120, 5]], ['wt', 'ركعة الوتر', 'sh', [-60, 180, 5]], ['qy', 'قيام الليل', 'sh', [-60, 120, 5]],
   ['th1', 'نهاية الثلث الأول من الليل', 'sh', [-60, 120, 5]], ['th2', 'بداية الثلث الأخير (حديث النزول)', 'sh', [-60, 180, 5]],
   ['ef1', 'صباح عيد الفطر', 'sh', [-60, 120, 5]], ['ad1', 'صباح عيد الأضحى', 'sh', [-60, 120, 5]],
@@ -12700,7 +12782,7 @@ function ctlGroups() {
       I('qy', 'قيام الليل', 'اختياري، غير مفعّل افتراضيًا (وقته من صفحة الضحى والقيام)', [() => (S.qiyam || 'off') !== 'off' && ctlVt('qy').on !== false, (v) => { S.qiyam = v ? (S.qiyam && S.qiyam !== 'off' ? S.qiyam : 'mid') : 'off'; if (v) vsSet('qy', { on: true }); }]),
       I('thirdsRem', 'إشعارا أثلاث الليل', 'عند نهاية الثلث الأول والثاني من الليل (حديث النزول)', flag('thirdsRem', false)),
       I('wt', 'ركعة الوتر', 'الساعة ١٢ منتصف الليل', both('witrRem', 'wt')),
-      I('friRem', 'تذكيرات الجمعة', 'صباح الجمعة والتجهز والكهف', flag('friRem')),
+      I('friRem', 'تذكيرات الجمعة', 'صباح الجمعة والتجهز والكهف والصلاة على النبي ﷺ', flag('friRem')),
       I('ramRem', 'تذكيرات رمضان', 'السحور والإفطار والتراويح', flag('ramRem')),
       I('eidRem', 'تذكيرات العيدين', 'صباح العيد والتكبير', flag('eidRem')),
       I('fsRem', 'تذكير صيام النوافل', 'ليلة ما حددته من أيام', flag('fsRem')),
@@ -12853,7 +12935,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 153;
+const APP_BUILD = 154;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -13127,6 +13209,7 @@ function taatHTML() {
     + '<div class="sec"><h3>الأذكار</h3><div class="tknum">' + ar(dh) + '<small> ذِكرًا اليوم</small></div><p class="hint">' + tkMilestone(dh) + '</p>'
     + '<p class="hint">يُجمع هنا ما عددته في الأذكار والسبحة، وتقدر تضيف ما ذكرته بلسانك:</p><div class="btns"><button class="btn ghost" data-act="tkDh" data-d="10">+١٠</button><button class="btn ghost" data-act="tkDh" data-d="33">+٣٣</button><button class="btn ghost" data-act="tkDh" data-d="100">+١٠٠</button><button class="btn ghost" data-act="mopen" data-v="tasbih">السبحة</button></div></div>'
     + '<div class="sec"><h3>آخر ' + ar(TK_DAYS) + ' أيام</h3><div class="wkbars">' + days.join('') + '</div><p class="hint">في الأسبوع الماضي: ' + ar(wpray) + ' صلاة في وقتها و' + ar(wlate) + ' متأخرة.</p></div>'
+    + (typeof dayListHTML === 'function' ? '<div class="sec"><h3>أيام فاتني تسجيلها</h3><p class="hint">اضغط على اليوم لتسجّل ما صلّيته ونسيت تسجيله.</p><div class="dylist">' + dayListHTML(7) + '</div></div>' : '')
     + '<p class="note">هذه الصفحة لك أنت وحدك، تبقى على جهازك. الله يعلم ما في قلبك ويتقبّل منك.</p></div>';
 }
 function taatAct(a, d) {
@@ -14930,6 +15013,7 @@ function navStep(doit) {
     if (typeof famScanOn !== 'undefined' && famScanOn) { if (doit) famScanClose(); return true; }
     if (!S.onboarded) { if (obStep > 1) { if (doit) act('obBack', {}); return true; } return false; }
     if (typeof game !== 'undefined' && game) { if (doit) act('gameClose', {}); return true; }
+    if (typeof dayEd !== 'undefined' && dayEd) { if (doit) act('dayClose', {}); return true; }
     if (typeof rep !== 'undefined' && rep) { if (doit) act('repClose', {}); return true; }
     if (typeof draw !== 'undefined' && draw) { if (doit) act('drClose', {}); return true; }
     if (tv) { if (doit) act('tvClose', {}); return true; }
@@ -14992,6 +15076,10 @@ try {
       case 'age': { const a = +d.val; S.age = a; S.mode = modeForAge(a); S.watch = watchForAge(a); S.intensity = null; S.persona = null; if (S.mode === 'child' && !THEMES[S.theme]) S.theme = 'auto'; afterSettingChange('mode'); break; }
       case 'repOpen': rep = { range: watch() === 'light' ? 'month' : 'week' }; renderLayer(); break;
       case 'repClose': rep = null; renderLayer(); renderApp(); break;
+      case 'dayOpen': dayEd = { dk: d.dk }; renderLayer(); break;
+      case 'dayClose': dayEd = null; renderLayer(); renderApp(); break;
+      case 'dayNudgeX': S.dnx = PT.dateKey(PT.civilDate(now(), city().tz)); save(); renderApp(); break;
+      case 'daySet': { if (!dayEd) break; if (d.v === 'none') { if (LOG[dayEd.dk]) { delete LOG[dayEd.dk][d.k]; store.set('qurra.log', LOG); try { nativeSoon(true); } catch (e) { /* تجاهل */ } } } else { setLog(dayEd.dk, d.k, d.v); } renderLayer(); toast(d.v === 'none' ? 'أُلغي التسجيل · تم الحفظ ✓' : d.v === 'qada' ? 'سُجّلت قضاءً · تم الحفظ ✓' : 'سُجّلت في وقتها · تم الحفظ ✓'); break; }
       case 'repRange': rep.range = d.val; renderLayer(); break;
       case 'repShare': { const tx = ($('#reptxt') || {}).textContent || ''; if (nvShareOut(tx, APP + ' — تقرير', () => { try { navigator.clipboard && navigator.clipboard.writeText(tx); } catch (e) { /* تجاهل */ } toast('نُسخ التقرير.'); })) break; try { if (navigator.share) { navigator.share({ text: tx }).catch(() => {}); break; } } catch (e) { /* تجاهل */ } try { navigator.clipboard && navigator.clipboard.writeText(tx); } catch (e) { /* تجاهل */ } try { window.open('https://wa.me/?text=' + encodeURIComponent(tx), '_blank'); } catch (e) { /* تجاهل */ } toast('نُسخ التقرير وفُتح واتساب إن أمكن.'); break; }
       case 'logExport': { const blob = new Blob([JSON.stringify({ v: 1, log: LOG, lat: LAT })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'qurra-log.json'; document.body.appendChild(a); a.click(); a.remove(); toast('تم الحفظت نسخة سجلّك.'); break; }
