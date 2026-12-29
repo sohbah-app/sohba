@@ -12079,7 +12079,20 @@ function frdChooseHTML() {
   return '<div class="sec"><h3>رنّوا لبعض وقت الفجر والقيام</h3><p>' + g('أنشئ', 'أنشئي') + ' رمزك الدائم، ثم ' + g('اربطه', 'اربطيه') + ' برمز ' + g('صاحبك', 'صديقتك') + ' (مسح أو كتابة). أيٌّ منكما يقدر يرنّ على الآخر فورًا ليستيقظا معًا، بلا حسابات ولا كلمات سر.</p></div>' + (frdMsg ? '<p class="hint">' + esc(frdMsg) + '</p>' : '') + '<div class="sec"><input id="frdName" class="tin" maxlength="30" placeholder="' + g('اكتب اسمك كما يعرفك أصحابك', 'اكتبي اسمك كما يعرفك صديقاتك') + '" autocomplete="off"><div class="btns"><button class="btn" data-act="frdInit">أنشئ رمزي</button></div></div>';
 }
 function frdNshPlayerHTML() { return '<button class="row" data-act="sohbaNshToggle" style="width:100%;cursor:pointer;background:none;border:1px solid var(--line);margin-bottom:10px" aria-pressed="' + sohbaNshPlaying + '"><span class="n">' + (sohbaNshPlaying ? '⏸ إيقاف نشيد الترحيب' : '▶ نشيد «لي صاحب» — بدر النفيس') + '<small>يشتغل تلقائيًا كل ما تفتح صُحبة الأصحاب</small></span></button>'; }
-function frdHTML() { return '<div class="wrap fam">' + backBar('صُحبة', 'رنّة الفجر والقيام') + frdNshPlayerHTML() + (D ? frdMainHTML() : frdChooseHTML()) + frdSoundHTML() + '</div>'; }
+/* تجربة شكل الرنّة على نفس الموبايل (تحديث 186): تظهر في تطبيق الأندرويد فقط */
+function frdPlug() { try { const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SohbaFcm; return p && typeof p.test === 'function' && window.Capacitor.isNativePlatform() ? p : null; } catch (e) { return null; } }
+function frdAdhanPref() { try { const p = frdPlug(); if (p) p.setPrefs({ adhan: 'a_' + String(adhanIdFor('fajr')).replace(/^b/, '') }).catch(() => {}); } catch (e) { /* تجاهل */ } }
+function frdTestHTML() {
+  if (!frdPlug()) return '';
+  return '<div class="sec"><h3>' + g('جرّب', 'جرّبي') + ' شكل الرنّة على موبايلك</h3><p class="hint">' + g('اضغط ثم اقفل', 'اضغطي ثم اقفلي') + ' الشاشة: سترنّ بعد ٧ ثوانٍ بالصوت المختار في الأعلى.</p><div class="btns"><button class="btn ghost" data-act="frdTest">تجربة الرنّة</button></div></div>';
+}
+function frdTest() {
+  const p = frdPlug(); if (!p) return;
+  stopAudio(); sohbaNshPlaying = false; frdAdhanPref();
+  p.test({ kind: frdKind, sound: frdSound, from: g('تجربة', 'تجربة'), delay: 7 }).then(() => toast('سترنّ بعد ٧ ثوانٍ…')).catch(() => toast('تعذّرت التجربة.'));
+  renderApp();
+}
+function frdHTML() { return '<div class="wrap fam">' + backBar('صُحبة', 'رنّة الفجر والقيام') + frdNshPlayerHTML() + (D ? frdMainHTML() : frdChooseHTML()) + frdSoundHTML() + frdTestHTML() + '</div>'; }
 function frdAct(a, d) {
   switch (a) {
     case 'frdInit': frdInit(); return true;
@@ -12094,6 +12107,7 @@ function frdAct(a, d) {
     case 'frdShare': { const link = famBase() + '/f/' + D.code; doShare('أضفني في صُحبة لنرنّ لبعض وقت الفجر والقيام: ' + link, link); return true; }
     case 'frdSetKind': frdKind = d.v === 'qiyam' ? 'qiyam' : 'fajr'; renderApp(); return true;
     case 'frdSetSound': frdSound = FRD_SN[d.v] ? d.v : 'n13'; store.set('qurra.frdSnd', frdSound); frdPreview(frdSound); sohbaNshPlaying = false; renderApp(); return true;
+    case 'frdTest': frdTest(); return true;
     case 'frdRing1': frdRing(d.p, false); return true;
     case 'frdRingAll': frdRing(null, true); return true;
     case 'frdRm': frdConfirm = 'rm:' + d.p; renderApp(); return true;
@@ -12114,6 +12128,7 @@ async function sohbaFcmEnsure() {
     const plug = (() => { try { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SohbaFcm; } catch (e) { return null; } })();
     if (!plug || typeof plug.token !== 'function') return;
     let r = null; try { r = await plug.token(); } catch (e) { r = null; }
+    frdAdhanPref();
     const tok = r && r.token; if (!tok) return;
     const fresh = tok !== sohbaFcmLast; sohbaFcmLast = tok;
     if (typeof F !== 'undefined' && F && F.role === 'c' && F.tok && (fresh || !F.fcmSent)) { try { const rr = await famCall('/api/pushreg', { tok: F.tok, fcm: tok }); if (rr.j && rr.j.ok) { F.fcmSent = true; famSave(); } } catch (e) { /* تجاهل */ } }
@@ -14592,7 +14607,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 185;
+const APP_BUILD = 186;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
