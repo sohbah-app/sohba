@@ -1683,6 +1683,27 @@ body:not(.night) .khform .khmeta{color:var(--ink);opacity:.82}
 .mr.full.tjfrm:not(.msp):not(.zm).rv .mpw,.mr.full.tjfrm:not(.msp):not(.zm).play .mpw{width:100%}
 .mr[data-th=night] .tjfr,.mr[data-th=nightwarm] .tjfr{filter:brightness(.55)}
 
+/* تحديث 182: زرّان متساويان في بطاقتي السلام والمسجد (كل ما يُضغط يبدو زرًا) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:6px}
+.hirow .hic{padding:8px 12px;gap:0}.hirow{margin-bottom:8px}
+.duo>.btn,.duo>.duob,.duo>.updchip,.mqc2 .duo>.duob.mqset,.hil+.duo>.updchip{box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin:0;padding:3px 8px;border-radius:13px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 14.5px/1.35 var(--font);cursor:pointer}
+.mqc2 .duo>.duob.mqset{background:var(--card);border:1.5px solid #3E7CB1;color:#1F5684}
+.duo>.updchip{border:1.5px solid var(--accent)}
+.duo>.hidt{display:flex;flex-direction:column;justify-content:center;margin:0;line-height:1.55}
+.duo>.hidt:only-child{grid-column:1/-1}
+/* بطاقة المسجد لبني */
+.mqc.mqc2{background:#E4F1FB;border-color:#A6CBEA}
+.mqc.mqc2.now{background:#D5E9FA;border-color:#3E7CB1}
+.mqc2 .mqh b{color:#173F63}
+.mqc2 small{color:#345B7C}
+body.night[data-mode] .mqc.mqc2{background:#17304A;border-color:#3D6C97}
+body.night[data-mode] .mqc2 .mqh b,body.night[data-mode] .mqc2 small{color:#E6F2FC}
+body.night[data-mode] .mqc2 .duo>.duob.mqset{background:transparent;border-color:#8FBDE6;color:#E6F2FC}
+/* اختيارات الختمة في سطر واحد */
+.khform .khchips{flex-wrap:nowrap;gap:4px}
+.khform .khchips .chip{flex:1 1 auto;min-width:0;white-space:nowrap;padding-inline:3px;font-size:clamp(11px,3.45vw,13px)}
+.sec.khrem .khsn{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -9285,7 +9306,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     const sunHTML = (h.W.times && h.W.times.sunrise) ? (() => { const sr = h.W.times.sunrise, inSr = h.t >= sr && h.t < sr + 20 * MIN; return '<div class="srow top' + (inSr ? ' now' : '') + '"><div class="n">الشروق<small>' + (h.t >= sr ? 'دخل وقت الشروق' : 'يخرج به وقت الفجر') + '</small></div><div class="t">' + fmt(sr) + '</div><span class="s">' + (inSr ? 'الآن' : h.t >= sr ? 'مضى' : 'لم يحن') + '</span></div>'; })() : '';
     const hi = S.name ? 'السلام عليكم يا ' + esc(S.name) : 'السلام عليكم';
     return '<div class="wrap"><div class="top"><div class="brand"><span class="blogo" aria-hidden="true"></span><span>' + APP + '<small>صحبة تقرّبنا إلى الله</small></span></div><div class="topbtns"><button class="icon-btn pal ntb" data-act="ntOpen" aria-label="الوضع الليلي" aria-expanded="' + !!ntOpen + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button class="icon-btn pal" data-act="tpToggle" aria-label="تغيير الشكل واللون والخط" aria-expanded="' + !!tpOpen + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.400 0 2-.900 2-1.800 0-1.200-1-1.500-1-2.700 0-1 .800-1.500 1.800-1.500H17a4 4 0 0 0 4-4c0-4.400-4-8-9-8z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button><button class="icon-btn pal" data-act="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5l1.2 2.7 2.9-.6 1 2.8 2.8 1-.6 2.9 2.2 1.7-2.2 1.7.6 2.9-2.8 1-1 2.8-2.9-.6-1.2 2.7-1.2-2.7-2.9.6-1-2.8-2.8-1 .6-2.9L2.5 13l2.2-1.7-.6-2.9 2.8-1 1-2.8 2.9.6z"/></svg></button></div></div>' + (ntOpen ? nightStrip() : '') + (tpOpen ? themeStrip() : '')
-      + (typeof nvHomeCard === 'function' ? nvHomeCard() : '') + '<div class="hirow">' + avatarHTML(64) + '<div class="hic"><div class="hil"><b>' + hi + '</b>' + (typeof updChipHTML === 'function' ? updChipHTML() : '') + '</div><span class="hidt">' + esc(greg(h.t)) + ' · ' + esc(hijri(h.t)) + '</span></div></div>' + (typeof updBannerHTML === 'function' ? updBannerHTML() : '') + dayNudgeHTML()
+      + (typeof nvHomeCard === 'function' ? nvHomeCard() : '') + '<div class="hirow">' + avatarHTML(64) + '<div class="hic"><div class="hil"><b>' + hi + '</b></div><div class="duo"><span class="hidt"><span>' + esc(greg(h.t)) + '</span><span>' + esc(hijri(h.t)) + '</span></span>' + (typeof updChipHTML === 'function' ? updChipHTML() : '') + '</div></div></div>' + (typeof updBannerHTML === 'function' ? updBannerHTML() : '') + dayNudgeHTML()
       + (typeof mqHomeCard === 'function' ? mqHomeCard() : '')
       + '<section class="hero"><div class="hero-row"><span>' + esc(city().n) + '</span><span class="count">نورك اليوم ' + n + ' من 5</span></div>'
       + '<div class="focus"><div class="lbl" id="hlbl">' + heroLbl(h) + '</div><div class="nm">' + pname(h.focus.key, PT.dateKey(PT.civilDate(h.focus.start, h.loc.tz))) + '</div><div class="since">' + (h.t >= h.focus.start ? 'دخل وقتها ' : 'يدخل وقتها ') + fmt(h.focus.start) + (h.focus.start - h.t > 12 * 3600e3 ? ' (غدًا)' : '') + '</div><div class="cd" id="cd">' + cd(h.toGo) + '</div><div class="sub">' + (heroNext(h) ? 'يخرج وقتها بعد' : h.sub) + '</div>' + heroNextHTML(h) + '</div>' + lightsHTML(states, h.dk, h.W.list.map((w) => fmt(w.start).replace(' ', ''))) + heroMissedHTML(h) + '</section>'
@@ -12320,13 +12341,17 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       + '<div class="khst3"><div><b>' + ar(khStreak(K)) + '</b><small>أيام متتالية</small></div><div><b>' + ar(S.khn || 0) + '</b><small>ختمات مكتملة</small></div><div><b>' + ar(Math.max(0, K.days - P.idx - (P.done ? 1 : 0))) + '</b><small>يوم متبقٍ</small></div></div></div>'
       + (next || prev ? khFold('more', 'الأوراد القادمة والسابقة', (next ? '<h4 class="khh4">القادمة</h4><div class="khlist">' + next + '</div>' : '') + (prev ? '<h4 class="khh4">السابقة</h4><div class="khlist">' + prev + '</div>' : '')) : '');
   }
-  function khSettingsHTML() {
+  /* تحديث 182 بطلب محمد: قسم «التذكيرات والسنن» خرج من ختمتي، وانتقل كاملًا إلى «المزيد ← التحكم في كل شيء» (khRemHTML) */
+  function khRemHTML() {
     const K = S.kh, sn = S.sn || {}, ro = (k, lbl, d) => { const x = sn[k] || {}; return '<div class="khsn"><label class="khck"><input type="checkbox" data-sn="' + k + '"' + (x.on ? ' checked' : '') + '> ' + lbl + '</label>' + (x.on ? '<input type="time" class="tin" data-snt="' + k + '" value="' + esc(x.t || d) + '" aria-label="ساعة التذكير">' : '') + '</div>'; };
-    return khFold('sn', 'التذكيرات والسنن', '<div class="khset">'
+    return '<div class="sec khrem"><h3>تذكيرات القرآن</h3><div class="khset">'
       + (K && K.on ? '<div class="khsn"><label class="khck"><input type="checkbox" id="khrm2"' + (K.rm ? ' checked' : '') + '> ذكّرني بوردي كل يوم</label>' + (K.rm ? '<input type="time" class="tin" id="khrt2" value="' + esc(K.rm) + '" aria-label="ساعة تذكير الورد">' : '') + '</div>' : '')
       + ro('mulk', 'سورة الملك قبل النوم', '21:00') + ro('baq', 'سورة البقرة (تُقرأ في البيت)', '20:30')
-      + '<p class="hint">تذكير سورة الكهف يوم الجمعة يعمل تلقائيًا من قبل.</p></div>')
-      + (K && K.on ? (qv.khconf ? '<div class="khconf"><p>تنهي هذه الختمة وتبدأ غيرها؟ يُحذف تقدّمك فيها.</p><div class="khbtns"><button class="btn ghost" data-act="khrestart2">نعم، ابدأ ختمة جديدة</button><button class="btn" data-act="khno">لا</button></div></div>' : '<button class="btn ghost khrs" data-act="khrestart">إنهاء هذه الختمة وبدء ختمة جديدة</button>') : '');
+      + '<p class="hint">تذكير سورة الكهف يوم الجمعة يعمل تلقائيًا من قبل.</p></div></div>';
+  }
+  function khSettingsHTML() {
+    const K = S.kh;
+    return K && K.on ? (qv.khconf ? '<div class="khconf"><p>تنهي هذه الختمة وتبدأ غيرها؟ يُحذف تقدّمك فيها.</p><div class="khbtns"><button class="btn ghost" data-act="khrestart2">نعم، ابدأ ختمة جديدة</button><button class="btn" data-act="khno">لا</button></div></div>' : '<button class="btn ghost khrs" data-act="khrestart">إنهاء هذه الختمة وبدء ختمة جديدة</button>') : '';
   }
   function khHTML() {
     const act = khOn(), g = qv.kseg === 't' || qv.kseg === 's' ? qv.kseg : 'r';
@@ -14286,6 +14311,7 @@ function ctlHTML() {
     + meetCardHTML()
     + '<div class="sec"><div class="btns"><button class="btn ghost" data-act="ctlAll" data-v="1">تشغيل الكل</button><button class="btn ghost" data-act="ctlAll" data-v="0">إيقاف الكل</button></div></div>'
     + '<div class="sec ctl">' + rows + '</div>'
+    + (typeof khRemHTML === 'function' ? khRemHTML() : '')
     + '<div class="sec"><h3>زر الصوت أثناء الأذان والتذكيرات والأناشيد</h3><p>زر الصوت الجانبي يعمل كالمعتاد أثناء الأذان والتذكير والنشيد: كل ضغطة خفض توطّي الصوت حتى الصمت بعد نحو ٥ ضغطات، ورفع الصوت يعلّيه. الصوت لا يُقفل بالزر، يبقى شغالا بصمت حتى ينتهي، وزر «إيقاف» في الإشعار والتطبيق يوقفه نهائيا. ويمكنك اختياريا جعل عدد من ضغطات الخفض المتتالية يوقفه نهائيا. ينطبق على كل أصوات صحبة. الافتراضي: لا يوقف أبدا.</p><div class="mhrs">' + [[0, 'لا توقف أبدًا (الافتراضي)'], [2, '٢ ضغطات'], [3, '٣ ضغطات'], [4, '٤ ضغطات'], [5, '٥ ضغطات']].map((o) => '<button data-act="volN" data-n="' + o[0] + '" aria-pressed="' + (volN() === o[0]) + '">' + o[1] + '</button>').join('') + '</div></div>'
     + '<div class="sec mot"><h3>إيقاف الأذان بحركة الهاتف</h3><p>اختياري ومطفأ افتراضيًا. لو فعّلته، يتوقف الأذان أو التذكير الجاري فورًا إذا <b>قلبت الهاتف على وجهه</b> أو <b>هززته هزّتين سريعتين</b>. زر «إيقاف» في الإشعار وزر الصوت يعملان كالمعتاد. يعمل والشاشة مقفولة. <b>جرّب الزر أولًا</b> للتأكد أن هاتفك يلتقط الحركة قبل أن تعتمد عليه.</p><div class="mhrs">' + [['off', 'متوقف (الافتراضي)'], ['flip', 'قلب الهاتف'], ['shake', 'هزّ الهاتف'], ['both', 'الاثنان']].map((o) => '<button data-act="motionSet" data-m="' + o[0] + '" aria-pressed="' + (motionMode() === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' + (motionMode() === 'off' ? '' : '<div class="btns"><button class="btn" data-act="motionTest">جرّب الآن (اقلب أو هزّ الهاتف خلال ٢٥ ثانية)</button></div>') + '</div>'
     + '<div class="sec"><h3>أماكن أخرى</h3><div class="bgrid"><button class="btn ghost" data-act="vsOpen">مواعيد الأصوات والساعة</button><button class="btn ghost" data-act="hgo" data-v="sched">جدول مواعيدي</button><button class="btn ghost" data-act="hgo" data-v="ready">جاهزية التذكير</button><button class="btn ghost" data-act="hgo" data-v="evlog">سجل الأصوات والعداد</button><button class="btn ghost" data-act="settings">الإعدادات والخط</button></div></div></div>';
@@ -14399,7 +14425,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 181;
+const APP_BUILD = 182;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -17125,7 +17151,7 @@ function mqHomeCard() {
   }
   const w = mqCurWin(), lv = mqLevel();
   const warn = !st.dnd ? '<small class="mqw">ينقصه إذن «عدم الإزعاج» ليعمل</small>' : '';
-  return '<div class="mqc mqc2' + (w ? ' now' : '') + '"><div class="mqh"><b>وضع المسجد شغّال</b><button class="mqset" data-act="mopen" data-v="mqmode" aria-label="إعدادات وضع المسجد">الإعدادات ›</button></div><small>' + (w ? 'وقت صلاة ' + esc(w.n) + ' الآن · ' : '') + (lv === 3 ? 'يتعرف على المسجد تلقائيا' : 'اضغط الزر عند دخول المسجد') + '</small>' + warn + '<button class="btn gold" data-act="mqNow">أنا في المسجد الآن</button></div>';
+  return '<div class="mqc mqc2' + (w ? ' now' : '') + '"><div class="mqh"><b>وضع المسجد شغّال</b></div><small>' + (w ? 'وقت صلاة ' + esc(w.n) + ' الآن · ' : '') + (lv === 3 ? 'يتعرف على المسجد تلقائيا' : 'اضغط الزر عند دخول المسجد') + '</small>' + warn + '<div class="duo"><button class="btn gold" data-act="mqNow">أنا في المسجد الآن</button><button class="duob mqset" data-act="mopen" data-v="mqmode" aria-label="إعدادات وضع المسجد">الإعدادات</button></div></div>';
 }
 function mqPageHTML() {
   const top = (sub) => '<div class="top"><div class="brand">وضع المسجد<small>' + sub + '</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>';
