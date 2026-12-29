@@ -1508,6 +1508,36 @@ body.tlm #app{padding-bottom:70px}
 .dlask p{margin:6px 0;line-height:1.7}
 .dlask button{width:100%;margin-top:8px}
 
+/* تحديث 176: تناسق كارتي المصحف */
+.offq .offpg{text-align:center}
+.offq .offpg>h3{text-align:center}
+.offq .pksq{display:none}
+.offq .pkc{display:block}
+.offq .pkc .pkbody{align-items:stretch}
+.offq .offpg .btns{display:flex;flex-direction:column;gap:8px;margin:8px 0 0}
+.offq .offpg .btn{display:block;width:100%;margin:8px 0 0}
+.offq .offpg .btns .btn{margin:0}
+.dlask .dlwhat{font-size:15px}
+/* تحديث 176: لون الصفحة والسطوع على صفحة القراءة */
+.qxpal{pointer-events:auto;margin:0 8px 6px;padding:10px 12px;border-radius:18px;background:var(--qxbg);color:var(--qxink);border:1px solid var(--qxline);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.qxpal .mfsw{justify-content:space-between;gap:6px;margin:8px 0 6px}
+.qxpal .mfsw button{width:40px;height:40px;position:relative;margin-bottom:16px;border:2px solid var(--qxline)}
+.qxpal .mfsw button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font:700 11px var(--font);color:var(--qxink);white-space:nowrap}
+.qxpal .mfsw button[aria-pressed=true]{border-color:#B8862B;box-shadow:0 0 0 3px rgba(184,134,43,.45)}
+.qxpal .qxbr{display:flex;align-items:center;gap:10px;font:700 13px var(--font)}
+.qxpal .qxbr input{flex:1;min-width:0}
+.mr[data-br] .tjpg{filter:brightness(var(--mbr,1))}
+/* تحديث 176: المحتوى لا يدخل تحت شريط الساعة والبطارية */
+.wrap{padding-top:calc(18px + env(safe-area-inset-top))}
+body:not(:has(.mr))::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:18;pointer-events:none}
+.qxbot>.qxpal{width:calc(100% - 16px);box-sizing:border-box}
+/* تحديث 176: أدوات أقل وأوسع */
+.qxacts{grid-template-columns:repeat(4,1fr)}
+.qxacts button{font-size:13px}
+.qxnav{grid-template-columns:repeat(3,1fr)}
+.qxnav .qxdot{width:22px;height:22px;border-radius:50%;border:2px solid #B8862B;display:block;box-sizing:border-box}
+.qxbot>.qxcard:last-child{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -9639,7 +9669,13 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   const ayahText = (s, a) => { const q = quran(); return q[s] && q[s][a] ? q[s][a] : ''; };
   const qref = (r) => { const p = String(r).split(':'), rg = String(p[1]).split('-'), a0 = +rg[0], a1 = +(rg[1] || rg[0]), o = []; for (let a = a0; a <= a1; a++) o.push(ayahText(+p[0], a)); return o.join(' '); };
   const norm = (x) => String(x).replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
-  const qs = () => Object.assign({ th: 'cream' }, S.q || {});
+  const qs = () => {
+    /* مرة واحدة: نعيد السطوع إلى الكامل لمن خُفِّض عنده دون قصد فبدت الصفحة رمادية؛ والتحكم صار على الصفحة نفسها */
+    if (!S.brv) { S.brv = 1; if (S.q) delete S.q.br; }
+    /* «ثبّت هنا» و«المفضلة» كانا شيئًا واحدًا (موضع واحد)؛ دمجناهما وننقل الموضع المثبّت القديم */
+    if (S.qpin) { if (S.qpin.s && !(S.qfava || []).length && !(S.qmarks || []).length) S.qfava = [[S.qpin.s, S.qpin.a]]; delete S.qpin; }
+    return Object.assign({ th: 'cream' }, S.q || {});
+  };
   const juzOf = (s, a) => { let j = 1; for (let i = 0; i < JZ.length; i++) if (JZ[i][0] < s || (JZ[i][0] === s && JZ[i][1] <= a)) j = i + 1; return j; };
 
   /* ---------- الأحاديث والآيات للجمعة ورمضان (مراجَعة على الدرر السنية وsunnah.com) ---------- */
@@ -10232,15 +10268,24 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       top = '<div class="qxtop"><button data-act="qback" aria-label="رجوع إلى قائمة القرآن">' + mic('list') + '<span>القائمة</span></button>'
         + '<button class="qxtl" data-act="qindex" data-seg="sur"><b>سورة ' + SN[s] + ' ▾</b><small>الجزء ' + ar(juzOfPage(p)) + ' · صفحة ' + ar(p) + '</small></button>'
         + '<button class="qxtj" data-act="qtjtoggle" aria-pressed="' + tjOn() + '"><i></i><span>تجويد</span></button>'
-        + (qv.rv || TL.on ? '' : '<div class="qxsurah"><button class="hear" data-act="qxhear" data-s="' + s + '">' + mic('play') + '<span>' + (pageOf(s, 1) === p ? 'استمع لسورة ' + SN[s] : 'استمع من هذه الصفحة') + '</span></button><button class="tafs" data-act="qxtsu" data-s="' + s + '">' + mic('book') + '<span>تفسير سورة ' + SN[s] + '</span></button></div>') + '</div>';
+        + (qv.rv || (TL.on && !qv.sel) ? '' : '<div class="qxsurah"><button class="hear" data-act="qxhear" data-s="' + s + '">' + mic('play') + '<span>' + (pageOf(s, 1) === p ? 'استمع لسورة ' + SN[s] : 'استمع من هذه الصفحة') + '</span></button>' + (qv.sel ? '<button class="tafs" data-act="qtaf">' + mic('book') + '<span>تفسير الآية ' + ar(qv.sel.a) + '</span></button>' : '<button class="tafs" data-act="qxtsu" data-s="' + s + '">' + mic('book') + '<span>تفسير سورة ' + SN[s] + '</span></button>') + '</div>') + '</div>';
     }
-    const nav = () => { const mk = qxPages().some((x) => qMarks().indexOf(x) >= 0);
-      return '<div class="qxnav"><button data-act="qindex" data-seg="sur">' + mic('list') + '<span>الفهرس</span></button><button data-act="qtafp">' + mic('book') + '<span>التفسير</span></button><button data-act="qteach">' + mic('teach') + '<span>المعلّم</span></button><button data-act="qmark" id="mmk" class="' + (mk ? 'on' : '') + '" aria-pressed="' + mk + '">' + mic('star') + '<span>علامة</span></button><button data-act="qmenu">' + mic('dots') + '<span>المزيد</span></button></div>'; };
+    const nav = () => '<div class="qxnav"><button data-act="qteach">' + mic('teach') + '<span>المعلّم</span></button>'
+      + '<button data-act="qpal" aria-pressed="' + !!qv.pal + '"><i class="qxdot" style="background:' + ((QTH.find((x) => x[0] === qs().th) || QTH[0])[2]) + '"></i><span>لون الصفحة</span></button>'
+      + '<button data-act="qmenu">' + mic('dots') + '<span>المزيد</span></button></div>';
     if (qv.rv) bot = qxRvHTML();
-    else if (qv.ui && qv.sel) bot = qxCardHTML() + nav();
+    else if (qv.ui && qv.sel) bot = qxCardHTML();
     else if (TL.on) bot = talimBarHTML() + (qv.ui ? nav() : '');
-    else if (qv.ui) bot = '<div class="qxhint">المس أي آية لتظهر أدواتها</div>' + nav();
+    else if (qv.ui) bot = (qv.pal ? qxPalHTML() : '<div class="qxhint">المس أي آية لتظهر أدواتها</div>') + nav();
     return top + (bot ? '<div class="qxbot" id="qxbot">' + bot + '</div>' : '');
+  }
+  /* لون الصفحة والسطوع على الصفحة نفسها */
+  const QTH = [['cream', 'كريمي', '#FCF6EA'], ['paper', 'أبيض', '#FFFFFF'], ['mint', 'أخضر', '#E6EFDD'], ['blue', 'أزرق', '#D6E6F2'], ['sepia', 'ورقي', '#E3CF9F'], ['night', 'ليلي', '#1B1B1B']];
+  function qxPalHTML() {
+    const q = qs();
+    return '<div class="qxpal"><div class="qxch"><b>لون الصفحة</b><button class="qxx" data-act="qpal" aria-label="إغلاق">✕</button></div>'
+      + '<div class="mfsw">' + QTH.map((x) => '<button data-act="qth" data-v="' + x[0] + '" aria-pressed="' + (q.th === x[0]) + '" style="--sw:' + x[2] + '"><span>' + x[1] + '</span></button>').join('') + '</div>'
+      + '<label class="qxbr"><span>السطوع</span><input type="range" id="mbr" min="60" max="100" step="1" value="' + (q.br || 100) + '"></label></div>';
   }
   /* ---------- مراجعة الحفظ: اللمسة تُظهر، أو تُسمِع والآية مخفية، أو الاثنان ---------- */
   const rvMode = () => (['show', 'hear', 'both'].indexOf(S.rvTap) >= 0 ? S.rvTap : 'show');
@@ -10258,12 +10303,12 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   }
   const qxFirstHidden = () => { let n = -1; qxPages().sort((a, b) => a - b).some((p) => { const g = qxPageGis(p).find((x) => !qv.rv.open[x]); if (g === undefined) return false; n = g; return true; }); return n; };
   function qxCardHTML() {
-    const A = qv.sel, pin = qPin(), same = pin && pin.s === A.s && pin.a === A.a, fav = favAHas(A.s, A.a);
+    const A = qv.sel, fav = favAHas(A.s, A.a);
     const b = (act, ic, label, extra, on) => '<button data-act="' + act + '"' + (extra || '') + (on ? ' class="on"' : '') + '>' + mic(ic) + '<span>' + label + '</span></button>';
     return '<div class="qxcard"><div class="qxch"><b>سورة ' + SN[A.s] + ' · آية ' + ar(A.a) + '</b><button class="qxx" data-act="qxclose" aria-label="إغلاق">✕</button></div>'
       + tlRecBtnHTML(tlRecId())
       + '<div class="qxmain"><button class="qxbtn gold" data-act="qxplay">' + mic('play') + ' استمع للآية</button><button class="qxbtn line" data-act="qxfrom">من هنا وأكمل</button></div>'
-      + '<div class="qxacts">' + b('qxrep', 'rep', 'كرّر للحفظ') + b('qtaf', 'book', 'التفسير') + b(same ? 'qunpin' : 'qpin', 'pin', same ? 'إلغاء التثبيت' : 'ثبّت هنا', '', same) + b('qfava', 'star', 'المفضلة', '', fav) + b('hfayah', 'check', 'حفظتها', ' data-m="ayah"') + b('qcopy', 'copy', 'نسخ') + '</div></div>';
+      + '<div class="qxacts">' + b('qxrep', 'rep', 'كرّر للحفظ') + b('qfava', 'star', 'المفضلة', '', fav) + b('hfayah', 'check', 'حفظتها', ' data-m="ayah"') + b('qcopy', 'copy', 'نسخ') + '</div></div>';
   }
   /* تحديث الأدوات والتظليل في مكانها بلا إعادة رسم الصفحة (لا وميض) */
   function qxRefresh() {
@@ -10315,7 +10360,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       const it = (act, ic, c, b, sm, extra) => '<button class="qxtile" style="--tc:' + c + '" data-act="' + act + '"' + (extra || '') + '><i>' + mic(ic) + '</i><b>' + b + '</b>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>';
       title = 'المزيد'; body = '<div class="qxtiles">'
         + it('qxtsu', 'book', '#0F6B3F', 'تفسير سورة ' + SN[su], 'يعمل بلا إنترنت', ' data-s="' + su + '"')
-        + it('qlisten', 'play', '#B7791F', 'تلاوة السورة وتنزيلها', 'سورة ' + SN[su] + ' بروايات أكثر')
+        + it('qlisten', 'play', '#B7791F', 'تلاوة السورة وتنزيلها', 'سورة ' + SN[su] + ' بأصوات شيوخ كثيرين')
         + it('qrv', 'eye', '#6D4AA8', 'مراجعة الحفظ', 'تُخفى الآيات')
         + it('qtajweed', 'teach', '#B4452F', 'مصحف التجويد', tjOn() ? 'مفعّل · دليل الألوان' : 'ملوّن مع دليل الألوان')
         + it('qsearch', 'search', '#1F6FB2', 'بحث في الآيات', 'بكلمة منها')
@@ -10328,7 +10373,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     } else if (k === 'set') {
       const q = qs(), th = [['cream', 'كريمي مريح (الافتراضي)', '#FCF6EA'], ['ivory', 'عاجي فاتح', '#FFFDF6'], ['mint', 'أخضر هادئ مريح', '#E6EFDD'], ['paper', 'كما في المطبوع', '#FFFFFF'], ['warm', 'دافئ', '#F6EBD6'], ['sepia', 'ورقي قديم', '#E3CF9F'], ['green', 'أخضر هادئ', '#DDEBD3'], ['blue', 'أزرق فاتح', '#D6E6F2'], ['rose', 'وردي', '#F3DADA'], ['gray', 'رمادي', '#D9D9D9'], ['night', 'ليلي', '#1B1B1B'], ['nightwarm', 'ليلي دافئ', '#2A2116']].map((x) => '<button data-act="qset" data-k="th" data-v="' + x[0] + '" aria-pressed="' + (q.th === x[0]) + '"><i class="qsw" style="background:' + x[2] + '"></i>' + x[1] + '</button>').join(''),
         spm = [['auto', 'تلقائي'], ['1', 'صفحة واحدة'], ['2', 'صفحتان']].map((x) => '<button data-act="qset" data-k="sp" data-v="' + x[0] + '" aria-pressed="' + ((q.sp || 'auto') === x[0]) + '">' + x[1] + '</button>').join('');
-      title = 'إعدادات القراءة'; body = '<div class="qrow qcol"><span>الخلفية</span><div class="seg">' + th + '</div></div><div class="qrow qcol"><span>إطار الصفحة</span><div class="seg">' + [['0', 'بلا إطار (أكبر وأريح)'], ['1', 'مع الإطار كما في المطبوع']].map((x) => '<button data-act="qset" data-k="fr" data-v="' + x[0] + '" aria-pressed="' + ((q.fr === '1' ? '1' : '0') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="qrow qcol"><span>عرض الصفحات (صفحتان متقابلتان كالمصحف الورقي)</span><div class="seg">' + spm + '</div></div><div class="qrow qcol"><span>سطوع الصفحة</span><input type="range" id="mbr" min="45" max="100" step="1" value="' + (q.br || 100) + '" aria-label="سطوع الصفحة"></div><div class="qrow"><span>إبقاء الشاشة مضاءة أثناء القراءة</span><div class="seg"><button data-act="qset" data-k="wake" data-v="1" aria-pressed="' + (q.wake === '1') + '">نعم</button><button data-act="qset" data-k="wake" data-v="0" aria-pressed="' + (q.wake !== '1') + '">لا</button></div></div><p class="note">المس أي آية لتظهر أدواتها. يمكنك تقليب الصفحات بالسحب من اليسار إلى اليمين للصفحة التالية، أو بالأسهم. الصفحات هي صفحات المصحف المطبوع نفسها.</p>';
+      title = 'إعدادات القراءة'; body = '<div class="qrow qcol"><span>الخلفية</span><div class="seg">' + th + '</div></div><div class="qrow qcol"><span>إطار الصفحة</span><div class="seg">' + [['0', 'بلا إطار (أكبر وأريح)'], ['1', 'مع الإطار كما في المطبوع']].map((x) => '<button data-act="qset" data-k="fr" data-v="' + x[0] + '" aria-pressed="' + ((q.fr === '1' ? '1' : '0') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="qrow qcol"><span>عرض الصفحات (صفحتان متقابلتان كالمصحف الورقي)</span><div class="seg">' + spm + '</div></div><div class="qrow qcol"><span>سطوع الصفحة</span><input type="range" id="mbr" min="60" max="100" step="1" value="' + (q.br || 100) + '" aria-label="سطوع الصفحة"></div><div class="qrow"><span>إبقاء الشاشة مضاءة أثناء القراءة</span><div class="seg"><button data-act="qset" data-k="wake" data-v="1" aria-pressed="' + (q.wake === '1') + '">نعم</button><button data-act="qset" data-k="wake" data-v="0" aria-pressed="' + (q.wake !== '1') + '">لا</button></div></div><p class="note">المس أي آية لتظهر أدواتها. يمكنك تقليب الصفحات بالسحب من اليسار إلى اليمين للصفحة التالية، أو بالأسهم. الصفحات هي صفحات المصحف المطبوع نفسها.</p>';
     }
     return '<div class="msheet' + (k === 'taf' || k === 'teach' ? ' ' + k : '') + '" id="msheet" role="dialog" aria-label="' + title + '"><div class="msh"><b>' + title + '</b><button class="icon-btn" data-act="qclose" aria-label="إغلاق">✕</button></div><div class="msb">' + body + '</div></div>';
   }
@@ -10379,9 +10424,9 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       if (m === 'both') qv.rv.open[gi] = 1;
       qxRvPlay(gi); return;
     }
-    if (!w) { qv.ui = !qv.ui; qv.sel = null; qxRefresh(); return; }
+    if (!w) { qv.ui = !qv.ui; qv.sel = null; qv.pal = false; qxRefresh(); return; }
     const A = qxAt(w, x, y); if (!A) return;
-    if (!long && qv.ui && qv.sel && qv.sel.s === A.s && qv.sel.a === A.a) { qv.ui = false; qv.sel = null; }
+    if (!long && qv.ui && qv.sel && qv.sel.s === A.s && qv.sel.a === A.a) qv.sel = null;
     else qxSelect(A);
     qxRefresh();
   }
@@ -10466,7 +10511,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       case 'qzin': mZoom((qv.z || 1) + 0.25); return true;
       case 'qzout': mZoom((qv.z || 1) - 0.25); return true;
       case 'qzdone': { qv.zb = false; mZoom(1); const b = $('#qxzbar'); if (b) b.remove(); return true; }
-      case 'qxclose': qv.ui = false; qv.sel = null; qxRefresh(); return true;
+      case 'qxclose': { const back = !qv.rv && (qv.sel || qv.pal); qv.ui = !!back; qv.sel = null; qv.pal = false; qxRefresh(); return true; }
       case 'qxplay': { const A = qv.sel; if (!A) return true; tlStart(A.s, A.a, '', { to: ayahIndex(A.s, A.a), rA: 1, rR: 1, gap: false, one: true }); return true; }
       case 'qxfrom': { const A = qv.sel; if (!A) return true; tlStart(A.s, A.a, '', { gap: false }); return true; }
       case 'qxlisten': { const f = qv.sel ? [qv.sel.s, qv.sel.a] : firstAyahOfPage(qv.p); tlStart(f[0], f[1], '', { gap: false }); return true; }
@@ -10517,6 +10562,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       case 'qclose': qv.sheet = null; renderApp(); return true;
       case 'qgo': { const i = $('#mgoin'); mGo(i ? i.value : qv.p); return true; }
       case 'qnight': { const q = qs(); q.th = (q.th === 'night' || q.th === 'nightwarm') ? 'cream' : 'night'; S.q = q; save(); const mr = $('#mr'); if (mr) mr.dataset.th = q.th; document.body.dataset.qth = q.th; return true; }
+      case 'qpal': qv.pal = !qv.pal; qxRefresh(); return true;
       case 'qth': { const q = qs(); q.th = d.v; S.q = q; save(); const mr = $('#mr'); if (mr) { mr.dataset.th = q.th; mr.querySelectorAll('.mfsw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === q.th)); } document.body.dataset.qth = ({ cream: 'paper', ivory: 'paper', mint: 'paper', nightwarm: 'night' })[q.th] || q.th; return true; }
       case 'qsp': { const q = qs(); q.sp = qv._sp ? '1' : '2'; S.q = q; save(); renderApp(); return true; }
       case 'qset': { const q = qs(); q[d.k] = d.v; S.q = q; save(); renderApp(); return true; }
@@ -14031,7 +14077,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 175;
+const APP_BUILD = 176;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -15266,13 +15312,14 @@ function tlDlListenOn() {
   } catch (e) { tlDlListen = false; }
 }
 /* list: [[سورة، من آية، إلى آية]] */
-async function tlQueue(rid, list, mb) {
+async function tlQueue(rid, list, mb, what) {
   if (!tlCanDl() || tlIsFile(rid)) return;
   if (TL_DL) { toast('هناك تنزيل جارٍ. انتظر حتى يكتمل أو أوقفه.'); return; }
   const folder = tlDlF(rid), total = list.reduce((n, x) => n + x[2] - x[1] + 1, 0);
   /* تنبيه قبل أي تنزيل كبير حتى لا تُستهلك الباقة دون علم صاحبها */
   const need = Math.round(offMB(rid, list) * Math.max(0, total - offHaveN(rid, list)) / Math.max(1, total));
-  if (need >= TL_BIG_MB && !(await tlAsk(need))) return;
+  const nm = what || (list.length === 1 ? 'سورة ' + SN[list[0][0]] : 'المصحف كاملًا');
+  if (need >= TL_BIG_MB && !(await tlAsk(need, 'صوت ' + nm + (total < 6236 ? ' فقط، وليس المصحف كله' : ''), tlRecObj(rid)[1]))) return;
   if (TL_DL) return;
   tlDlListenOn();
   TL_DL = { folder, rid, done: 0, total, starting: true }; tlDlRepaint();
@@ -15286,13 +15333,13 @@ async function tlQueue(rid, list, mb) {
   }
 }
 const TL_BIG_MB = 100;
-function tlAsk(mb) {
+function tlAsk(mb, what, who) {
   return new Promise((done) => {
     const old = document.getElementById('dlask'); if (old) old.remove();
     const cell = !!(navigator.connection && navigator.connection.type === 'cellular');
     const el = document.createElement('div');
     el.id = 'dlask'; el.className = 'dlask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-    el.innerHTML = '<div class="dlbox"><h3>تنبيه: تنزيل كبير</h3><p class="dlsz">' + offSize(mb) + '</p>'
+    el.innerHTML = '<div class="dlbox"><h3>تنبيه: تنزيل كبير</h3><p class="dlsz">' + offSize(mb) + '</p><p class="dlwhat"><b>' + what + '</b><br><small>بصوت ' + who + '</small></p>'
       + '<p>' + (cell ? 'أنت الآن على <b>بيانات الموبايل</b>، وهذا الحجم سيُخصم من باقتك.' : 'لو كنت على بيانات الموبايل فسيُخصم هذا الحجم من باقتك.') + '</p>'
       + '<p>الأفضل التنزيل على شبكة Wi-Fi.</p>'
       + '<button class="qxbtn gold big" data-dl="1">نزّل الآن</button><button class="btn ghost" data-dl="0">إلغاء</button></div>';
@@ -15740,7 +15787,7 @@ function offMushafHTML() {
   if (!card) body = pkNative() ? '<p class="offok">✓ صفحات المصحف داخل التطبيق وتعمل بلا إنترنت.</p>'
     : /^localhost|^127\./.test(location.hostname) ? '<p class="offok">✓ برنامج الكمبيوتر ينزّل صفحات المصحف تلقائيًا وتعمل بلا إنترنت.</p>'
       : '<p class="note">في نسخة المتصفح تبقى الصفحات التي فتحتها فقط. للمصحف كاملًا بلا إنترنت استعمل تطبيق أندرويد أو برنامج الكمبيوتر.</p>';
-  return '<section class="offsec"><h3>المصحف العادي</h3>' + body + '</section>';
+  return '<section class="offsec offpg"><h3>المصحف العادي</h3>' + body + '</section>';
 }
 /* ---------- ٢. مصحف التجويد ---------- */
 function offTjInner() {
@@ -15748,10 +15795,12 @@ function offTjInner() {
   if (!tjCanCache()) body = '<p class="note">هذا الجهاز لا يدعم حفظ صفحات التجويد. تعمل مع الإنترنت.</p>';
   else if (TJD.busy) body = '<p>جارٍ تنزيل صفحات التجويد… ' + offPct(TJD.n, 604) + '</p>' + offBar(TJD.n, 604) + '<p class="note">خلّ التطبيق مفتوحًا حتى يكتمل (دقائق قليلة).</p><button class="btn ghost" data-act="qofftjstop">إيقاف</button>';
   else if (TJD.n >= 604) body = '<p class="offok">✓ صفحات التجويد كلها على جهازك وتعمل بلا إنترنت.</p>'
-    + (offS().ask === 'tj' ? '<div class="btns"><button class="btn ghost" data-act="qofftjdel">تأكيد الحذف</button><button class="btn ghost" data-act="qoffno">إلغاء</button></div>' : '<button class="btn ghost" data-act="qoffask" data-v="tj">حذف من الجهاز</button>');
+    + (offS().ask === 'tj' ? '<div class="btns"><button class="btn ghost" data-act="qofftjdel">تأكيد الحذف</button><button class="btn ghost" data-act="qoffno">إلغاء</button></div>' : '<button class="btn ghost" data-act="qoffask" data-v="tj">حذف من الجهاز · يوفّر نحو ' + ar(50) + ' ميجا</button>');
   else body = (TJD.err ? '<p class="pkw">توقف التنزيل. تأكد من الإنترنت ثم اضغط ليكمل.</p>' : '')
-    + '<p class="note">' + (TJD.n > 0 ? 'محفوظ منها ' + ar(TJD.n) + ' من ' + ar(604) + ' صفحة.' : 'نحو ' + ar(50) + ' ميجا، تُنزَّل مرة واحدة.') + '</p>'
-    + '<button class="btn gold" data-act="qofftj">' + (TJD.n > 0 ? 'أكمل تنزيل التجويد' : 'نزّل مصحف التجويد') + '</button>';
+    + '<p class="note">' + (TJD.n > 0 ? 'محفوظ منها ' + ar(TJD.n) + ' من ' + ar(604) + ' صفحة.' : 'تُنزَّل مرة واحدة وتبقى على هاتفك.') + '</p>'
+    + '<button class="btn gold" data-act="qofftj">' + (TJD.n > 0 ? 'أكمل التنزيل · الباقي نحو ' + ar(Math.max(1, Math.round(50 * (604 - TJD.n) / 604))) + ' ميجا' : 'نزّل مصحف التجويد · نحو ' + ar(50) + ' ميجا') + '</button>'
+    + (TJD.n > 0 ? (offS().ask === 'tj' ? '<div class="btns"><button class="btn ghost" data-act="qofftjdel">تأكيد الحذف</button><button class="btn ghost" data-act="qoffno">إلغاء</button></div>'
+      : '<button class="btn ghost" data-act="qoffask" data-v="tj">حذف المحفوظ · يوفّر نحو ' + ar(Math.max(1, Math.round(50 * TJD.n / 604))) + ' ميجا</button>') : '');
   return '<h3>مصحف التجويد الملوّن</h3>' + body;
 }
 /* ---------- ٣. التلاوة ---------- */
@@ -15771,7 +15820,7 @@ function offAuInner() {
     if (TL_DL) dl = '<div class="offprog"><p><b>جارٍ التنزيل… ' + offPct(TL_DL.done, TL_DL.total) + '</b><br><small>' + (TL_DL.rid && offIsRec(TL_DL.rid) ? tlRecObj(TL_DL.rid)[1] + ' · ' : '') + ar(TL_DL.done) + ' من ' + ar(TL_DL.total) + ' آية</small></p>' + offBar(TL_DL.done, TL_DL.total)
       + '<p class="note">يكمل والشاشة مقفولة. لا تغلق التطبيق من قائمة التطبيقات المفتوحة.</p><button class="btn ghost" data-act="qoffstop">إيقاف التنزيل</button></div>';
     else if (have >= total) dl = '<p class="offok">✓ ' + offScopeName(o) + ' بصوت ' + rec[1] + ' على هاتفك، تعمل بلا إنترنت.</p>';
-    else dl = '<button class="qxbtn gold big" data-act="qoffdl">⤓ نزّل ' + offScopeName(o) + ' · نحو ' + offSize(Math.max(1, Math.round(mb * (total - have) / total))) + '</button>'
+    else dl = '<button class="qxbtn gold big" data-act="qoffdl">⤓ نزّل صوت ' + offScopeName(o) + (o.scope === 'all' ? '' : ' فقط') + ' · نحو ' + offSize(Math.max(1, Math.round(mb * (total - have) / total))) + '</button>'
       + (have > 0 ? '<p class="note">محمّل منها ' + ar(have) + ' من ' + ar(total) + ' آية، والباقي فقط يُنزَّل.</p>' : '')
       + (o.scope === 'all' ? '<p class="offwarn"><b>تنبيه:</b> حجم كبير يُخصم من باقتك لو على بيانات الموبايل. يُفضَّل Wi-Fi والهاتف على الشاحن. يمكن إيقافه ويكمل من حيث وقف.'
         + (mb >= 2000 ? ' المعلّم أكبر من غيره لأن قراءته أبطأ وملفاته بجودة عالية، ويكفي غالبًا تنزيل السورة أو الجزء الذي تحفظه.' : '') + '</p>' : '');
@@ -15790,13 +15839,13 @@ function offStoreInner() {
 function offHTML() {
   const o = offS();
   const au = '<section class="offsec" id="offAu">' + offAuInner() + '</section>';
-  const tj = '<section class="offsec" id="offTj">' + offTjInner() + '</section>';
+  const tj = '<section class="offsec offpg" id="offTj">' + offTjInner() + '</section>';
   const mu = offMushafHTML();
   const store = '<section class="offsec" id="offStore"' + (offStoreInner() ? '' : ' hidden') + '>' + offStoreInner() + '</section>';
   return '<div class="wrap offq" id="offq"><div class="top"><div class="brand">القرآن بدون إنترنت<small>نزّل مرة واحدة، واقرأ واسمع في أي مكان</small></div><button class="icon-btn" data-act="qoffback" aria-label="رجوع">رجوع ›</button></div>'
     + '<section class="offsec offinfo"><h3>كم يأخذ من باقتك؟</h3><ul>'
-    + '<li><b>للقراءة:</b> المصحف العادي نحو ٥٥ ميجا، ومصحف التجويد نحو ٥٠ ميجا.</li>'
-    + '<li><b>للسماع (اختياري):</b> السورة أو الجزء صغير. المصحف كاملًا من نحو ٤٠٠ ميجا إلى أكثر من ٣ جيجا حسب الشيخ.</li>'
+    + '<li><b>للقراءة:</b> المصحف العادي نحو 55 ميجا، ومصحف التجويد نحو 50 ميجا.</li>'
+    + '<li><b>للسماع (اختياري):</b> ينزل <b>الصوت الذي تختاره فقط</b>: سورة أو جزء أو المصحف كاملًا (من نحو 400 ميجا إلى أكثر من 3 جيجا حسب الشيخ).</li>'
     + '<li>لا يُنزَّل شيء إلا عندما تضغط، وأي تنزيل كبير يسألك أولًا.</li></ul></section>'
     + (o.sec === 'au' ? au + mu + tj : mu + tj + au) + store
     + '<section class="offsec"><h3>التفسير والبحث</h3><p class="offok">✓ يعملان بلا إنترنت من داخل التطبيق.</p></section>'
@@ -15838,7 +15887,7 @@ function offAct(a, d) {
     }
     case 'qoffrec': { const o = offS(); o.rid = d.id; o.ask = ''; S.tlRec = d.id; save(); offPaint(); if (tlCanDl()) tlScan(d.id).then(offPaint); return true; }
     case 'qoffscope': offS().scope = d.v; offPaint(); return true;
-    case 'qoffdl': { const o = offS(), list = offList(o); tlQueue(o.rid, list, offMB(o.rid, list)); return true; }
+    case 'qoffdl': { const o = offS(), list = offList(o); tlQueue(o.rid, list, offMB(o.rid, list), offScopeName(o)); return true; }
     case 'qoffstop': tlCancelDl(); return true;
     case 'qoffplay': {
       const o = offS(), list = offList(o), first = list[0], last = list[list.length - 1];
@@ -16624,7 +16673,7 @@ function pkCard(id) {
   if (s.state === 'done') {
     return W(pkSqHTML(id, 'on'), '<div class="pkd"><b>✓ ' + d.t + '</b><small>محمّل على هاتفك ويعمل بلا إنترنت</small></div>'
       + (PK.ask === id ? '<div class="btns"><button class="btn ghost" data-act="pkDel" data-id="' + id + '">تأكيد الحذف</button><button class="btn ghost" data-act="pkNo">إلغاء</button></div>'
-        : '<div class="btns"><button class="btn ghost" data-act="pkAsk" data-id="' + id + '">حذف من الجهاز لتوفير المساحة</button></div>'));
+        : '<div class="btns"><button class="btn ghost" data-act="pkAsk" data-id="' + id + '">حذف من الجهاز · يوفّر نحو ' + ar(d.mb) + ' ميجا</button></div>'));
   }
   if (s.state === 'down' || s.state === 'unzip') {
     const tot = +s.total || 0, dn = +s.done || 0, pct = s.state === 'unzip' ? 100 : (tot > 0 ? Math.min(99, Math.floor(dn * 100 / tot)) : 0);
