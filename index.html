@@ -1719,6 +1719,57 @@ html.andr body:not(:has(.mr))::before{background:#1B3A32;z-index:99995}
 .nslw{width:100%;margin-top:10px}
 .frds .frdsg{margin:8px 0}.frdsg .nslt{min-height:84px}.frdsg .nslt:last-child:nth-child(odd){grid-column:1/-1}
 
+/* ===== تحديث 184 ===== */
+/* مربعا الرئيسية (السلام والمسجد): شكل واحد، والأخضر هو لون الأزرار */
+.hirow .hic,.mqc.mqc2,.mqc.mqc2.now,body.night[data-mode] .mqc.mqc2{background:var(--card);border:1.5px solid color-mix(in srgb,var(--hero) 28%,var(--line));border-radius:18px;padding:10px 12px}
+.mqc.mqc2.now{border-color:var(--hero);background:color-mix(in srgb,var(--hero) 9%,var(--card))}
+.hirow .hil b,.mqc2 .mqh b,body.night[data-mode] .mqc2 .mqh b{font-family:var(--font);font-size:17px;font-weight:800;color:var(--ink);line-height:1.5}
+.mqc2 small,body.night[data-mode] .mqc2 small{color:var(--soft)}
+.mqc2 .duo>.btn.gold{background:var(--hero);border:1.5px solid var(--hero);color:var(--hero-ink)}
+.mqc2 .duo>.duob.mqset,.duo>.updchip,body.night[data-mode] .mqc2 .duo>.duob.mqset{background:transparent;border:1.5px solid color-mix(in srgb,var(--hero) 70%,var(--line));color:var(--ink)}
+.duo>.updchip.new{background:var(--hero);border-color:var(--hero);color:var(--hero-ink)}
+.duo>.hidt{text-align:center;align-items:center}
+.mqc,.mqc.now{border-color:color-mix(in srgb,var(--hero) 28%,var(--line));background:var(--card)}
+.mqc.on{background:linear-gradient(135deg,var(--hero),var(--hero2));border-color:var(--hero);color:var(--hero-ink)}
+.mqc.on .btn.ghost{color:var(--hero)}
+/* المشغّلان أسفل الشاشة */
+#rdmini,#stopbar{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));max-width:540px;margin-inline:auto;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+#rdmini.dtop,#stopbar.dtop{top:max(8px,env(safe-area-inset-top));bottom:auto}
+#stopbar{background:#1B3A32;border:1.5px solid #E6B84F;padding:6px 10px;gap:8px;border-radius:16px}
+#stopbar .sbl{flex:1 1 auto}#stopbar .sbt{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stopbar .sbf{direction:rtl;font-size:11.5px}
+#stopbar .sbc{font-size:14px;font-weight:700}
+#stopbar .sbb{min-height:40px;padding:4px 16px;font-size:15px;color:#1B3A32}
+body.has-dock .wrap{padding-bottom:calc(104px + var(--dockh,0px))}
+body.has-dock .sheet .wrap{padding-bottom:calc(40px + var(--dockh,0px) + env(safe-area-inset-bottom))}
+body.has-dock .toast{bottom:calc(96px + var(--dockh,0px))}
+/* الصفحات المفتوحة فوق التطبيق: العنوان وزر «تم» تحت شريط الساعة لا وراءه */
+.sheet .wrap{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+html.andr .sheet::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:var(--bg);pointer-events:none}
+/* زر مواعيد الأناشيد */
+button.nslw{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;margin:10px 0;min-height:48px;padding:8px 16px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--hero) 45%,var(--line));background:var(--card);color:var(--ink);font:800 15.5px var(--font);cursor:pointer}
+button.nslw i{font-style:normal;font-size:22px;line-height:1}
+/* الوضع الليلي: الزر الأساسي بلون فاتح واضح */
+body.night[data-mode] .mqc2 .duo>.btn.gold,body.night[data-mode] .duo>.updchip.new{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+body.night[data-mode] .mqc2 .duo>.duob.mqset,body.night[data-mode] .duo>.updchip:not(.new),body.night[data-mode] button.nslw{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+/* الإذاعة: موجات بث تطلع من النقطة واحدة فوق واحدة (بدل ومضة المربع) */
+.qg-radio::after{display:none}
+.qg-radio svg{overflow:visible}
+.qg-radio svg path{stroke-width:2.2}
+.qg-radio svg .rw0{fill:#2980B9;stroke:none}
+.qg-radio svg path{animation:rwave 1.8s ease-in-out infinite}
+.qg-radio svg .rw2{animation-delay:.3s}.qg-radio svg .rw3{animation-delay:.6s}
+@keyframes rwave{0%,100%{opacity:.18}35%,55%{opacity:1}}
+/* صحبة: رسالة ذهبية صغيرة تروح من صاحب لصاحبه وترجع، ويضيء من تصله */
+.qg-glow svg{overflow:visible;width:32px!important;height:32px!important;margin:-3px 0}
+svg .msg{fill:var(--lit);stroke:var(--accent-ink,var(--accent));stroke-width:.6}
+svg .trail{stroke:var(--lit);stroke-width:1.4;stroke-dasharray:.1 3;fill:none}
+svg .sh1,svg .sh2{animation:shin 2.4s linear infinite}
+svg .sh1{animation-delay:-1.2s}
+@keyframes shin{0%,30%{fill:transparent}42%,52%{fill:var(--lit)}70%,100%{fill:transparent}}
+@media (prefers-reduced-motion:reduce){.qg-radio svg path,svg .sh1,svg .sh2{animation:none}svg .msg{display:none}}
+body.night[data-mode] .qgrid .qg.qg-radio svg .rw0{fill:#8FD6FF;stroke:none}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -9267,7 +9318,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   /* ترتيب 28 ديسمبر 2026 بطلب صريح: مصحف، أذان، أذكار، إذاعة، سبحة، قبلة، رقية، أناشيد، تقويم، دعوة، ثم الضحى ومشاركة (لم يُذكرا فيُبقَيان)، ثم بطاقة الأسرة وزر المساجد (يُضافان بعد المصفوفة في quickGridHTML) */
   /* ترتيب الشبكة الرئيسية بعد التعديل الثاني (طلب صريح 28 ديسمبر 2026 مساءً): اتشال مربع «القرآن» من الشبكة خالص (يفضل بس تبويب «القرآن» في الشريط السفلي، عشان ما يبقاش تكرار). الترتيب: الإذاعة، الأذان، [صحبة بعدهم مباشرة]، الأناشيد، الأذكار، الرقية، السبحة، التقويم، ثم الباقي كما هو */
   const QG = [
-    ['radio', 'الإذاعة', '<rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="15.5" cy="14" r="3"/><path d="M7 12h3M7 15h3M6 8l11-5"/>'],
+    ['radio', 'الإذاعة', '<circle class="rw0" cx="12" cy="19" r="1.7"/><path class="rw1" d="M8.8 15.6a4.6 4.6 0 0 1 6.4 0"/><path class="rw2" d="M5.6 12.2a9.2 9.2 0 0 1 12.8 0"/><path class="rw3" d="M2.4 8.8a13.8 13.8 0 0 1 19.2 0"/>'],
     ['adhan', 'الأذان', '<path d="M4 20v-7a8 8 0 0 1 16 0v7M2 20h20M12 2v3.5"/>'],
     ['nsh', 'الأناشيد', '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>'],
     ['azkar', 'الأذكار', '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'],
@@ -9280,7 +9331,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     ['share', 'شارك', '<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>'],
   ];
   const QG_MOSQUE_ICON = '<path d="M12 2v3M9 9a3 3 0 0 1 6 0v3H9zM4 21V11l3-2 2 2v10M18 21V11l-2-2-2 2v10M2 21h20"/>';
-  const QG_SOHBA_ICON = '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.3-5.5 5-5.5s5 2.5 5 5.5M11 20c0-3 2.3-5.5 5-5.5s5 2.5 5 5.5"/>';
+  const QG_SOHBA_ICON = '<circle class="sh1" cx="7" cy="12.5" r="2.6"/><circle class="sh2" cx="17" cy="12.5" r="2.6"/><path d="M2.4 22c0-3 2-5 4.600-5s4.600 2 4.600 5M12.4 22c0-3 2-5 4.600-5s4.600 2 4.600 5"/><path class="trail" d="M16.6 7.4Q12 .8 7.4 7.4"/><circle class="msg" r="2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M16.6 7.4Q12 .8 7.4 7.4Q12 .8 16.6 7.4" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.42;0.5;0.92;1" calcMode="linear"/></circle>';
   /* أيقونة «في اجتماع»: جرس مع خط قطري (كتم مؤقت)، لتظهر بجانب «مساجد قريبة» بدل شريط الرئيسية المنفصل (طلب صريح 29 ديسمبر 2026) */
   const QG_MEET_ICON = '<path d="M18 8.5a6 6 0 0 0-10.2-4.3M6 8.5v3.5l-2.5 4h15"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/><path d="M3 3l18 18"/>';
   function quickGridHTML() {
@@ -9290,7 +9341,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     const sohbaBtn = '<button class="qg qg-glow" data-act="hgo" data-v="sohba"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><span>صحبة</span></button>';
     const tiles = QG.map((q) => '<button class="qg' + (q[0] === 'radio' ? ' qg-radio' : '') + '" data-act="hgo" data-v="' + q[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + q[2] + '</svg><span>' + q[1] + '</span></button>');
     /* 14 بندا الآن (زوجي بالضبط على شبكة من 4 أعمدة: 3 صفوف كاملة + صف أخير بندين)؛ آخر صفين يتمددان ليملآ الصف الأخير بتناسق (قاعدة CSS .qgrid) */
-    return '<div class="qgrid">' + tiles[0] + tiles[1] + sohbaBtn + tiles.slice(2).join('') + mosqueBtn + meetBtn + '</div>';
+    return '<div class="qgrid">' + tiles[0] + sohbaBtn + tiles.slice(1).join('') + mosqueBtn + meetBtn + '</div>';
   }
 
   /* بطاقة الصلاة الحالية: بدل «الوقت الآن» نكتب أن الأذان أُذِّن ومنذ متى، ونذكر الصلاة التي بعدها حتى لا يُظنّ أن العدّاد لدخول هذه الصلاة */
@@ -12091,7 +12142,7 @@ async function updGo() {
 function updChipHTML() {
   if (updUI.st === 'dl') return '<button class="updchip new" data-act="updChip">جارٍ التنزيل… ' + ar(updUI.pct) + '٪</button>';
   const nw = UPD.n > APP_BUILD;
-  return '<button class="updchip' + (nw ? ' new' : '') + '" data-act="updChip">' + (nw ? 'تحديث متاح · اضغط للتحديث' : 'تحديث التطبيق') + '</button>';
+  return '<button class="updchip' + (nw ? ' new' : '') + '" data-act="updChip">' + (nw ? 'تحديث متاح' : 'تحديث التطبيق') + '</button>';
 }
 function updAct(a) {
   if (a === 'updChip') {
@@ -13793,7 +13844,7 @@ function thirdsAct(a) {
 /* ---------- مواعيد الأصوات والأناشيد ----------
    شاشة واحدة: لكل صوت تشغيل/إيقاف وموعده (دقائق قبل/بعد الموعد الأساسي)، ولكل نشيد قص من–إلى واستماع.
    المواعيد الأساسية تحددها VT_DEF في app.js، وما يغيره المستخدم يحفظ في S.vt و S.nsh. */
-let vsch = false, vsCut = '', nshTest = '';
+let vsch = false, vsCut = '', nshTest = '', vsNshOnly = false;
 /* الأقسام القابلة للطي في شاشة الأصوات: قسم واحد مفتوح في كل مرة، والباقي مطوي */
 let vsAcc = {}, vsSnap = null;
 /* تحديث: كل صف صلاة (حول الصلوات الخمس/العبادات والمناسبات) يطوي تفاصيل ضبطه افتراضيا، فلا تطول الشاشة.
@@ -13918,9 +13969,9 @@ function nshListenHTML() {
   };
   return '<div class="wrap nvp">' + backBar('الأناشيد', 'أناشيد مختارة بدون موسيقى')
     + '<div class="duo nsld"><button class="btn gold" data-act="nslAll">▶ شغّل الكل</button><button class="duob" data-act="nslStop"' + (playing ? '' : ' disabled') + '>■ إيقاف</button></div>'
+    + '<button class="nslw" data-act="nslTimes"><span>⏰ مواعيد أناشيد التذكير</span><i>›</i></button>'
     + '<div class="nslg">' + L.map(tile).join('') + '</div>'
-    + pkCard('nasheed')
-    + '<button class="btn ghost nslw" data-act="vsOpenNsh" data-from="more">⏰ مواعيد تشغيلها في التذكيرات</button></div>';
+    + pkCard('nasheed') + '</div>';
 }
 /* متى يسمع هذا النشيد؟ سطر يوضح الموعد الفعلي، مع زر «ميعاد بساعة أحددها» */
 function nshWhen(x) {
@@ -14198,6 +14249,12 @@ function vsHelpHTML() {
 }
 function vschHTML() {
   const L = nshList().filter((x) => x.role !== 'listen'), cl = custList(), vids = vidList().filter((x) => x.g === (S.gender === 'm' ? 'm' : 'f'));
+  if (vsNshOnly) {
+    return '<div class="sheet" role="dialog" aria-modal="true"><div class="wrap"><div class="top"><div class="brand">مواعيد الأناشيد<small>أناشيد التذكير وقيام الليل والعيد</small></div><button class="icon-btn" data-act="vsClose">تم</button></div>'
+      + pkCard('nasheed') + L.map(nshRowHTML).join('')
+      + '<p class="hint">باقي الأناشيد للسماع فقط من صفحة الأناشيد.</p>'
+      + '<div class="btns"><button class="btn ghost" data-act="vsOpen">كل مواعيد الأصوات</button></div></div></div>';
+  }
   const pl = playerHTML();
   const secs = [
     accHTML('base', 'طريقة التشغيل', 'ترتيب الأذان والتذكير والنشيد لكل صلاة', baseHTML()),
@@ -14228,13 +14285,14 @@ function soundsAct(a, d) {
     case 'scOpen': sheet = false; vsch = false; scch = true; scDay = 0; scBack = d.from || ''; renderLayer(); return true;
     case 'scDay': scDay = +d.val === 1 ? 1 : 0; renderLayer(); return true;
     case 'scClose': scch = false; sheet = scBack !== 'more'; renderLayer(); nativeSoon(); return true;
-    case 'vsOpen': sheet = false; scch = false; vsch = true; vsBack = ''; vsAcc = {}; renderLayer(); return true;
+    case 'vsOpen': { const was = vsNshOnly; vsNshOnly = false; sheet = false; scch = false; vsch = true; if (!was) vsBack = ''; vsAcc = {}; renderLayer(); return true; }
+    case 'nslTimes': vsNshOnly = true; sheet = false; scch = false; vsch = true; vsBack = 'more'; renderLayer(); return true;
     case 'vsAcc': { const was = !!vsAcc[d.id]; vsOpenSec(was ? '' : d.id); if (was) { tpStop(); stopAudio(); vsCut = ''; } renderLayer(); if (!was) setTimeout(() => { try { const e = document.getElementById('vs-' + d.id); if (e) e.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (x) { /* تجاهل */ } }, 40); return true; }
-    case 'vsOpenSec2': sheet = false; scch = false; vsch = true; vsBack = 'duha'; vsOpenSec(d.sec); renderLayer(); setTimeout(() => vsGoTo(d.sec), 60); return true;
+    case 'vsOpenSec2': vsNshOnly = false; sheet = false; scch = false; vsch = true; vsBack = 'duha'; vsOpenSec(d.sec); renderLayer(); setTimeout(() => vsGoTo(d.sec), 60); return true;
     case 'nslPlay': { const x = nshList().find((y) => y.id === d.id); if (!x) return true; if (nslOn(x)) { act('rdPause', {}); renderApp(); return true; } nslAllOn = false; nslPlay(x); return true; }
     case 'nslAll': { const L = nslOrder(); if (L.length) { nslAllOn = true; nslPlay(L[0]); } return true; }
     case 'nslStop': nslAllOn = false; if (RD.kind === 'nsh') radioStop('بطلب المستخدم'); renderApp(); return true;
-    case 'vsOpenNsh': case 'vsOpenCust': sheet = false; scch = false; vsch = true; vsBack = d.from || ''; vsOpenSec(a === 'vsOpenCust' ? 'cust' : 'nsh'); renderLayer(); setTimeout(() => vsGoTo(a === 'vsOpenCust' ? 'cust' : 'nsh'), 60); return true;
+    case 'vsOpenNsh': case 'vsOpenCust': vsNshOnly = false; sheet = false; scch = false; vsch = true; vsBack = d.from || ''; vsOpenSec(a === 'vsOpenCust' ? 'cust' : 'nsh'); renderLayer(); setTimeout(() => vsGoTo(a === 'vsOpenCust' ? 'cust' : 'nsh'), 60); return true;
     case 'custAdd': { if (custList().length >= CUST_MAX) return true; const f = nshList().find((x) => x.role === 'nag') || nshList()[0]; const id = 'c' + Date.now().toString(36); S.cust = custList().concat([{ id, on: true, hm: '18:00', days: [], nsh: f ? f.id : '' }]); custOpenIds.add(id); save(); renderLayer(); nativeSoon(); return true; }
     case 'custRowTog': { if (custOpenIds.has(d.id)) custOpenIds.delete(d.id); else custOpenIds.add(d.id); renderLayer(); return true; }
     case 'custDay': { const c = custList().find((x) => x.id === d.id); if (!c) return true; const k = +d.d, a2 = (c.days || []).slice(), i = a2.indexOf(k); if (i >= 0) a2.splice(i, 1); else a2.push(k); c.days = a2.sort((x, y) => x - y); save(); renderLayer(); nativeSoon(); return true; }
@@ -14254,7 +14312,7 @@ function soundsAct(a, d) {
     case 'baseLen': { const f = S.adhanMode !== 'full'; S.adhanMode = f ? 'full' : 'short'; S.nshFull = f; save(); syncAdhan(); renderLayer(); nativeSoon(); toast(f ? 'الأذان والنشيد كاملان.' : 'الأذان والنشيد مختصران.'); return true; }
     case 'baseNsh': S.toneOn = S.toneOn === false; if (S.toneOn && !nagAvail()) { const L = nshList().filter((x) => x.role === 'nag'); const k = (L.find((x) => x.id === BASE_NSH) || L[0] || {}).id; if (k) { S.nsh = Object.assign({}, S.nsh); S.nsh[k] = Object.assign({}, S.nsh[k], { on: true }); } } save(); renderLayer(); nativeSoon(); return true;
     case 'baseRep': S.toneRepeat = !S.toneRepeat; S.callFlow = S.toneRepeat ? 'full' : 'base'; save(); renderLayer(); nativeSoon(); return true;
-    case 'vsClose': tpStop(); stopAudio(); nshTest = ''; vsch = false; vsCut = ''; sheet = vsBack !== 'more'; renderLayer(); nativeSoon(); return true;
+    case 'vsClose': tpStop(); stopAudio(); nshTest = ''; vsNshOnly = false; vsch = false; vsCut = ''; sheet = vsBack !== 'more'; renderLayer(); nativeSoon(); return true;
     case 'vsTog': { const v = vt(d.id); vsSet(d.id, { on: !v.on }); renderLayer(); nativeSoon(); return true; }
     case 'vsRowTog': { if (vsRowOpen.has(d.id)) vsRowOpen.delete(d.id); else vsRowOpen.add(d.id); renderLayer(); return true; }
     case 'vsAdj': { const v = vt(d.id), r = VS_PRAYER.concat(VS_EXTRA).find((x) => x[0] === d.id); if (!r) return true; const n = Number(d.d); if (r[2] === 'm') vsSet(d.id, { m: Math.max(r[3][0], Math.min(r[3][1], v.m + n)) }); else vsSet(d.id, { sh: Math.max(r[3][0], Math.min(r[3][1], v.sh + n)) }); renderLayer(); nativeSoon(); return true; }
@@ -14283,7 +14341,7 @@ function soundsAct(a, d) {
     case 'nshCut': tpStop(); vsCut = vsCut === d.id ? '' : d.id; if (vsCut) { vsAcc = { nsh: true }; vsSnap = { id: d.id, c: Object.assign({}, getClip('nsh:' + d.id)) }; } renderLayer(); return true;
     case 'nshSave': { tpStop(); const g = getClip('nsh:' + d.id), ge = Math.min(clipDur('nsh:' + d.id), g.s + g.l); save(); vsCut = ''; vsSnap = null; renderLayer(); nativeSoon(); toast('تم الحفظ: من ' + mmss(g.s) + ' إلى ' + mmss(ge)); return true; }
     case 'nshCancel': { tpStop(); if (vsSnap && vsSnap.id === d.id) { setClip('nsh:' + d.id, vsSnap.c.s, vsSnap.c.l); save(); } vsCut = ''; vsSnap = null; renderLayer(); toast('رجعنا للقيم التي كانت قبل التعديل.'); return true; }
-    case 'nshSched': { if (custList().length >= CUST_MAX) { toast('وصلت الحد الأقصى من المنبهات (' + CUST_MAX + ').'); return true; } const x = nshList().find((y) => y.id === d.id); if (!x) return true; const id = 'c' + Date.now().toString(36); S.cust = custList().concat([{ id, on: true, hm: '18:00', days: [], nsh: x.id, name: x.name }]); custOpenIds.add(id); save(); vsOpenSec('cust'); renderLayer(); nativeSoon(); toast('أضفنا ميعادًا لهذا النشيد. اختر الساعة والأيام.'); setTimeout(() => { try { const e = document.getElementById('vsc-' + id); if (e) { e.scrollIntoView({ block: 'center', behavior: 'auto' }); const i = e.querySelector('input[type=time]'); if (i) i.focus(); } } catch (z) { /* تجاهل */ } }, 80); return true; }
+    case 'nshSched': { if (custList().length >= CUST_MAX) { toast('وصلت الحد الأقصى من المنبهات (' + CUST_MAX + ').'); return true; } const x = nshList().find((y) => y.id === d.id); if (!x) return true; const id = 'c' + Date.now().toString(36); S.cust = custList().concat([{ id, on: true, hm: '18:00', days: [], nsh: x.id, name: x.name }]); custOpenIds.add(id); save(); vsNshOnly = false; vsOpenSec('cust'); renderLayer(); nativeSoon(); toast('أضفنا ميعادًا لهذا النشيد. اختر الساعة والأيام.'); setTimeout(() => { try { const e = document.getElementById('vsc-' + id); if (e) { e.scrollIntoView({ block: 'center', behavior: 'auto' }); const i = e.querySelector('input[type=time]'); if (i) i.focus(); } } catch (z) { /* تجاهل */ } }, 80); return true; }
     case 'tpPlay': { const a2 = tpEnsure(d.slot); if (!a2) return true; if (a2.paused) { stopAudio(); curAudio = a2; try { const p = a2.play(); if (p && p.catch) p.catch(() => toast('تعذر تشغيل المعاينة.')); } catch (e) { toast('تعذر تشغيل المعاينة.'); } } else a2.pause(); return true; }
     case 'tpJump': { const a2 = tpEnsure(d.slot); if (!a2) return true; tpSeekTo(d.slot, (a2.currentTime || 0) + Number(d.d)); return true; }
     case 'tpMark': { const a2 = tpEnsure(d.slot); if (!a2) return true; const pos = Math.round(tpPend !== null ? tpPend : (a2.currentTime || 0)), box = document.querySelector('.rs[data-slot="' + d.slot + '"]'); if (!box) return true; const inp = box.querySelector('[data-w=' + d.w + ']'); if (!inp) return true; inp.value = pos; inp.dispatchEvent(new Event('input', { bubbles: true })); toast((d.w === 's' ? 'بداية القطعة: ' : 'نهاية القطعة: ') + mmss(pos)); return true; }
@@ -14481,7 +14539,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 183;
+const APP_BUILD = 184;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -14574,17 +14632,24 @@ async function stopEverything() {
 /* للاختبار: إيقاف كل شيء */
 if (typeof FEAT_DEBUG !== 'undefined') FEAT_DEBUG.stopAllAudio = () => stopEverything();
 if (typeof FEAT_DEBUG !== 'undefined') FEAT_DEBUG.tafLoad = tafLoad;
+function barName(f) {
+  const base = (s) => String(s || '').split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+  const k = base(f); if (!k) return '';
+  try { const x = nshList().find((y) => base(y.file) === k); return x ? String(x.name).split(' — ')[0] : ''; } catch (e) { return ''; }
+}
 function stopBarRefresh() {
   const m = barModel(); let el = document.getElementById('stopbar');
-  if (!m) { barT0 = 0; if (el) el.remove(); return; }
+  if (!m) { barT0 = 0; if (el) { el.remove(); dockSync(); } return; }
   const key = m.what + '|' + m.file;
   if (!el || el.dataset.w !== key) {
     if (!el) { el = document.createElement('div'); el.id = 'stopbar'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
     el.dataset.w = key;
-    el.innerHTML = '<div class="sbl"><span class="sbt">يعمل الآن: ' + esc(m.what) + '</span>' + (m.file ? '<small class="sbf">' + esc(m.file) + '</small>' : '') + '</div><b class="sbc" dir="ltr"></b><button type="button" class="sbb">إيقاف</button>';
+    const nm = barName(m.file);
+    el.innerHTML = '<div class="sbl"><span class="sbt">' + esc(nm || m.what) + '</span><small class="sbf">' + (nm ? 'نشيد · يعمل الآن' : 'يعمل الآن') + '</small></div><b class="sbc" dir="ltr"></b><button type="button" class="sbb">إيقاف</button>';
     el.querySelector('.sbb').addEventListener('click', stopEverything);
   }
-  const c = el.querySelector('.sbc'); if (c) c.textContent = fmtS(m.el) + (m.dur ? ' / ' + fmtS(m.dur) : '') + (m.pos != null ? '  (في الملف ' + fmtS(m.pos) + ')' : '');
+  const c = el.querySelector('.sbc'); if (c) c.textContent = fmtS(m.el) + (m.dur ? ' / ' + fmtS(m.dur) : '');
+  dockSync();
 }
 setInterval(() => { if (!document.hidden) stopBarRefresh(); }, 250);
 setInterval(() => { if (!document.hidden) nvPoll(); }, 1500);
@@ -15562,7 +15627,33 @@ function rdMiniBuild() {
   document.body.appendChild(el); return el;
 }
 let rmKey = '';
+/* تحديث 184: المشغّلان (#rdmini و#stopbar) يثبتان أسفل الشاشة فوق القايمة، والصفحة تترك لهما مكانًا فلا يغطيان شيئًا. داخل المصحف يبقيان أعلى. */
+function dockSync() {
+  const b = document.body, mr = !!document.querySelector('.mr');
+  const bars = ['stopbar', 'rdmini'].map((id) => document.getElementById(id)).filter((e) => e && !e.hidden);
+  bars.forEach((e) => e.classList.toggle('dtop', mr));
+  if (mr || !bars.length) { bars.forEach((e) => { e.style.bottom = ''; }); b.classList.remove('has-dock'); return; }
+  let base = 0;
+  if (!document.querySelector('.sheet')) document.querySelectorAll('.tabs, .mqbar, .tlmini').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height > 0) base = Math.max(base, window.innerHeight - r.top); });
+  let at = base, total = 0;
+  bars.forEach((e) => { e.style.bottom = base ? (at + 8) + 'px' : (at ? 'calc(' + (at + 8) + 'px + env(safe-area-inset-bottom))' : ''); const h = e.offsetHeight + 8; at += h; total += h; });
+  const v = total + 'px'; if (b.style.getPropertyValue('--dockh') !== v) b.style.setProperty('--dockh', v);
+  b.classList.add('has-dock');
+}
+/* أزرار مربعات صفحة الأناشيد تتبع المشغّل (إيقاف مؤقت/التالي/إيقاف) بلا إعادة رسم */
+function nslTilesSync() {
+  document.querySelectorAll('.nslg .nslt').forEach((t) => {
+    const x = nshList().find((y) => y.id === t.dataset.id); if (!x) return;
+    const on = nslOn(x), ic = on && !rdPaused() ? '⏸' : '▶', i = t.querySelector('i');
+    if (t.getAttribute('aria-pressed') !== String(on)) t.setAttribute('aria-pressed', String(on));
+    if (i && i.textContent !== ic) i.textContent = ic;
+  });
+  const st = document.querySelector('.nsld [data-act="nslStop"]'); if (st) st.disabled = RD.kind !== 'nsh';
+}
 function rdMiniSync() {
+  rdMiniShow(); dockSync(); nslTilesSync();
+}
+function rdMiniShow() {
   const on = !!(RD.au && RD.kind); let el = document.getElementById('rdmini');
   let show = on;
   if (on) {
@@ -15570,7 +15661,6 @@ function rdMiniSync() {
     const pp = document.getElementById('rd-pp');
     if (show && pp) { const r = pp.getBoundingClientRect(), h = window.innerHeight || 800; if (r.height > 0 && r.top >= 70 && r.bottom <= h - 110) show = false; }
   }
-  if (show && RD.kind === 'nsh' && typeof tab !== 'undefined' && tab === 'more' && mv === 'nsh') show = false; /* صفحة الأناشيد لها أزرارها، والشريط العلوي يغطيها */
   if (!show) { if (el && !el.hidden) el.hidden = true; return; }
   el = rdMiniBuild(); const au = RD.au, sk = rdSeekable(), paused = rdPaused();
   const key = RD.name + '|' + sk + '|' + paused; 
