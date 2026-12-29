@@ -2,7 +2,7 @@
    - القشرة (index وmanifest والأيقونات): تُخزَّن عند التثبيت وتُحدَّث بهدوء في الخلفية.
    - صفحات المصحف والأصوات: تُخزَّن عند أول استخدام (لا تُحمَّل كلها دفعة واحدة).
    VERSION يُستبدل عند كل بناء، فيتجدد التخزين عند صدور نسخة جديدة. */
-const VERSION = '202612292346-22a3e6e4';
+const VERSION = '202612300012-86bb15cf';
 const SHELL = 'qurra-shell-' + VERSION, MEDIA = 'qurra-media-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
