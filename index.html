@@ -1498,6 +1498,16 @@ body.tlm #app{padding-bottom:70px}
 .offq .top .brand small{display:block;margin:2px 0 0}
 .offq .top .icon-btn{white-space:nowrap;flex:none}
 
+/* تحديث 175: تنبيه حجم التنزيل */
+.offq .offinfo ul{margin:0;padding-inline-start:18px;line-height:1.9;font-size:14px;color:var(--ink)}
+.offq .offwarn{margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px solid #C98A12;background:rgba(232,171,45,.16);color:var(--ink);line-height:1.8;font-size:14px}
+.dlask{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlask .dlbox{width:100%;max-width:340px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.dlask h3{margin:0 0 6px;font:800 18px var(--font)}
+.dlask .dlsz{margin:0 0 8px;font:900 30px var(--font);color:#B7791F}
+.dlask p{margin:6px 0;line-height:1.7}
+.dlask button{width:100%;margin-top:8px}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -14021,7 +14031,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 174;
+const APP_BUILD = 175;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -15260,6 +15270,10 @@ async function tlQueue(rid, list, mb) {
   if (!tlCanDl() || tlIsFile(rid)) return;
   if (TL_DL) { toast('هناك تنزيل جارٍ. انتظر حتى يكتمل أو أوقفه.'); return; }
   const folder = tlDlF(rid), total = list.reduce((n, x) => n + x[2] - x[1] + 1, 0);
+  /* تنبيه قبل أي تنزيل كبير حتى لا تُستهلك الباقة دون علم صاحبها */
+  const need = Math.round(offMB(rid, list) * Math.max(0, total - offHaveN(rid, list)) / Math.max(1, total));
+  if (need >= TL_BIG_MB && !(await tlAsk(need))) return;
+  if (TL_DL) return;
   tlDlListenOn();
   TL_DL = { folder, rid, done: 0, total, starting: true }; tlDlRepaint();
   try {
@@ -15271,13 +15285,29 @@ async function tlQueue(rid, list, mb) {
     tlDlRepaint();
   }
 }
+const TL_BIG_MB = 100;
+function tlAsk(mb) {
+  return new Promise((done) => {
+    const old = document.getElementById('dlask'); if (old) old.remove();
+    const cell = !!(navigator.connection && navigator.connection.type === 'cellular');
+    const el = document.createElement('div');
+    el.id = 'dlask'; el.className = 'dlask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = '<div class="dlbox"><h3>تنبيه: تنزيل كبير</h3><p class="dlsz">' + offSize(mb) + '</p>'
+      + '<p>' + (cell ? 'أنت الآن على <b>بيانات الموبايل</b>، وهذا الحجم سيُخصم من باقتك.' : 'لو كنت على بيانات الموبايل فسيُخصم هذا الحجم من باقتك.') + '</p>'
+      + '<p>الأفضل التنزيل على شبكة Wi-Fi.</p>'
+      + '<button class="qxbtn gold big" data-dl="1">نزّل الآن</button><button class="btn ghost" data-dl="0">إلغاء</button></div>';
+    el.dlDone = (ok) => { el.remove(); done(ok); };
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-dl]'); if (b) el.dlDone(b.dataset.dl === '1'); else if (e.target === el) el.dlDone(false); });
+    document.body.appendChild(el);
+  });
+}
 function tlCancelDl() { const p = tlPW(); if (p && p.qaCancel) { try { p.qaCancel(); } catch (e) { /* تجاهل */ } } }
 function tlDlHTML(rid, s) {
   if (!tlCanDl() || tlIsFile(rid)) return '';
   const box = (x) => '<div class="tldl" id="tldl" data-s="' + s + '" data-r="' + rid + '">' + x + '<button class="tlmore" data-act="qoff" data-s="' + s + '">تنزيل جزء أو المصحف كاملًا ‹</button></div>';
   if (TL_DL) return box('<span>جارٍ التنزيل… ' + ar(TL_DL.done) + ' من ' + ar(TL_DL.total) + ' آية</span>');
   if (tlHaveAll(rid, s)) return box('<span>✓ سورة ' + SN[s] + ' محمّلة بصوت هذا الشيخ (بلا إنترنت)</span>');
-  return box('<button class="qxbtn line" data-act="tlDl" data-s="' + s + '" data-r="' + rid + '">⤓ تحميل سورة ' + SN[s] + ' للاستماع بلا إنترنت</button>');
+  return box('<button class="qxbtn line" data-act="tlDl" data-s="' + s + '" data-r="' + rid + '">⤓ تحميل سورة ' + SN[s] + ' للاستماع بلا إنترنت · نحو ' + offSize(offMB(rid, [[s, 1, tlSurN(s)]])) + '</button>');
 }
 function tlDlPaint() { const el = document.getElementById('tldl'); if (el) el.outerHTML = tlDlHTML(el.dataset.r, +el.dataset.s); }
 /* نعرف المحمّل من البداية حتى تعمل التلاوة بلا إنترنت من أول آية */
@@ -15743,7 +15773,8 @@ function offAuInner() {
     else if (have >= total) dl = '<p class="offok">✓ ' + offScopeName(o) + ' بصوت ' + rec[1] + ' على هاتفك، تعمل بلا إنترنت.</p>';
     else dl = '<button class="qxbtn gold big" data-act="qoffdl">⤓ نزّل ' + offScopeName(o) + ' · نحو ' + offSize(Math.max(1, Math.round(mb * (total - have) / total))) + '</button>'
       + (have > 0 ? '<p class="note">محمّل منها ' + ar(have) + ' من ' + ar(total) + ' آية، والباقي فقط يُنزَّل.</p>' : '')
-      + (o.scope === 'all' ? '<p class="note">حجم كبير: يُفضَّل على شبكة Wi-Fi والهاتف على الشاحن. يمكن إيقافه ويكمل من حيث وقف.</p>' : '');
+      + (o.scope === 'all' ? '<p class="offwarn"><b>تنبيه:</b> حجم كبير يُخصم من باقتك لو على بيانات الموبايل. يُفضَّل Wi-Fi والهاتف على الشاحن. يمكن إيقافه ويكمل من حيث وقف.'
+        + (mb >= 2000 ? ' المعلّم أكبر من غيره لأن قراءته أبطأ وملفاته بجودة عالية، ويكفي غالبًا تنزيل السورة أو الجزء الذي تحفظه.' : '') + '</p>' : '');
   }
   return '<h3>' + (o.sec === 'au' ? 'تلاوة السورة وتنزيلها' : 'تلاوة الشيخ') + '</h3>' + chips + more + scope + pick + listen + dl;
 }
@@ -15763,6 +15794,10 @@ function offHTML() {
   const mu = offMushafHTML();
   const store = '<section class="offsec" id="offStore"' + (offStoreInner() ? '' : ' hidden') + '>' + offStoreInner() + '</section>';
   return '<div class="wrap offq" id="offq"><div class="top"><div class="brand">القرآن بدون إنترنت<small>نزّل مرة واحدة، واقرأ واسمع في أي مكان</small></div><button class="icon-btn" data-act="qoffback" aria-label="رجوع">رجوع ›</button></div>'
+    + '<section class="offsec offinfo"><h3>كم يأخذ من باقتك؟</h3><ul>'
+    + '<li><b>للقراءة:</b> المصحف العادي نحو ٥٥ ميجا، ومصحف التجويد نحو ٥٠ ميجا.</li>'
+    + '<li><b>للسماع (اختياري):</b> السورة أو الجزء صغير. المصحف كاملًا من نحو ٤٠٠ ميجا إلى أكثر من ٣ جيجا حسب الشيخ.</li>'
+    + '<li>لا يُنزَّل شيء إلا عندما تضغط، وأي تنزيل كبير يسألك أولًا.</li></ul></section>'
     + (o.sec === 'au' ? au + mu + tj : mu + tj + au) + store
     + '<section class="offsec"><h3>التفسير والبحث</h3><p class="offok">✓ يعملان بلا إنترنت من داخل التطبيق.</p></section>'
     + '<p class="note">خطوط المصحف مقدَّمة من <bdi>Quran Foundation</bdi>، وخط التجويد من مجمع الملك فهد لطباعة المصحف الشريف. التلاوات من <bdi>everyayah.com</bdi>.</p></div>';
@@ -16858,6 +16893,8 @@ function navStep(doit) {
     if (ov) return true; // شاشة تذكير/أذان: لا تُغلق بالرجوع حتى لا يُقطع الصوت عن غير قصد
     if (scch) { if (doit) act('scClose', {}); return true; }
     if (vsch) { if (doit) act('vsClose', {}); return true; }
+    const ask = typeof document !== 'undefined' && document.getElementById('dlask');
+    if (ask) { if (doit) ask.dlDone(false); return true; }
     if (sheet) { if (doit) act('closeSheet', {}); return true; }
     if (tab === 'quran' && qv && qv.sheet) { if (doit) act('qclose', {}); return true; }
     if (tab === 'quran' && qv && qv.view === 'read' && (qv.ui || qv.rv)) { if (doit) { qv.rv = null; act('qxclose', {}); } return true; }
