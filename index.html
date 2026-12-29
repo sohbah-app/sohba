@@ -1538,6 +1538,19 @@ body:not(:has(.mr))::before{content:"";position:fixed;top:0;left:0;right:0;heigh
 .qxnav .qxdot{width:22px;height:22px;border-radius:50%;border:2px solid #B8862B;display:block;box-sizing:border-box}
 .qxbot>.qxcard:last-child{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 
+/* تحديث 177: رجوع والرئيسية دائمًا تحت المصحف */
+.qxnav{grid-template-columns:repeat(5,1fr)}
+.qxmini{pointer-events:auto;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:3px 10px calc(3px + env(safe-area-inset-bottom));background:var(--qxbg);border-top:1px solid var(--qxline)}
+.qxmini button{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 18px;border:1.5px solid var(--qxline);border-radius:22px;background:var(--qxbtn);color:var(--qxink);font:700 13px var(--font)}
+.qxmini svg,.qsbk svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.msh .qsbk{display:flex;align-items:center;gap:2px;min-height:40px;padding:4px 12px 4px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:700 13px var(--font)}
+.mr.full:not(.ui):not(.rv):not(.zm) .mstage{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.mr.full:not(.ui):not(.rv):not(.play):not(.zm):not(.msp) .mpw{max-width:calc((100vh - 60px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) * var(--ar))}
+.mr.full.play:not(.ui):not(.rv):not(.zm):not(.msp) .mpw{max-width:calc((100vh - 238px) * var(--ar))}
+.mr.full.rv:not(.zm):not(.msp) .mpw{max-width:calc((100vh - 310px) * var(--ar))}
+body:has(.mr) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+body.reading:has(.nvp){background:var(--bg);overflow:auto}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -10229,7 +10242,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
-    chev: '<path d="M9 6l6 6-6 6"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>', home: '<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/>',
     play: '<path d="M8 5.5l10.5 6.5L8 18.5z"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
     teach: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.6 8 2.6 11 0v-5M21.5 9v5.5"/>',
@@ -10270,13 +10283,16 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
         + '<button class="qxtj" data-act="qtjtoggle" aria-pressed="' + tjOn() + '"><i></i><span>تجويد</span></button>'
         + (qv.rv || (TL.on && !qv.sel) ? '' : '<div class="qxsurah"><button class="hear" data-act="qxhear" data-s="' + s + '">' + mic('play') + '<span>' + (pageOf(s, 1) === p ? 'استمع لسورة ' + SN[s] : 'استمع من هذه الصفحة') + '</span></button>' + (qv.sel ? '<button class="tafs" data-act="qtaf">' + mic('book') + '<span>تفسير الآية ' + ar(qv.sel.a) + '</span></button>' : '<button class="tafs" data-act="qxtsu" data-s="' + s + '">' + mic('book') + '<span>تفسير سورة ' + SN[s] + '</span></button>') + '</div>') + '</div>';
     }
-    const nav = () => '<div class="qxnav"><button data-act="qteach">' + mic('teach') + '<span>المعلّم</span></button>'
+    const exits = '<button data-act="qxback">' + mic('chev') + '<span>رجوع</span></button><button data-act="qhome">' + mic('home') + '<span>الرئيسية</span></button>';
+    const mini = () => (qv.zb ? '' : '<div class="qxmini">' + exits + '</div>');
+    const nav = () => '<div class="qxnav">' + exits + '<button data-act="qteach">' + mic('teach') + '<span>المعلّم</span></button>'
       + '<button data-act="qpal" aria-pressed="' + !!qv.pal + '"><i class="qxdot" style="background:' + ((QTH.find((x) => x[0] === qs().th) || QTH[0])[2]) + '"></i><span>لون الصفحة</span></button>'
       + '<button data-act="qmenu">' + mic('dots') + '<span>المزيد</span></button></div>';
-    if (qv.rv) bot = qxRvHTML();
+    if (qv.rv) bot = qxRvHTML() + mini();
     else if (qv.ui && qv.sel) bot = qxCardHTML();
-    else if (TL.on) bot = talimBarHTML() + (qv.ui ? nav() : '');
-    else if (qv.ui) bot = (qv.pal ? qxPalHTML() : '<div class="qxhint">المس أي آية لتظهر أدواتها</div>') + nav();
+    else if (TL.on) bot = talimBarHTML() + (qv.ui ? nav() : mini());
+    else if (qv.ui) bot = (qv.pal ? qxPalHTML() : S.qhint ? '' : '<div class="qxhint">المس أي آية لتظهر أدواتها</div>') + nav();
+    else bot = mini();
     return top + (bot ? '<div class="qxbot" id="qxbot">' + bot + '</div>' : '');
   }
   /* لون الصفحة والسطوع على الصفحة نفسها */
@@ -10336,8 +10352,9 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     const shift = Math.min(lo - limit, Math.max(0, hi - min)); if (shift > 0) inner.style.transform = 'translateY(' + (-shift) + 'px)';
   }
   function sheetHTML() {
-    if (!qv || !qv.sheet) return '';
+    if (!qv || !qv.sheet) { if (qv) qv.shst = []; return ''; }
     const k = qv.sheet; let body = '', title = '';
+    const st = qv.shst || (qv.shst = []), at = st.indexOf(k); if (at >= 0) st.length = at + 1; else st.push(k);
     if (k === 'index') {
       title = 'الفهرس'; const seg = qv.iseg || 'sur';
       const segs = [['sur', 'السور'], ['juz', 'الأجزاء'], ['page', 'رقم الصفحة'], ['mk', 'المفضلة']];
@@ -10375,7 +10392,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
         spm = [['auto', 'تلقائي'], ['1', 'صفحة واحدة'], ['2', 'صفحتان']].map((x) => '<button data-act="qset" data-k="sp" data-v="' + x[0] + '" aria-pressed="' + ((q.sp || 'auto') === x[0]) + '">' + x[1] + '</button>').join('');
       title = 'إعدادات القراءة'; body = '<div class="qrow qcol"><span>الخلفية</span><div class="seg">' + th + '</div></div><div class="qrow qcol"><span>إطار الصفحة</span><div class="seg">' + [['0', 'بلا إطار (أكبر وأريح)'], ['1', 'مع الإطار كما في المطبوع']].map((x) => '<button data-act="qset" data-k="fr" data-v="' + x[0] + '" aria-pressed="' + ((q.fr === '1' ? '1' : '0') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="qrow qcol"><span>عرض الصفحات (صفحتان متقابلتان كالمصحف الورقي)</span><div class="seg">' + spm + '</div></div><div class="qrow qcol"><span>سطوع الصفحة</span><input type="range" id="mbr" min="60" max="100" step="1" value="' + (q.br || 100) + '" aria-label="سطوع الصفحة"></div><div class="qrow"><span>إبقاء الشاشة مضاءة أثناء القراءة</span><div class="seg"><button data-act="qset" data-k="wake" data-v="1" aria-pressed="' + (q.wake === '1') + '">نعم</button><button data-act="qset" data-k="wake" data-v="0" aria-pressed="' + (q.wake !== '1') + '">لا</button></div></div><p class="note">المس أي آية لتظهر أدواتها. يمكنك تقليب الصفحات بالسحب من اليسار إلى اليمين للصفحة التالية، أو بالأسهم. الصفحات هي صفحات المصحف المطبوع نفسها.</p>';
     }
-    return '<div class="msheet' + (k === 'taf' || k === 'teach' ? ' ' + k : '') + '" id="msheet" role="dialog" aria-label="' + title + '"><div class="msh"><b>' + title + '</b><button class="icon-btn" data-act="qclose" aria-label="إغلاق">✕</button></div><div class="msb">' + body + '</div></div>';
+    return '<div class="msheet' + (k === 'taf' || k === 'teach' ? ' ' + k : '') + '" id="msheet" role="dialog" aria-label="' + title + '"><div class="msh">' + (st.length > 1 ? '<button class="qsbk" data-act="qsback">' + mic('chev') + '<span>رجوع</span></button>' : '') + '<b>' + title + '</b><button class="icon-btn" data-act="qclose" aria-label="إغلاق">✕</button></div><div class="msb">' + body + '</div></div>';
   }
   // بحث نصي: يطبّع الحروف (التشكيل والهمزات) ويطابق جزءًا من الآية
   let NQ = null;
@@ -10414,7 +10431,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     const fx = win.x + (cx - r.left) / r.width * win.w, fy = win.y + (cy - r.top) / r.height * win.h;
     const sa = ayahFromIndex(mAyahAt(p, fx, fy)); return { s: sa[0], a: sa[1], p };
   }
-  function qxSelect(A) { qv.sel = A; qv.ay = A; qv.ui = true; }
+  function qxSelect(A) { S.qhint = 1; qv.sel = A; qv.ay = A; qv.ui = true; }
   function qxTap(w, x, y, long) {
     qxTapAt = Date.now();
     if (qv.rv) {
@@ -10499,13 +10516,26 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       }
       case 'qopen': return mushafAct('qopenp', { p: pageOf(+d.s, +d.a || 1) });
       case 'qopenp': {
-        tab = 'quran'; mv = null; av = null; const pg = clampP(d.p);
-        qv = Object.assign(qv || { seg: 'sur', q: '' }, { view: 'read', p: pg, sheet: null, full: true, sel: null, ui: false, rv: null, z: 1, zb: false });
+        const pg = clampP(d.p), inRead = !!(qv && qv.view === 'read' && tab === 'quran');
+        const hist = inRead ? (qv.hist || []) : [], from = tab !== 'quran' ? { t: tab, mv } : inRead ? qv.from : null;
+        if (inRead && pg !== qv.p) hist.push(qv.p);
+        tab = 'quran'; mv = null; av = null;
+        qv = Object.assign(qv || { seg: 'sur', q: '' }, { view: 'read', p: pg, sheet: null, full: true, sel: null, ui: false, rv: null, z: 1, zb: false, pal: false, hist, from });
         if (d.s && d.a) qxSelect({ s: +d.s, a: +d.a, p: pg });
         S.qlast = { p: qv.p }; save(); lastPage = ''; renderApp(); return true;
       }
       case 'qcont': { const p = qLastPage() || 1; return mushafAct('qopenp', { p }); }
-      case 'qback': if (TL.on && qv && qv.rv) tlStop(true); if (qv) { qv.view = 'list'; qv.sheet = null; qv.full = false; qv.sel = null; qv.ui = false; qv.rv = null; qv.z = 1; qv.zb = false; } renderApp(); return true;
+      case 'qback': if (TL.on && qv && qv.rv) tlStop(true); if (qv) { qv.view = 'list'; qv.sheet = null; qv.full = false; qv.sel = null; qv.ui = false; qv.rv = null; qv.z = 1; qv.zb = false; qv.hist = []; qv.from = null; qv.shst = []; } renderApp(); return true;
+      case 'qxback': {
+        if (qv.sel || qv.pal) return mushafAct('qxclose', {});
+        if (qv.rv) { if (TL.on) tlStop(true); qv.rv = null; qv.ui = true; renderApp(); return true; }
+        if (qv.hist && qv.hist.length) { mGo(qv.hist.pop()); return true; }
+        const f = qv.from; mushafAct('qback', {});
+        if (f && f.t) { act('tab', { t: f.t }); if (f.mv) { mv = f.mv; renderApp(); } }
+        return true;
+      }
+      case 'qhome': if (qv && qv.view === 'read') mushafAct('qback', {}); act('tab', { t: 'home' }); return true;
+      case 'qsback': { const st = qv.shst || []; st.pop(); qv.sheet = st[st.length - 1] || null; renderApp(); return true; }
       case 'qseg': qv.seg = d.v; qv.q = ''; renderApp(); return true;
       case 'qzopen': qv.sheet = null; qv.zb = true; qv.ui = false; qv.sel = null; renderApp(); mZoom(Math.max(qv.z || 1, 1.5)); return true;
       case 'qzin': mZoom((qv.z || 1) + 0.25); return true;
@@ -10560,7 +10590,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       case 'qmenu': qv.sheet = 'menu'; renderApp(); return true;
       case 'qpanel': qv.sheet = 'set'; renderApp(); return true;
       case 'qclose': qv.sheet = null; renderApp(); return true;
-      case 'qgo': { const i = $('#mgoin'); mGo(i ? i.value : qv.p); return true; }
+      case 'qgo': { const i = $('#mgoin'), was = qv.p; mGo(i ? i.value : qv.p); if (qv.p !== was) (qv.hist || (qv.hist = [])).push(was); return true; }
       case 'qnight': { const q = qs(); q.th = (q.th === 'night' || q.th === 'nightwarm') ? 'cream' : 'night'; S.q = q; save(); const mr = $('#mr'); if (mr) mr.dataset.th = q.th; document.body.dataset.qth = q.th; return true; }
       case 'qpal': qv.pal = !qv.pal; qxRefresh(); return true;
       case 'qth': { const q = qs(); q.th = d.v; S.q = q; save(); const mr = $('#mr'); if (mr) { mr.dataset.th = q.th; mr.querySelectorAll('.mfsw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === q.th)); } document.body.dataset.qth = ({ cream: 'paper', ivory: 'paper', mint: 'paper', nightwarm: 'night' })[q.th] || q.th; return true; }
@@ -10586,7 +10616,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   }, { passive: true });
   document.addEventListener('keydown', (e) => {
     if (!(tab === 'quran' && qv && qv.view === 'read') || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
-    if (e.key === 'Escape') { if (qv.sheet) mushafAct('qclose', {}); else if (qv.ui || qv.rv) { qv.rv = null; mushafAct('qxclose', {}); } else mushafAct('qback', {}); return; }
+    if (e.key === 'Escape') { if (qv.sheet) mushafAct((qv.shst || []).length > 1 ? 'qsback' : 'qclose', {}); else if (qv.sel || qv.pal || qv.rv) { qv.rv = null; mushafAct('qxclose', {}); } else mushafAct('qxback', {}); return; }
     if (e.key === 'ArrowLeft') { mushafAct('qnext', {}); e.preventDefault(); } else if (e.key === 'ArrowRight') { mushafAct('qprev', {}); e.preventDefault(); }
   });
   document.addEventListener('input', (e) => {
@@ -10596,7 +10626,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     else if (t.id === 'mfsl') { const v = clampP(+t.value), fp = $('#mfpg'); if (fp) fp.textContent = ar(v); }
     else if (t.id === 'msq') { qv.sq = t.value; clearTimeout(mSQ); mSQ = setTimeout(() => { const l = $('#mres'); if (l) l.innerHTML = msearchHTML(qv.sq); }, 180); }
   });
-  document.addEventListener('change', (e) => { const t = e.target; if (t && t.id === 'mfsl' && qv && qv.view === 'read') { const v = clampP(+t.value); if (v !== qv.p) mGo(v); } });
+  document.addEventListener('change', (e) => { const t = e.target; if (t && t.id === 'mfsl' && qv && qv.view === 'read') { const v = clampP(+t.value); if (v !== qv.p) { (qv.hist || (qv.hist = [])).push(qv.p); mGo(v); } } });
   let mSQ = 0, mRz = 0;
   window.addEventListener('resize', () => { clearTimeout(mRz); mRz = setTimeout(() => { if (tab === 'quran' && qv && qv.view === 'read' && !qv.sheet && mSpread() !== !!qv._sp) renderApp(); }, 200); });
   /* فحص ذاتي لبيانات علامات الآيات (للاختبارات): العدد 6236، وكل آية تنتهي في صفحتها أو قبلها بصفحة، وأول نقطة في كل صفحة تقع في آيتها الأولى */
@@ -14077,7 +14107,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 176;
+const APP_BUILD = 177;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -16945,9 +16975,9 @@ function navStep(doit) {
     const ask = typeof document !== 'undefined' && document.getElementById('dlask');
     if (ask) { if (doit) ask.dlDone(false); return true; }
     if (sheet) { if (doit) act('closeSheet', {}); return true; }
-    if (tab === 'quran' && qv && qv.sheet) { if (doit) act('qclose', {}); return true; }
-    if (tab === 'quran' && qv && qv.view === 'read' && (qv.ui || qv.rv)) { if (doit) { qv.rv = null; act('qxclose', {}); } return true; }
-    if (tab === 'quran' && qv && qv.view === 'read') { if (doit) act('qback', {}); return true; }
+    if (tab === 'quran' && qv && qv.sheet) { if (doit) act((qv.shst || []).length > 1 ? 'qsback' : 'qclose', {}); return true; }
+    if (tab === 'quran' && qv && qv.view === 'read' && (qv.sel || qv.pal || qv.rv)) { if (doit) { qv.rv = null; act('qxclose', {}); } return true; }
+    if (tab === 'quran' && qv && qv.view === 'read') { if (doit) act('qxback', {}); return true; }
     if (tab === 'quran' && qv && qv.view === 'off') { if (doit) act('qoffback', {}); return true; }
     /* صُحبة (المربّعة الموحّدة ومتابعة الأسرة وصُحبة الأصحاب) تُفتح من الرئيسية مباشرة لا من قائمة «المزيد»،
        فرجوعها الصحيح للرئيسية مباشرة لا لقائمة «المزيد» (بلاغ صريح 29 ديسمبر 2026) */
