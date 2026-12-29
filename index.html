@@ -1370,12 +1370,62 @@ svg.fill{fill:currentColor!important;stroke:none!important}
 .mr.full.play:not(.ui) .mstage{padding-top:env(safe-area-inset-top)}
 .mr.full.play:not(.ui):not(.zm):not(.msp) .mpw{max-width:calc((100vh - 190px) * var(--ar))}
 .mr.full.rv .mstage{padding-top:calc(66px + env(safe-area-inset-top))}
-.mr.full.rv:not(.zm):not(.msp) .mpw{max-width:calc((100vh - 200px) * var(--ar))}
+.mr.full.rv:not(.zm):not(.msp) .mpw{max-width:calc((100vh - 262px) * var(--ar))}
 .mpw[data-p="1"] .qxmask,.mpw[data-p="2"] .qxmask{background:#DDEDD3}
 .mr[data-th=night] .mpw[data-p="1"] .qxmask,.mr[data-th=night] .mpw[data-p="2"] .qxmask{background:#1B201C}
-.msb .qxbtn.gold.big{position:sticky;bottom:0;box-shadow:0 -6px 14px rgba(0,0,0,.12)}
 .mr.full.play:not(.ui):not(.zm) .mspread{max-width:calc((100vh - 190px) * 1.2)}
-.mr.full.rv:not(.zm) .mspread{max-width:calc((100vh - 200px) * 1.2)}
+.mr.full.rv:not(.zm) .mspread{max-width:calc((100vh - 262px) * 1.2)}
+
+/* ===================== تحديث 172: قسم القرآن ===================== */
+/* زرّا السورة تحت الشريط العلوي */
+.qxtop{flex-wrap:wrap}
+.qxsurah{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qxtop .qxsurah button{min-height:44px;font-size:13.5px;padding:4px 6px;line-height:1.3}
+.qxtop .qxsurah .hear{background:#F2B632;color:#2B1D00}
+.qxtop .qxsurah .tafs{background:#FFF8E7;color:#0B4F2E}
+/* زر القارئ الصريح */
+.qxrec{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 8px;border:1.5px dashed color-mix(in srgb,#B7791F 70%,transparent);background:var(--qxbtn);color:var(--qxink);border-radius:14px;min-height:46px;padding:4px 10px;font-family:var(--font);text-align:start}
+.qxrec .qxrl{flex:none;font-size:12.5px;font-weight:700;color:var(--qxsoft)}
+.qxrec b{flex:1;min-width:0;font-size:14.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qxrec .qxrc{flex:none;background:#F2B632;color:#2B1D00;border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.qxph{margin-bottom:6px}
+.qxst{flex:1;min-width:0;font:800 14.5px var(--font);line-height:1.45}
+.qxst.wait{background:color-mix(in srgb,#F2B632 28%,transparent);border-radius:12px;padding:6px 10px;text-align:center}
+.qxp .qxrec{margin-bottom:2px}
+/* قائمة «المزيد» */
+.qxtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qxtile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;border:1.5px solid color-mix(in srgb,var(--tc) 38%,var(--line));background:color-mix(in srgb,var(--tc) 8%,var(--card));color:var(--ink);border-radius:18px;padding:12px 8px 10px;min-height:104px;text-align:center;font-family:var(--font)}
+.qxtile i{width:42px;height:42px;border-radius:50%;background:var(--tc);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.qxtile i svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qxtile b{font-size:14px;line-height:1.4}
+.qxtile small{font-size:11.5px;color:var(--soft);font-weight:700;line-height:1.35}
+/* شاشة المصحف المعلّم: أقسام متساوية وزر البدء في ذيل ثابت لا يغطي شيئًا */
+.msheet.teach .msb{max-height:74vh;padding-bottom:0}
+.qxstep{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px;background:color-mix(in srgb,var(--card) 60%,var(--bg))}
+.qxstep .qxh4{margin:0 0 8px}
+.qxgrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qxgrid2 button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:50px;padding:4px 6px;font:700 13px var(--font);line-height:1.35}
+.qxgrid2 button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.qxgrid2 button.more{border-style:dashed;border-color:var(--accent);color:var(--accent-ink);font-weight:800}
+.qxstep .qxlab select{margin:0}
+.qxchips.g5,.qxchips.g4{display:grid;grid-template-columns:repeat(5,1fr)}
+.qxchips.g4{grid-template-columns:repeat(4,1fr)}
+.qxchips.g5 button,.qxchips.g4 button{min-width:0;padding:4px 2px}
+.qxstep .qxsw{margin-top:8px}
+.qxfoot{position:sticky;bottom:0;margin:0 -14px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 14px rgba(0,0,0,.08);z-index:2}
+.qxfoot .qxbtn.big{margin-top:0}
+/* شريط المراجعة */
+.qxrv .qxchip{max-width:62%}
+.qxrvm{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.qxrvm>span{font:700 12px var(--font);color:var(--qxsoft)}
+.qxrvm>div{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;gap:5px}
+.qxrvm button{border:1.5px solid var(--qxline);background:var(--qxbtn);color:var(--qxink);border-radius:12px;min-height:38px;font:700 12px var(--font);padding:2px 3px;line-height:1.3}
+.qxrvm button[aria-pressed=true]{background:var(--qxg);border-color:var(--qxg);color:#fff}
+.qxrvb{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.qxrvb .qxbtn{font-size:12.5px;min-height:46px;padding:2px 3px;gap:3px;line-height:1.3}
+.qxrvb .qxbtn svg{width:16px;height:16px}
+.qxtile:last-child:nth-child(odd){grid-column:1/-1}
+.qxrv .qxch b{white-space:nowrap;flex:1 0 auto}.qxrv .qxchip{min-width:0;flex:0 1 auto}
 
 </style>
 </head>
@@ -10090,20 +10140,36 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       const s = qv.sel ? qv.sel.s : surahOfPage(p);
       top = '<div class="qxtop"><button data-act="qback" aria-label="رجوع إلى قائمة القرآن">' + mic('list') + '<span>القائمة</span></button>'
         + '<button class="qxtl" data-act="qindex" data-seg="sur"><b>سورة ' + SN[s] + ' ▾</b><small>الجزء ' + ar(juzOfPage(p)) + ' · صفحة ' + ar(p) + '</small></button>'
-        + (qv.rv || TL.on ? '' : '<button class="qxgo" data-act="qxlisten">' + mic('play') + '<span>استماع</span></button>') + '</div>';
+        + (qv.rv || TL.on ? '' : '<div class="qxsurah"><button class="hear" data-act="qxhear" data-s="' + s + '">' + mic('play') + '<span>' + (pageOf(s, 1) === p ? 'استمع لسورة ' + SN[s] : 'استمع من هذه الصفحة') + '</span></button><button class="tafs" data-act="qxtsu" data-s="' + s + '">' + mic('book') + '<span>تفسير سورة ' + SN[s] + '</span></button></div>') + '</div>';
     }
     const nav = () => { const mk = qxPages().some((x) => qMarks().indexOf(x) >= 0);
       return '<div class="qxnav"><button data-act="qindex" data-seg="sur">' + mic('list') + '<span>الفهرس</span></button><button data-act="qtafp">' + mic('book') + '<span>التفسير</span></button><button data-act="qteach">' + mic('teach') + '<span>المعلّم</span></button><button data-act="qmark" id="mmk" class="' + (mk ? 'on' : '') + '" aria-pressed="' + mk + '">' + mic('star') + '<span>علامة</span></button><button data-act="qmenu">' + mic('dots') + '<span>المزيد</span></button></div>'; };
-    if (qv.rv) bot = '<div class="qxrv"><div class="qxch"><b>مراجعة الحفظ</b><small>المس الآية المخفية لتظهر</small><button class="qxx" data-act="qrvoff" aria-label="إنهاء المراجعة">✕</button></div><div class="qxmain"><button class="qxbtn gold" data-act="qrvnext">أظهر التالية</button><button class="qxbtn line" data-act="qrvall">أظهر الكل</button><button class="qxbtn line" data-act="qrvhide">أخفِ الكل</button></div></div>';
+    if (qv.rv) bot = qxRvHTML();
     else if (qv.ui && qv.sel) bot = qxCardHTML() + nav();
     else if (TL.on) bot = talimBarHTML() + (qv.ui ? nav() : '');
     else if (qv.ui) bot = '<div class="qxhint">المس أي آية لتظهر أدواتها</div>' + nav();
     return top + (bot ? '<div class="qxbot" id="qxbot">' + bot + '</div>' : '');
   }
+  /* ---------- مراجعة الحفظ: اللمسة تُظهر، أو تُسمِع والآية مخفية، أو الاثنان ---------- */
+  const rvMode = () => (['show', 'hear', 'both'].indexOf(S.rvTap) >= 0 ? S.rvTap : 'show');
+  function qxRvHTML() {
+    const m = rvMode(), playing = TL.on && TL.playing;
+    const seg = [['show', 'تظهر'], ['hear', 'تُسمَع وهي مخفية'], ['both', 'تظهر وتُسمَع']].map((x) => '<button data-act="qrvmode" data-v="' + x[0] + '" aria-pressed="' + (m === x[0]) + '">' + x[1] + '</button>').join('');
+    return '<div class="qxrv"><div class="qxch"><b>مراجعة الحفظ</b><button class="qxchip" data-act="qrecpick" aria-label="تغيير القارئ">القارئ: ' + esc(tlRecObj(tlRecId())[1]) + ' ‹</button><button class="qxx" data-act="qrvoff" aria-label="إنهاء المراجعة">✕</button></div>'
+      + '<div class="qxrvm"><span>عند لمس الآية:</span><div>' + seg + '</div></div>'
+      + '<div class="qxrvb"><button class="qxbtn gold" data-act="qrvhear">' + (playing ? QXI.pause : QXI.play) + '<span>' + (playing ? 'أوقف' : 'اسمعها') + '</span></button><button class="qxbtn line" data-act="qrvnext">أظهر التالية</button><button class="qxbtn line" data-act="qrvall">أظهر الكل</button><button class="qxbtn line" data-act="qrvhide">أخفِ الكل</button></div></div>';
+  }
+  /* تلاوة آية واحدة أثناء المراجعة دون كشف شيء */
+  function qxRvPlay(gi) {
+    const a = ayahFromIndex(gi); qv.rv.cur = gi;
+    tlStart(a[0], a[1], '', { to: gi, rA: 1, rR: 1, gap: false, one: true, keepRv: true });
+  }
+  const qxFirstHidden = () => { let n = -1; qxPages().sort((a, b) => a - b).some((p) => { const g = qxPageGis(p).find((x) => !qv.rv.open[x]); if (g === undefined) return false; n = g; return true; }); return n; };
   function qxCardHTML() {
     const A = qv.sel, pin = qPin(), same = pin && pin.s === A.s && pin.a === A.a, fav = favAHas(A.s, A.a);
     const b = (act, ic, label, extra, on) => '<button data-act="' + act + '"' + (extra || '') + (on ? ' class="on"' : '') + '>' + mic(ic) + '<span>' + label + '</span></button>';
-    return '<div class="qxcard"><div class="qxch"><b>سورة ' + SN[A.s] + ' · آية ' + ar(A.a) + '</b><button class="qxchip" data-act="qrecpick">' + esc(tlRecObj(tlRecId())[1]) + ' ▾</button><button class="qxx" data-act="qxclose" aria-label="إغلاق">✕</button></div>'
+    return '<div class="qxcard"><div class="qxch"><b>سورة ' + SN[A.s] + ' · آية ' + ar(A.a) + '</b><button class="qxx" data-act="qxclose" aria-label="إغلاق">✕</button></div>'
+      + tlRecBtnHTML(tlRecId())
       + '<div class="qxmain"><button class="qxbtn gold" data-act="qxplay">' + mic('play') + ' استمع للآية</button><button class="qxbtn line" data-act="qxfrom">من هنا وأكمل</button></div>'
       + '<div class="qxacts">' + b('qxrep', 'rep', 'كرّر للحفظ') + b('qtaf', 'book', 'التفسير') + b(same ? 'qunpin' : 'qpin', 'pin', same ? 'إلغاء التثبيت' : 'ثبّت هنا', '', same) + b('qfava', 'star', 'المفضلة', '', fav) + b('hfayah', 'check', 'حفظتها', ' data-m="ayah"') + b('qcopy', 'copy', 'نسخ') + '</div></div>';
   }
@@ -10153,24 +10219,24 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       title = 'المصحف المجوّد'; body = tajweedSheetHTML();
     } else if (k === 'menu') {
       const pin = qPin(), su = surahOfPage(qv.p);
-      const it = (act, ic, b, sm, extra) => '<button class="qi" data-act="' + act + '"' + (extra || '') + '><span class="qn">' + mic(ic) + '</span><span class="qm"><b>' + b + '</b>' + (sm ? '<small>' + sm + '</small>' : '') + '</span></button>';
-      title = 'المزيد'; body = '<div class="qlist">'
-        + it('qxsuratf', 'book', 'تفسير سورة ' + SN[su] + ' كاملة', 'الميسّر والسعدي · يعمل بلا إنترنت', ' data-s="' + su + '"')
-        + it('qlisten', 'play', 'استمع لسورة ' + SN[su] + ' متصلة', 'قرّاء وروايات أكثر، ويمكن تحميلها')
-        + it('qrv', 'eye', 'مراجعة الحفظ', 'تُخفى الآيات وتظهر بلمسة')
-        + it('qtajweed', 'teach', 'أحكام التجويد بالألوان', 'نص الصفحة ملوَّنًا (مدّ، غنّة، إخفاء...)')
-        + it('qpanel', 'gear', 'لون الصفحة وإعدادات القراءة', 'الليلي، السطوع، صفحة أو صفحتان')
-        + it('qsearch', 'search', 'بحث في الآيات', '')
-        + it('qindex', 'list', 'الذهاب إلى صفحة', '', ' data-seg="page"')
-        + (pin ? it('qgopin', 'pin', 'الذهاب إلى الآية المثبتة', 'سورة ' + SN[pin.s] + ' · آية ' + ar(pin.a)) : '')
+      const it = (act, ic, c, b, sm, extra) => '<button class="qxtile" style="--tc:' + c + '" data-act="' + act + '"' + (extra || '') + '><i>' + mic(ic) + '</i><b>' + b + '</b>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>';
+      title = 'المزيد'; body = '<div class="qxtiles">'
+        + it('qxtsu', 'book', '#0F6B3F', 'تفسير سورة ' + SN[su], 'يعمل بلا إنترنت', ' data-s="' + su + '"')
+        + it('qlisten', 'play', '#B7791F', 'تلاوة السورة وتنزيلها', 'سورة ' + SN[su] + ' بروايات أكثر')
+        + it('qrv', 'eye', '#6D4AA8', 'مراجعة الحفظ', 'تُخفى الآيات')
+        + it('qtajweed', 'teach', '#B4452F', 'أحكام التجويد', 'بالألوان')
+        + it('qsearch', 'search', '#1F6FB2', 'بحث في الآيات', 'بكلمة منها')
+        + it('qindex', 'list', '#13808A', 'اذهب إلى صفحة', '١ إلى ٦٠٤', ' data-seg="page"')
+        + it('qpanel', 'gear', '#5B6770', 'إعدادات القراءة', 'اللون والسطوع')
+        + (pin ? it('qgopin', 'pin', '#9A3566', 'الآية المثبتة', 'سورة ' + SN[pin.s] + ' · ' + ar(pin.a)) : '')
         + '</div><div class="qxzoom"><button class="qxbtn line" data-act="qzout">تصغير −</button><button class="qxbtn line" data-act="qzin">تكبير +</button></div>'
-        + hfPageHTML() + '<div class="qlist">' + it('tab', 'chev', 'العودة إلى الصلاة', '', ' data-t="home"') + '</div>';
+        + hfPageHTML() + '<div class="qlist"><button class="qi" data-act="tab" data-t="home"><span class="qn">' + mic('chev') + '</span><span class="qm"><b>العودة إلى الصلاة</b></span></button></div>';
     } else if (k === 'set') {
       const q = qs(), th = [['cream', 'كريمي مريح (الافتراضي)', '#FCF6EA'], ['ivory', 'عاجي فاتح', '#FFFDF6'], ['mint', 'أخضر هادئ مريح', '#E6EFDD'], ['paper', 'كما في المطبوع', '#FFFFFF'], ['warm', 'دافئ', '#F6EBD6'], ['sepia', 'ورقي قديم', '#E3CF9F'], ['green', 'أخضر هادئ', '#DDEBD3'], ['blue', 'أزرق فاتح', '#D6E6F2'], ['rose', 'وردي', '#F3DADA'], ['gray', 'رمادي', '#D9D9D9'], ['night', 'ليلي', '#1B1B1B'], ['nightwarm', 'ليلي دافئ', '#2A2116']].map((x) => '<button data-act="qset" data-k="th" data-v="' + x[0] + '" aria-pressed="' + (q.th === x[0]) + '"><i class="qsw" style="background:' + x[2] + '"></i>' + x[1] + '</button>').join(''),
         spm = [['auto', 'تلقائي'], ['1', 'صفحة واحدة'], ['2', 'صفحتان']].map((x) => '<button data-act="qset" data-k="sp" data-v="' + x[0] + '" aria-pressed="' + ((q.sp || 'auto') === x[0]) + '">' + x[1] + '</button>').join('');
       title = 'إعدادات القراءة'; body = '<div class="qrow qcol"><span>الخلفية</span><div class="seg">' + th + '</div></div><div class="qrow qcol"><span>إطار الصفحة</span><div class="seg">' + [['0', 'بلا إطار (أكبر وأريح)'], ['1', 'مع الإطار كما في المطبوع']].map((x) => '<button data-act="qset" data-k="fr" data-v="' + x[0] + '" aria-pressed="' + ((q.fr === '1' ? '1' : '0') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="qrow qcol"><span>عرض الصفحات (صفحتان متقابلتان كالمصحف الورقي)</span><div class="seg">' + spm + '</div></div><div class="qrow qcol"><span>سطوع الصفحة</span><input type="range" id="mbr" min="45" max="100" step="1" value="' + (q.br || 100) + '" aria-label="سطوع الصفحة"></div><div class="qrow"><span>إبقاء الشاشة مضاءة أثناء القراءة</span><div class="seg"><button data-act="qset" data-k="wake" data-v="1" aria-pressed="' + (q.wake === '1') + '">نعم</button><button data-act="qset" data-k="wake" data-v="0" aria-pressed="' + (q.wake !== '1') + '">لا</button></div></div><p class="note">المس أي آية لتظهر أدواتها. يمكنك تقليب الصفحات بالسحب من اليسار إلى اليمين للصفحة التالية، أو بالأسهم. الصفحات هي صفحات المصحف المطبوع نفسها.</p>';
     }
-    return '<div class="msheet' + (k === 'taf' ? ' taf' : '') + '" id="msheet" role="dialog" aria-label="' + title + '"><div class="msh"><b>' + title + '</b><button class="icon-btn" data-act="qclose" aria-label="إغلاق">✕</button></div><div class="msb">' + body + '</div></div>';
+    return '<div class="msheet' + (k === 'taf' || k === 'teach' ? ' ' + k : '') + '" id="msheet" role="dialog" aria-label="' + title + '"><div class="msh"><b>' + title + '</b><button class="icon-btn" data-act="qclose" aria-label="إغلاق">✕</button></div><div class="msb">' + body + '</div></div>';
   }
   // بحث نصي: يطبّع الحروف (التشكيل والهمزات) ويطابق جزءًا من الآية
   let NQ = null;
@@ -10211,7 +10277,13 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   function qxSelect(A) { qv.sel = A; qv.ay = A; qv.ui = true; }
   function qxTap(w, x, y, long) {
     qxTapAt = Date.now();
-    if (qv.rv) { if (w) { const A = qxAt(w, x, y), gi = ayahIndex(A.s, A.a); if (qv.rv.open[gi]) delete qv.rv.open[gi]; else qv.rv.open[gi] = 1; qxRefresh(); } return; }
+    if (qv.rv) {
+      if (!w) return;
+      const A = qxAt(w, x, y), gi = ayahIndex(A.s, A.a), m = long ? 'hear' : rvMode(); qv.rv.cur = gi;
+      if (m === 'show') { if (qv.rv.open[gi]) delete qv.rv.open[gi]; else qv.rv.open[gi] = 1; if (TL.on) tlStop(true); qxRefresh(); return; }
+      if (m === 'both') qv.rv.open[gi] = 1;
+      qxRvPlay(gi); return;
+    }
     if (!w) { qv.ui = !qv.ui; qv.sel = null; qxRefresh(); return; }
     const A = qxAt(w, x, y);
     if (!long && qv.ui && qv.sel && qv.sel.s === A.s && qv.sel.a === A.a) { qv.ui = false; qv.sel = null; }
@@ -10309,7 +10381,22 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
         if (qv.view !== 'read') { mushafAct('qopenp', { p: qv.p || qLastPage() || 1 }); if (!pkReady('mushaf')) return true; }
         qv.rv = { open: {} }; qv.sheet = null; qv.sel = null; qv.ui = false; renderApp(); return true;
       }
-      case 'qrvoff': qv.rv = null; qxRefresh(); return true;
+      case 'qrvoff': if (TL.on) tlStop(true); qv.rv = null; qxRefresh(); return true;
+      case 'qrvmode': S.rvTap = d.v; save(); qxRefresh(); return true;
+      case 'qrvhear': {
+        if (!qv.rv) return true;
+        if (TL.on && TL.playing) { tlStop(true); qxRefresh(); return true; }
+        let g = qv.rv.cur; const here = []; qxPages().forEach((p) => qxPageGis(p).forEach((x) => here.push(x)));
+        if (g === undefined || here.indexOf(g) < 0) g = qxFirstHidden();
+        if (g < 0) g = here[0];
+        qxRvPlay(g); return true;
+      }
+      case 'qxhear': {
+        const sn = +d.s, p = qv._sp ? (mSpreadPages(qv.p)[1] || mSpreadPages(qv.p)[0]) : qv.p;
+        const f = pageOf(sn, 1) === p ? [sn, 1] : firstAyahOfPage(p);
+        tlStart(f[0], f[1], '', { gap: false }); return true;
+      }
+      case 'qxtsu': { qv.sheet = null; tafOpen('sura', { s: +d.s }); return true; }
       case 'qrvhide': if (qv.rv) qv.rv.open = {}; qxRefresh(); return true;
       case 'qrvall': if (qv.rv) qxPages().forEach((p) => qxPageGis(p).forEach((g) => { qv.rv.open[g] = 1; })); qxRefresh(); return true;
       case 'qrvnext': {
@@ -13711,7 +13798,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 171;
+const APP_BUILD = 172;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -14860,17 +14947,21 @@ const TL_RECS = [
   ['tunaiji', 'خليفة الطنيجي', 'khalefa_al_tunaiji_64kbps', 0],
   ['banna', 'محمود البنا', 'mahmoud_ali_al_banna_32kbps', 0],
 ];
-const tlRecObj = (id) => TL_RECS.find((x) => x[0] === id) || TL_RECS[0];
+/* مشايخ «تلاوات السور» (نفس قائمة التلاوات في radio.js) يدخلون هنا بمعرّف يبدأ بـ f: */
+const tlIsFile = (id) => String(id || '').slice(0, 2) === 'f:';
+const tlFileRec = (id) => RD_REC.find((x) => x[0] === String(id).slice(2));
+const tlRecObj = (id) => { if (tlIsFile(id)) { const x = tlFileRec(id); if (x) return [id, x[1], x[2], 0, x[3] || '']; } return TL_RECS.find((x) => x[0] === id) || TL_RECS[0]; };
+const tlRecOk = (id) => (tlIsFile(id) ? !!tlFileRec(id) : TL_RECS.some((x) => x[0] === id));
 const tlPad = (n) => String(n).padStart(3, '0');
 const TL_SPD = [1, 1.25, 1.5, 0.75];
 const TL_REPS = [1, 2, 3, 5, 10];
 const TL_RREPS = [1, 2, 3, 5, 0]; /* 0 = بلا توقف */
 const TL_LAST = 6235;
-let TL = { on: false, rec: '', gi: -1, from: 0, to: TL_LAST, rA: 1, leftA: 1, rR: 1, leftR: 1, gap: false, playing: false, waiting: false, gapT: 0, tries: 0, el: null };
-function tlFavs() { return (S.tlFav && S.tlFav.length) ? S.tlFav : ['husary_muallim', 'husary', 'ghamdi', 'alafasy']; }
+let TL = { tok: 0, done: false, nt: false, tm: null, fresh: false, loading: false, lastT: -1, lastAt: 0, playAt: 0, retry: 0, on: false, rec: '', gi: -1, from: 0, to: TL_LAST, rA: 1, leftA: 1, rR: 1, leftR: 1, gap: false, playing: false, waiting: false, gapT: 0, tries: 0, el: null };
+function tlFavs() { const f = (S.tlFav && S.tlFav.length) ? S.tlFav.filter(tlRecOk) : []; return f.length ? f : ['husary_muallim', 'husary', 'ghamdi', 'alafasy']; }
 const tlRep = () => (TL_REPS.indexOf(+S.tlRep) >= 0 ? +S.tlRep : 1);
 const tlSpd = () => (TL_SPD.indexOf(+S.tlSpd) >= 0 ? +S.tlSpd : 1);
-const tlRecId = () => (TL_RECS.some((x) => x[0] === S.tlRec) ? S.tlRec : tlFavs()[0]);
+const tlRecId = () => (tlRecOk(S.tlRec) ? S.tlRec : tlFavs()[0]);
 function tlCur() { return TL.gi >= 0 ? ayahFromIndex(TL.gi) : null; }
 const tlSurN = (s) => quran()[s].length - 1;
 const spdTxt = (v) => ar(String(v).replace('.', '٫')) + '×';
@@ -14882,7 +14973,7 @@ let tlDlListen = false;
 const tlPW = () => { try { return nvPW() || null; } catch (e) { return null; } };
 const tlCanDl = () => { const p = tlPW(); return !!(p && typeof p.qaDownload === 'function' && typeof p.qaLocal === 'function'); };
 async function tlCheckLocal(rid, s) {
-  if (!tlCanDl()) return false;
+  if (!tlCanDl() || tlIsFile(rid)) return false;
   const f = tlRecObj(rid)[2], k = f + ':' + s;
   try { const r = await tlPW().qaLocal({ folder: f, surah: s, count: tlSurN(s) }); if (r && r.ready && r.dir) { TL_LOC[k] = r.dir; return true; } delete TL_LOC[k]; } catch (e) { /* تجاهل */ }
   return false;
@@ -14903,7 +14994,7 @@ async function tlDownload(rid, s) {
   try { await P.qaDownload({ folder: f, surah: s, count: tlSurN(s) }); } catch (e) { TL_DL = null; toast('تعذّر بدء التحميل.'); tlDlPaint(); }
 }
 function tlDlHTML(rid, s) {
-  if (!tlCanDl()) return '';
+  if (!tlCanDl() || tlIsFile(rid)) return '';
   const f = tlRecObj(rid)[2];
   if (TL_DL && TL_DL.folder === f && TL_DL.surah === s) return '<div class="tldl" id="tldl" data-s="' + s + '" data-r="' + rid + '"><span>جارٍ التحميل… ' + ar(TL_DL.done) + ' من ' + ar(TL_DL.total) + '</span></div>';
   if (TL_LOC[f + ':' + s]) return '<div class="tldl" id="tldl" data-s="' + s + '" data-r="' + rid + '"><span>✓ سورة ' + SN[s] + ' محمّلة بصوت هذا الشيخ (بلا إنترنت)</span></div>';
@@ -14920,47 +15011,147 @@ function qaOn(title) {
 }
 function qaOff() { const p = tlPW(); if (!p || typeof p.qaDone !== 'function') return; try { const r = p.qaDone(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* تجاهل */ } }
 
+/* ---------- توقيت الآيات لتلاوات السور (من mp3quran.net) ---------- */
+const tlLS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* تجاهل */ } return null; };
+const tlFold = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '').toLowerCase();
+async function tlGetJSON(url) {
+  try {
+    const C = window.Capacitor, H = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.CapacitorHttp;
+    if (H && H.get) { const r = await H.get({ url, connectTimeout: 7000, readTimeout: 7000 }); if (r && r.status >= 200 && r.status < 300) return typeof r.data === 'string' ? JSON.parse(r.data) : r.data; }
+  } catch (e) { /* نجرّب fetch */ }
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+  try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
+let TL_READS = null;
+async function tlReadId(rid) {
+  if (!TL_READS) TL_READS = tlLS('qurra.tlReads');
+  if (!TL_READS) {
+    const j = await tlGetJSON('https://mp3quran.net/api/v3/ayat_timing/reads');
+    const arr = Array.isArray(j) ? j : (j && j.reads) || [];
+    const m = {}; arr.forEach((x) => { if (x && x.folder_url) m[tlFold(x.folder_url)] = x.id; });
+    if (!Object.keys(m).length) throw new Error('reads');
+    TL_READS = m; tlLS('qurra.tlReads', m);
+  }
+  return TL_READS[tlFold(tlRecObj(rid)[2])] || 0;
+}
+const TL_TM = {}; /* 'قارئ:سورة' -> [ [بداية، نهاية] بالثواني لكل آية، الفهرس 0 للبسملة ] أو null إن لم يتوفر */
+const tlTmKey = (rid, s) => rid + ':' + s;
+function tlTmCached(rid, s) {
+  const k = tlTmKey(rid, s);
+  if (k in TL_TM) return TL_TM[k];
+  const c = tlLS('qurra.tlTm'); if (c && c[k]) { TL_TM[k] = c[k]; return c[k]; }
+  return undefined;
+}
+function tlTmParse(j, s) {
+  const arr = Array.isArray(j) ? j : (j && (j.ayat_timing || j.result)) || [];
+  const t = [[0, 0]]; arr.forEach((x) => { const a = +x.ayah; if (a >= 0) t[a] = [+x.start_time / 1000, +x.end_time / 1000]; });
+  const n = tlSurN(s);
+  for (let a = 1; a <= n; a++) if (!t[a] || !(t[a][1] > t[a][0])) return null;
+  return t.slice(0, n + 1);
+}
+async function tlTimes(rid, s) {
+  const k = tlTmKey(rid, s), c = tlTmCached(rid, s); if (c !== undefined) return c;
+  if (tlRecObj(rid)[4] === 'o') return (TL_TM[k] = null); /* رواية غير حفص: ترقيم الآيات يختلف عن صفحة المصحف */
+  try {
+    const id = await tlReadId(rid); if (!id) return (TL_TM[k] = null);
+    const t = tlTmParse(await tlGetJSON('https://mp3quran.net/api/v3/ayat_timing?surah=' + s + '&read=' + id), s);
+    TL_TM[k] = t;
+    if (t) { const c2 = tlLS('qurra.tlTm') || {}; const ks = Object.keys(c2); if (ks.length > 40) delete c2[ks[0]]; c2[k] = t; tlLS('qurra.tlTm', c2); }
+    return t;
+  } catch (e) { return null; } /* بلا إنترنت: لا نحفظ الفشل، نعيد المحاولة لاحقًا */
+}
+
 /* ---------- المشغّل ---------- */
 function tlEl() {
   if (TL.el) return TL.el;
   const el = new Audio(); el.preload = 'auto';
-  el.addEventListener('ended', () => { if (TL.on && TL.playing) tlEnded(); });
+  el.addEventListener('ended', () => { if (TL.on && TL.playing) tlAyahDone(); });
   el.addEventListener('error', () => { if (TL.on && el.getAttribute('src')) tlError(); });
-  el.addEventListener('playing', () => { TL.tries = 0; });
+  el.addEventListener('playing', () => { TL.tries = 0; if (TL.loading) { TL.loading = false; tlPaint(); } });
+  el.addEventListener('timeupdate', () => tlFileTick());
   TL.el = el; return el;
 }
-function tlHalt() { clearTimeout(TL.gapT); TL.gapT = 0; TL.waiting = false; if (TL.el) { try { TL.el.pause(); } catch (e) { /* تجاهل */ } } }
+function tlHalt() { TL.tok++; clearTimeout(TL.gapT); TL.gapT = 0; clearTimeout(TL.endT); TL.endT = 0; TL.waiting = false; if (TL.el) { try { TL.el.pause(); } catch (e) { /* تجاهل */ } } }
 function tlStop(quiet) {
   if (!TL.on) return;
   tlHalt(); if (TL.el) { try { TL.el.removeAttribute('src'); TL.el.load(); } catch (e) { /* تجاهل */ } }
   TL.on = false; TL.playing = false; TL.gi = -1; qaOff(); if (!quiet) renderApp();
 }
-function tlPlayCur() {
+const tlMark = () => { TL.lastT = -1; TL.lastAt = Date.now(); TL.playAt = Date.now(); };
+function tlDoPlay(el) {
+  el.defaultPlaybackRate = tlSpd(); el.playbackRate = tlSpd(); tlMark();
+  const pr = el.play(); if (pr && pr.catch) pr.catch((er) => { if (er && er.name === 'AbortError') return; if (TL.on) { TL.playing = false; el.muted = false; tlPaint(); toast('اضغط زر التشغيل ليبدأ الصوت.'); } });
+}
+/* seq: انتقلنا للآية التالية مباشرة (في ملف السورة نكمل بلا قفز) */
+function tlPlayCur(seq) {
   const c = tlCur(); if (!c) return tlStop();
-  const el = tlEl(), url = tlUrl(TL.rec, c[0], c[1]);
-  TL.playing = true; TL.waiting = false;
-  if (el.getAttribute('src') !== url) { el.src = url; } else { try { el.currentTime = 0; } catch (e) { /* تجاهل */ } }
-  el.defaultPlaybackRate = tlSpd(); el.playbackRate = tlSpd();
-  const pr = el.play(); if (pr && pr.catch) pr.catch((er) => { if (er && er.name === 'AbortError') return; if (TL.on) { TL.playing = false; tlPaint(); toast('اضغط زر التشغيل ليبدأ الصوت.'); } });
+  TL.playing = true; TL.waiting = false; TL.done = false; clearTimeout(TL.endT); TL.endT = 0;
+  if (tlIsFile(TL.rec)) tlPlayFile(c, seq);
+  else {
+    const el = tlEl(); TL.nt = false; TL.tm = null; el.muted = false;
+    el.src = tlUrl(TL.rec, c[0], c[1]); /* نعيد تحميل الملف كل مرة (وفي التكرار أيضًا) حتى لا يعلق المشغّل في بعض الهواتف */
+    tlDoPlay(el);
+  }
   qaOn(tlRecObj(TL.rec)[1] + ' · سورة ' + SN[c[0]]);
+}
+function tlPlayFile(c, seq) {
+  const el = tlEl(), s = c[0], a = c[1], rid = TL.rec, url = tlRecObj(rid)[2] + tlPad(s) + '.mp3';
+  const same = el.getAttribute('src') === url, tok = ++TL.tok;
+  const known = tlTmCached(rid, s);
+  if (same && seq && known && !el.paused && !el.ended && Math.abs(el.currentTime - known[a][0]) < 2) { TL.tm = known; TL.nt = false; tlMark(); return; }
+  if (!same || el.ended) { el.src = url; }
+  const fresh = TL.fresh; TL.fresh = false;
+  const go = (t) => {
+    if (tok !== TL.tok || !TL.on || !TL.playing) return;
+    TL.tm = t; TL.nt = !t; TL.loading = false;
+    const at = t ? (a === 1 && fresh ? 0 : t[a][0]) : 0;
+    const seek = () => { try { el.currentTime = at; } catch (e) { /* تجاهل */ } };
+    if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', () => { if (tok === TL.tok) seek(); }, { once: true });
+    el.muted = false;
+    if (el.paused) tlDoPlay(el); else tlMark();
+    if (!t && TL.one) { toast('لا يتوفر توقيت الآيات لهذا الشيخ هنا، فتُتلى الآية بصوت الحصري.'); TL.rec = 'husary'; tlPlayCur(); return tlPaint(); } /* طلب آية واحدة: لا نشغّل السورة كلها */
+    if (!t && (TL.rA > 1 || TL.gap)) toast('لا يتوفر توقيت الآيات لهذا الشيخ في هذه السورة، فتُشغَّل السورة كاملة من أولها.');
+    tlPaint();
+  };
+  if (known !== undefined) return go(known);
+  TL.loading = true; TL.tm = null; TL.nt = false; el.muted = true; tlDoPlay(el); tlPaint(); /* نبدأ صامتين حتى يصل التوقيت (يحفظ إذن التشغيل) */
+  tlTimes(rid, s).then(go);
+}
+/* نهاية الآية داخل ملف السورة */
+function tlFileTick() {
+  const el = TL.el; if (!el || !TL.on || !TL.playing || TL.waiting || TL.done || !TL.tm || !tlIsFile(TL.rec) || el.seeking || el.muted) return;
+  const c = tlCur(); if (!c) return;
+  const end = TL.tm[c[1]][1], left = end - el.currentTime;
+  if (left <= 0.06 && el.currentTime - end < 3) { clearTimeout(TL.endT); TL.endT = 0; return tlAyahDone(); }
+  if (left > 0 && left < 0.4 && !TL.endT) TL.endT = setTimeout(() => { TL.endT = 0; tlFileTick(); }, Math.round((left / tlSpd()) * 1000));
 }
 function tlError() {
   const c = tlCur(); if (!c) return;
-  if (TL.tries < 1) { TL.tries++; tlCheckLocal(TL.rec, c[0]).then(() => { setTimeout(() => { if (TL.on && TL.playing) { TL.el.removeAttribute('src'); tlPlayCur(); } }, 1200); }); return; }
-  TL.tries = 0; TL.playing = false; tlPaint(); toast('تعذّر تشغيل هذه الآية. تأكد من الإنترنت، أو اختر شيخًا آخر.');
+  if (TL.tries < 1) { TL.tries++; const tok = TL.tok; tlCheckLocal(TL.rec, c[0]).then(() => { setTimeout(() => { if (TL.on && TL.playing && tok === TL.tok) { TL.el.removeAttribute('src'); tlPlayCur(); } }, 1200); }); return; }
+  TL.tries = 0; TL.playing = false; TL.loading = false; if (TL.el) TL.el.muted = false; tlPaint(); toast('تعذّر تشغيل هذه التلاوة. تأكد من الإنترنت، أو اختر شيخًا آخر.');
 }
-function tlEnded() {
+/* انتهت الآية: وقفة للترديد إن طُلبت، وإلا ننتقل */
+function tlAyahDone() {
+  if (TL.done) return; TL.done = true;
+  const c = tlCur(); if (!c) return tlStop();
+  if (TL.nt) { /* ملف سورة بلا توقيت: انتهت السورة كلها */
+    const nx = ayahIndex(c[0], tlSurN(c[0])) + 1;
+    if (nx <= Math.min(TL.to, TL_LAST)) { TL.gi = nx; TL.fresh = true; tlShow(); return tlPlayCur(); }
+    return tlStop();
+  }
   if (!TL.gap) return tlStep();
-  const d = (TL.el && isFinite(TL.el.duration) && TL.el.duration) || 4;
+  let d = 4;
+  if (tlIsFile(TL.rec) && TL.tm) { d = TL.tm[c[1]][1] - TL.tm[c[1]][0]; try { TL.el.pause(); } catch (e) { /* تجاهل */ } }
+  else if (TL.el && isFinite(TL.el.duration) && TL.el.duration) d = TL.el.duration;
   TL.waiting = true; tlPaint();
   TL.gapT = setTimeout(tlStep, Math.round((d / tlSpd()) * 1100 + 700));
 }
 function tlStep() {
   clearTimeout(TL.gapT); TL.gapT = 0; TL.waiting = false;
   if (!TL.on) return;
-  if (TL.leftA > 1) { TL.leftA--; tlPaint(); return tlPlayCur(); }
-  if (TL.gi < TL.to) { TL.gi++; TL.leftA = TL.rA; tlShow(); return tlPlayCur(); }
-  if (TL.rR === 0 || TL.leftR > 1) { if (TL.rR) TL.leftR--; TL.gi = TL.from; TL.leftA = TL.rA; tlShow(); return tlPlayCur(); }
+  if (TL.leftA > 1) { TL.leftA--; tlPlayCur(); return tlPaint(); }
+  if (TL.gi < TL.to) { const prev = tlCur(); TL.gi++; TL.leftA = TL.rA; const now2 = tlCur(), seq = !!(prev && now2 && prev[0] === now2[0] && !TL.gap); if (now2 && now2[1] === 1) TL.fresh = true; tlShow(); tlPlayCur(seq); return tlPaint(); }
+  if (TL.rR === 0 || TL.leftR > 1) { if (TL.rR) TL.leftR--; TL.gi = TL.from; TL.leftA = TL.rA; tlShow(); tlPlayCur(); return tlPaint(); }
   if (!TL.one) toast('انتهى المقطع. تقبّل الله.'); tlStop();
 }
 /* نتبع الآية: نقلب الصفحة إن لزم، وإلا نحدّث التظليل والشريط في مكانهما بلا إعادة رسم */
@@ -14983,22 +15174,23 @@ function tlStart(s, a, rid, opt) {
   TL.rA = opt.rA === undefined ? tlRep() : opt.rA; TL.leftA = TL.rA;
   TL.rR = opt.rR === undefined ? 1 : opt.rR; TL.leftR = TL.rR;
   TL.gap = !!opt.gap; TL.one = !!opt.one;
-  TL.on = true; TL.tries = 0;
+  TL.on = true; TL.tries = 0; TL.fresh = a === 1; TL.nt = false; TL.done = false;
   const p = pageOf(s, a); if (!qv) qv = { view: 'read', seg: 'sur', q: '', p };
   if (qv.p !== p) { qv.p = p; S.qlast = { p }; save(); }
-  qv.sheet = null; qv.sel = null; qv.ui = false; qv.rv = null; qv.view = 'read'; qv.full = true; qv.hc = false; qv.ret = null;
+  qv.sheet = null; qv.sel = null; qv.ui = false; if (!opt.keepRv) qv.rv = null; qv.view = 'read'; qv.full = true; qv.hc = false; qv.ret = null;
   tlPlayCur(); renderApp();
   for (let x = s; x <= Math.min(114, s + 1); x++) tlCheckLocal(TL.rec, x);
 }
 function tlPause() { if (!TL.on) return; tlHalt(); TL.playing = false; qaOff(); tlPaint(); }
 function tlResume() {
   if (!TL.on) return; const el = tlEl();
-  if (el.ended) { TL.playing = true; tlPaint(); return tlStep(); }
-  if (!el.getAttribute('src')) { tlPlayCur(); tlPaint(); return; }
-  TL.playing = true; const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); const c = tlCur(); if (c) qaOn(tlRecObj(TL.rec)[1] + ' · سورة ' + SN[c[0]]); tlPaint();
+  if (TL.done || el.ended) { TL.playing = true; TL.done = true; tlStep(); return tlPaint(); }
+  if (!el.getAttribute('src') || el.muted) { tlPlayCur(); tlPaint(); return; }
+  TL.playing = true; tlDoPlay(el); const c = tlCur(); if (c) qaOn(tlRecObj(TL.rec)[1] + ' · سورة ' + SN[c[0]]); tlPaint();
 }
 function tlJump(d) {
   if (!TL.on) return; const g = TL.gi + d; if (g < 0 || g > TL_LAST) return;
+  if (TL.nt) { const cs = tlCur()[0], ns = cs + (d > 0 ? 1 : -1); if (ns < 1 || ns > 114) return; tlHalt(); TL.gi = ayahIndex(ns, 1); TL.from = TL.gi; TL.to = TL_LAST; TL.fresh = true; tlShow(); tlPlayCur(); return tlPaint(); }
   tlHalt(); TL.gi = g; if (g > TL.to) TL.to = TL_LAST; if (g < TL.from) TL.from = g; TL.leftA = TL.rA;
   tlShow(); tlPlayCur(); tlPaint();
 }
@@ -15011,6 +15203,18 @@ function tlOtherSound() {
   return false;
 }
 setInterval(() => { try { if (!TL.on || !TL.playing) return; if (document.hidden) nvPoll(); if (tlOtherSound()) tlPause(); } catch (e) { /* تجاهل */ } }, 1500);
+/* مراقب المشغّل: لا نترك زر الإيقاف ظاهرًا والصوت واقف */
+setInterval(() => {
+  try {
+    const el = TL.el; if (!el || !TL.on || !TL.playing || TL.waiting) return;
+    const t = Date.now();
+    if (el.ended) { if (!TL.done && t - TL.lastAt > 900) tlAyahDone(); else if (TL.done && !TL.gapT && t - TL.lastAt > 2500) { TL.done = false; tlAyahDone(); } return; }
+    if (el.currentTime !== TL.lastT) { TL.lastT = el.currentTime; TL.lastAt = t; tlFileTick(); return; }
+    if (el.paused && t - TL.playAt > 1500 && t - TL.lastAt > 1500) { TL.playing = false; qaOff(); tlPaint(); return; } /* أوقفه النظام (مكالمة أو تطبيق آخر) */
+    if (t - TL.lastAt > 1500 && !TL.loading) { TL.loading = true; tlPaint(); }
+    if (t - TL.lastAt > 15000) { TL.lastAt = t; tlError(); }
+  } catch (e) { /* تجاهل */ }
+}, 400);
 
 /* ---------- شريط التشغيل ---------- */
 const QXI = {
@@ -15019,36 +15223,43 @@ const QXI = {
   prev: '<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M17 5v14h-2V5zM4 5l10 7-10 7z"/></svg>', /* من اليمين لليسار: السابقة تشير يمينًا */
   next: '<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M7 5v14h2V5zM20 5l-10 7 10 7z"/></svg>',
 };
+/* زر تغيير القارئ، باسمه صريحًا */
+const tlRecBtnHTML = (id) => '<button class="qxrec" data-act="qrecpick"><span class="qxrl">القارئ</span><b>' + esc(tlRecObj(id)[1]) + '</b><span class="qxrc">تغيير ‹</span></button>';
 function talimBarHTML() {
   if (!TL.on) return '';
   const c = tlCur(); if (!c) return '';
-  const rec = tlRecObj(TL.rec);
-  let st = 'سورة ' + SN[c[0]] + ' · آية ' + ar(c[1]);
-  if (TL.rA > 1) st += ' · المرة ' + ar(TL.rA - TL.leftA + 1) + ' من ' + ar(TL.rA);
-  if (TL.rR !== 1) st += ' · المقطع ' + (TL.rR ? ar(TL.rR - TL.leftR + 1) + ' من ' + ar(TL.rR) : 'يتكرر');
+  let st = TL.nt ? 'سورة ' + SN[c[0]] + ' كاملة (بلا تتبّع آيات)' : 'سورة ' + SN[c[0]] + ' · آية ' + ar(c[1]);
+  if (TL.rA > 1 && !TL.nt) st += ' · المرة ' + ar(TL.rA - TL.leftA + 1) + ' من ' + ar(TL.rA);
+  if (TL.rR !== 1 && !TL.nt) st += ' · المقطع ' + (TL.rR ? ar(TL.rR - TL.leftR + 1) + ' من ' + ar(TL.rR) : 'يتكرر');
+  if (TL.loading && TL.playing) st += ' · جارٍ التحميل…';
   return '<div class="qxp" id="qxp">'
-    + '<div class="qxph"><button class="qxwho" data-act="qrecpick"><b>' + esc(rec[1]) + ' ▾</b><small>' + (TL.waiting ? 'ردّد الآن خلف الشيخ…' : st) + '</small></button><button class="qxx" data-act="tlStop" aria-label="إيقاف التلاوة وإغلاق">✕</button></div>'
-    + '<div class="qxctl"><button data-act="tlPrev" aria-label="الآية السابقة">' + QXI.prev + '<small>السابقة</small></button>'
+    + '<div class="qxph"><div class="qxst' + (TL.waiting ? ' wait' : '') + '">' + (TL.waiting ? '🎙️ دورك الآن: ردّد الآية خلف الشيخ' : st) + '</div><button class="qxx" data-act="tlStop" aria-label="إيقاف التلاوة وإغلاق">✕</button></div>'
+    + tlRecBtnHTML(TL.rec)
+    + '<div class="qxctl"><button data-act="tlPrev" aria-label="' + (TL.nt ? 'السورة السابقة' : 'الآية السابقة') + '">' + QXI.prev + '<small>السابقة</small></button>'
     + '<button class="main" data-act="tlPauseToggle" aria-label="' + (TL.playing ? 'إيقاف مؤقت' : 'تشغيل') + '">' + (TL.playing ? QXI.pause : QXI.play) + '</button>'
-    + '<button data-act="tlNext" aria-label="الآية التالية">' + QXI.next + '<small>التالية</small></button></div>'
-    + '<div class="qxopt"><button data-act="tlRep" aria-pressed="' + (TL.rA > 1) + '">' + (TL.rA > 1 ? 'تكرار الآية ' + ar(TL.rA) : 'تكرار الآية') + '</button><button data-act="tlSpd" aria-pressed="' + (tlSpd() !== 1) + '">السرعة ' + spdTxt(tlSpd()) + '</button><button data-act="tlGap" aria-pressed="' + TL.gap + '">وقفة للترديد</button></div></div>';
+    + '<button data-act="tlNext" aria-label="' + (TL.nt ? 'السورة التالية' : 'الآية التالية') + '">' + QXI.next + '<small>التالية</small></button></div>'
+    + (TL.nt ? '' : '<div class="qxopt"><button data-act="tlRep" aria-pressed="' + (TL.rA > 1) + '">' + (TL.rA > 1 ? 'تكرار الآية ' + ar(TL.rA) + '×' : 'تكرار الآية') + '</button><button data-act="tlSpd" aria-pressed="' + (tlSpd() !== 1) + '">السرعة ' + spdTxt(tlSpd()) + '</button><button data-act="tlGap" aria-pressed="' + TL.gap + '">وقفة للترديد</button></div>') + '</div>';
 }
 /* تظليل الآية الحالية فوق صورة الصفحة (الآية نفسها فقط، من بعد علامة التي قبلها إلى علامتها) */
-function tlHighlightHTML(p) { if (!TL.on || TL.gi < 0) return ''; return qxSegHTML(p, TL.gi, 'tlhi', true); }
+function tlHighlightHTML(p) { if (!TL.on || TL.gi < 0 || TL.nt || (tlIsFile(TL.rec) && !TL.tm)) return ''; return qxSegHTML(p, TL.gi, 'tlhi', true); }
 
 /* ---------- اختيار الشيخ ---------- */
-const tlRecRow = (x, favs) => '<div class="qi tlrw' + (x[0] === tlRecId() ? ' sel' : '') + '"><button data-act="tlPick" data-id="' + x[0] + '"><span class="qn">' + (x[0] === tlRecId() ? '✓' : QXI.play) + '</span><span class="qm"><b>' + x[1] + '</b>' + (x[3] ? '<small>مصحف معلّم</small>' : '') + '</span></button><button class="tlstar" data-act="tlFav" data-id="' + x[0] + '" aria-label="مفضّلة">' + (favs.indexOf(x[0]) >= 0 ? '★' : '☆') + '</button></div>';
+const tlRecRow = (id, favs) => { const x = tlRecObj(id), cur = tlRecId(), sub = x[3] ? 'مصحف معلّم' : (x[4] === 'o' ? 'تُشغَّل السورة كاملة' : ''); return '<div class="qi tlrw' + (x[0] === cur ? ' sel' : '') + '"><button data-act="tlPick" data-id="' + x[0] + '"><span class="qn">' + (x[0] === cur ? '✓' : QXI.play) + '</span><span class="qm"><b>' + x[1] + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></button><button class="tlstar" data-act="tlFav" data-id="' + x[0] + '" aria-label="مفضّلة">' + (favs.indexOf(x[0]) >= 0 ? '★' : '☆') + '</button></div>'; };
 function tlResHTML(qraw) {
-  const q = norm(qraw || ''), favs = tlFavs();
-  const list = TL_RECS.filter((x) => !q || norm(x[1]).indexOf(q) >= 0);
-  return (!q ? '<h4 class="rdh4">المفضّلون</h4><div class="qlist">' + favs.map((id) => tlRecRow(tlRecObj(id), favs)).join('') + '</div><h4 class="rdh4">كل القرّاء (' + ar(TL_RECS.length) + ')</h4>' : '')
-    + '<div class="qlist">' + (list.length ? list.map((x) => tlRecRow(x, favs)).join('') : '<p class="note">لا يوجد قارئ بهذا الاسم.</p>') + '</div>';
+  const q = norm(qraw || ''), favs = tlFavs(), hit = (n) => !q || norm(n).indexOf(q) >= 0;
+  const ay = TL_RECS.filter((x) => hit(x[1])).map((x) => x[0]);
+  const fl = rdSort(RD_REC.filter((x) => hit(x[1]))).map((x) => 'f:' + x[0]);
+  const list = (ids) => '<div class="qlist">' + ids.map((id) => tlRecRow(id, favs)).join('') + '</div>';
+  if (!ay.length && !fl.length) return '<p class="note">لا يوجد قارئ بهذا الاسم.</p>';
+  return (!q ? '<h4 class="rdh4">المفضّلون</h4>' + list(favs) : '')
+    + (ay.length ? '<h4 class="rdh4">مشايخ الآية بآية (' + ar(ay.length) + ')</h4>' + list(ay) : '')
+    + (fl.length ? '<h4 class="rdh4">مشايخ تلاوات السور (' + ar(fl.length) + ')</h4>' + list(fl) : '');
 }
 function talimSheetHTML() {
   const qEl = $('#tl-q');
   return '<input type="search" id="tl-q" class="qsearch" placeholder="ابحث باسم الشيخ" autocomplete="off" value="' + esc((qEl && qEl.value) || '') + '">'
     + '<div id="tlres">' + tlResHTML((qEl && qEl.value) || '') + '</div>'
-    + '<p class="note">الصوت آية آية من موقع everyayah.com المجاني ويحتاج إنترنت (ويمكن تحميل السورة على الهاتف). اضغط ☆ لتجعل الشيخ في المفضّلين.</p>';
+    + '<p class="note">التلاوة تحتاج إنترنت (ومشايخ الآية بآية يمكن تحميل السورة بصوتهم). مشايخ تلاوات السور يعمل معهم تتبّع الآيات حيث يتوفر توقيتها، وإلا تُشغَّل السورة كاملة. اضغط ☆ لتجعل الشيخ في المفضّلين.</p>';
 }
 
 /* ---------- المصحف المعلّم ---------- */
@@ -15064,15 +15275,16 @@ function tchSheetHTML() {
   const main = ['husary_muallim', 'minshawi_teacher', 'husary', 'ghamdi', 'alafasy']; if (main.indexOf(rid) < 0) main.unshift(rid);
   const opts = (from, sel) => { let h = ''; for (let i = from; i <= n; i++) h += '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>آية ' + ar(i) + '</option>'; return h; };
   const chips = (act, vals, cur, lbl) => vals.map((v) => '<button data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + lbl(v) + '</button>').join('');
-  return '<h4 class="qxh4">١. الشيخ</h4><div class="qxchips">' + main.slice(0, 5).map((id) => '<button data-act="tchRec" data-id="' + id + '" aria-pressed="' + (id === rid) + '">' + tlRecObj(id)[1] + '</button>').join('') + '<button data-act="qrecpick">كل الشيوخ ‹</button></div>'
-    + '<h4 class="qxh4">٢. السورة والمقطع</h4><select id="tch-s" class="qxdd" aria-label="السورة">' + SN.map((nm, i) => (i ? '<option value="' + i + '"' + (i === T.s ? ' selected' : '') + '>' + ar(i) + ' · سورة ' + nm + '</option>' : '')).join('') + '</select>'
-    + '<div class="qx2"><label class="qxlab">من<select id="tch-a1" class="qxdd">' + opts(1, T.a1) + '</select></label><label class="qxlab">إلى<select id="tch-a2" class="qxdd">' + opts(T.a1, T.a2) + '</select></label></div>'
-    + '<h4 class="qxh4">٣. كرّر كل آية</h4><div class="qxchips eq">' + chips('tchRepA', TL_REPS, tlTchA(), (v) => ar(v) + (v === 1 ? ' مرة' : ' مرات')) + '</div>'
-    + '<h4 class="qxh4">٤. كرّر المقطع كله</h4><div class="qxchips eq">' + chips('tchRepR', TL_RREPS, tlTchR(), (v) => (v ? ar(v) + (v === 1 ? ' مرة' : ' مرات') : 'بلا توقف')) + '</div>'
-    + '<button class="qxsw" data-act="tchGap" aria-pressed="' + (S.tlGap !== false) + '"><span>وقفة بعد الآية لتردّد خلف الشيخ</span><i></i></button>'
-    + '<h4 class="qxh4">السرعة</h4><div class="qxchips eq">' + chips('tchSpd', [0.75, 1, 1.25, 1.5], tlSpd(), spdTxt) + '</div>'
+  const step = (h, body) => '<section class="qxstep"><h4 class="qxh4">' + h + '</h4>' + body + '</section>';
+  return step('١. الشيخ', '<div class="qxgrid2">' + main.slice(0, 5).map((id) => '<button data-act="tchRec" data-id="' + id + '" aria-pressed="' + (id === rid) + '">' + tlRecObj(id)[1] + '</button>').join('') + '<button class="more" data-act="qrecpick">كل الشيوخ ‹</button></div>')
+    + step('٢. السورة والمقطع', '<label class="qxlab">السورة<select id="tch-s" class="qxdd">' + SN.map((nm, i) => (i ? '<option value="' + i + '"' + (i === T.s ? ' selected' : '') + '>' + ar(i) + ' · سورة ' + nm + '</option>' : '')).join('') + '</select></label>'
+      + '<div class="qx2"><label class="qxlab">من الآية<select id="tch-a1" class="qxdd">' + opts(1, T.a1) + '</select></label><label class="qxlab">إلى الآية<select id="tch-a2" class="qxdd">' + opts(T.a1, T.a2) + '</select></label></div>')
+    + step('٣. كرّر كل آية', '<div class="qxchips eq g5">' + chips('tchRepA', TL_REPS, tlTchA(), (v) => ar(v) + '×') + '</div>')
+    + step('٤. كرّر المقطع كله', '<div class="qxchips eq g5">' + chips('tchRepR', TL_RREPS, tlTchR(), (v) => (v ? ar(v) + '×' : 'دائمًا')) + '</div>')
+    + step('٥. السرعة والترديد', '<div class="qxchips eq g4">' + chips('tchSpd', [0.75, 1, 1.25, 1.5], tlSpd(), spdTxt) + '</div>'
+      + '<button class="qxsw" data-act="tchGap" aria-pressed="' + (S.tlGap !== false) + '"><span>وقفة بعد الآية لتردّد خلف الشيخ</span><i></i></button>')
     + tlDlHTML(rid, T.s)
-    + '<button class="qxbtn gold big" data-act="tchStart">' + QXI.play + ' ابدأ الحفظ</button>';
+    + '<div class="qxfoot"><button class="qxbtn gold big" data-act="tchStart">' + QXI.play + ' ابدأ الحفظ</button></div>';
 }
 const tlTchA = () => (TL_REPS.indexOf(+S.tchA) >= 0 ? +S.tchA : 3);
 const tlTchR = () => (TL_RREPS.indexOf(S.tchR === undefined ? NaN : +S.tchR) >= 0 ? +S.tchR : 1);
@@ -15083,9 +15295,10 @@ function talimAct(a, d) {
     case 'qrecpick': { if (!qv) return true; qv.pick = qv.sheet === 'teach' ? 'teach' : ''; qv.sheet = 'talim'; renderApp(); return true; }
     case 'tlPick': {
       S.tlRec = d.id; save();
+      if (tlIsFile(d.id)) tlReadId(d.id).catch(() => {});
       if (qv.pick === 'teach') { qv.pick = ''; qv.sheet = 'teach'; tlCheckLocal(d.id, qv.tch.s).then(() => tlDlPaint()); renderApp(); return true; }
       qv.sheet = null;
-      if (TL.on) { tlHalt(); TL.rec = d.id; TL.leftA = TL.rA; tlPlayCur(); }
+      if (TL.on) { tlHalt(); TL.rec = d.id; TL.leftA = TL.rA; TL.nt = false; TL.tm = null; TL.fresh = tlCur()[1] === 1; tlPlayCur(); }
       renderApp(); return true;
     }
     case 'tlPauseToggle': if (TL.playing) tlPause(); else tlResume(); return true;
