@@ -1612,6 +1612,29 @@ body.night[data-mode] .hero::after{content:"";position:absolute;top:58px;left:30
 body.night[data-mode] .srow .t{color:#7FD6CC}
 body.night[data-mode] .mqc .mqb .mqx,body.night[data-mode] .mqc2 .mqset{color:var(--accent-ink);border-color:var(--line)}
 
+/* تحديث 179: شكل المصحف «بالإطار» */
+.mr.frm .mpw{isolation:isolate}
+.mr.full.frm:not(.msp):not(.zm) .mpw{width:100%;max-width:calc(100vh * var(--ar))}
+.mr.frm .mpw::before{content:none}
+.mr.frm .mfpg{display:none}
+.mr.frm[data-th=cream]{background:#EFFDEF}
+.frd{position:absolute;pointer-events:none;z-index:1}
+.frd.frm1{background:#EFFDEF;mix-blend-mode:multiply}
+.frd.frc{background:#FFFDEA;mix-blend-mode:multiply}
+.frd.frr{background:#9E2626;mix-blend-mode:lighten}
+.frd.frb{background:#2D3CC0;mix-blend-mode:lighten;border-radius:50%}
+.mr:not([data-th=cream]) .frd{display:none}
+/* تحديث 179: الختمات الثلاث */
+.seg.ktseg{margin:0 0 12px}
+.qxunder{display:flex;justify-content:space-between;gap:8px;margin:-4px 0 10px;flex-wrap:wrap}
+.qxunder button{border:0;background:none;color:var(--accent-ink);font:inherit;font-weight:700;font-size:.82em;padding:6px 4px;cursor:pointer}
+.ktnew .btn{width:100%;margin-top:8px}
+.ktag{position:absolute;top:calc(2px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:700;color:#fff;background:rgba(15,107,63,.75);padding:0 10px;border-radius:9px;pointer-events:none;white-space:nowrap}
+.mr.ui .ktag,.mr.rv .ktag{display:none}
+.ktb{font-style:normal;font-weight:700}
+.mr.frm.full:not(.msp) .mpw[data-o]::before{content:none}
+.khh .btn.ghost{width:100%;margin-top:8px}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -10124,9 +10147,21 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   /* نافذة القص: كل صورة صفحتان (1914×1368)، وللصفحة هامش فارغ كبير على جهة التجليد، فنقصّ إلى إطار الصفحة ليملأ العرض (صفحتا ١ و٢ زخرفتان كاملتان فتُقصّان أقل). */
   /* تحديث 119: الافتراضي «بلا إطار»: نقصّ إلى داخل الإطار الزخرفي (بلا الترويسة ورقم الصفحة) فيكبر الكلام ويملأ العرض كمصاحف الهاتف المريحة. الصفحتان ١ و٢ لوحتان مزخرفتان فتبقيان كاملتين. الخيار «مع الإطار» في إعدادات القراءة يعيد الصفحة كما في المطبوع. */
   const mwin = (p) => (p <= 2 ? (p % 2 ? { x: 60, w: 620, y: 270, h: 980 } : { x: 957 + 335, w: 580, y: 270, h: 980 })
-    : (qs().fr === '1' ? { x: p % 2 ? 43 : 957 + 160, w: 756, y: 56, h: 1244 } : { x: p % 2 ? 103 : 1176, w: 635, y: 172, h: 1023 }));
-  const mwrap = (p) => '--ar:' + (mwin(p).w / mwin(p).h).toFixed(4);
-  const mimgcss = (p) => { const w = mwin(p); return 'width:' + (1914 / w.w * 100).toFixed(2) + '%;margin-left:-' + (w.x / w.w * 100).toFixed(2) + '%;margin-top:-' + (w.y / w.w * 100).toFixed(2) + '%'; };
+    : (qs().fr !== '0' ? { x: p % 2 ? 43 : 957 + 160, w: 756, y: 56, h: 1244 } : { x: p % 2 ? 103 : 1176, w: 635, y: 172, h: 1023 }));
+  /* تحديث 179: شكل «بالإطار» تُمدّ صفحته قليلًا (حتى 22٪) لتملأ طول الهاتف؛ كل المواضع نسب مئوية فيبقى اللمس مضبوطًا */
+  const frOn = (p) => p > 2 && qs().fr !== '0';
+  const frFit = (p) => { const w = mwin(p); return frOn(p) && !mSpread() ? Math.min(1.22, Math.max(1, window.innerHeight / (window.innerWidth * w.h / w.w))) : 1; };
+  const mwrap = (p) => '--ar:' + (mwin(p).w / mwin(p).h / frFit(p)).toFixed(4);
+  /* ألوان «بالإطار»: كريمي داخل الإطار، أخضر فاتح خارجه، عناوين حمراء، وأرقام الآيات زرقاء (مع الخلفية الكريمي فقط) */
+  function frDeco(p) {
+    if (!frOn(p)) return '';
+    mkInit(); const w = mwin(p), bx = (c, x, y, bw, bh) => '<span class="frd ' + c + '" style="left:' + (x / w.w * 100).toFixed(2) + '%;top:' + (y / w.h * 100).toFixed(2) + '%;width:' + (bw / w.w * 100).toFixed(2) + '%;height:' + (bh / w.h * 100).toFixed(2) + '%"></span>';
+    let h = bx('frm1', 0, 0, w.w, 62) + bx('frm1', 0, 1192, w.w, w.h - 1192) + bx('frm1', 0, 62, 10, 1130) + bx('frm1', w.w - 10, 62, 10, 1130)
+      + bx('frc', 58, 112, 640, 1068) + bx('frr', 0, 0, w.w, 58) + bx('frr', w.w / 2 - 60, 1194, 120, w.h - 1194);
+    (MKP[p - 1] || []).forEach((m) => { h += bx('frb', m[1] - w.x - 24, mkY(p, m[0]) - w.y - 29, 48, 58); });
+    return h;
+  }
+  const mimgcss = (p) => { const w = mwin(p); if (frOn(p)) return 'position:absolute;margin:0;width:' + (1914 / w.w * 100).toFixed(2) + '%;height:' + (1368 / w.h * 100).toFixed(2) + '%;left:-' + (w.x / w.w * 100).toFixed(2) + '%;top:-' + (w.y / w.h * 100).toFixed(2) + '%'; return 'width:' + (1914 / w.w * 100).toFixed(2) + '%;margin-left:-' + (w.x / w.w * 100).toFixed(2) + '%;margin-top:-' + (w.y / w.w * 100).toFixed(2) + '%'; };
   /* تحميل مسبق وفكّ ترميز لملفات الصفحات القريبة (كل ملف صفحتان). الصفحة الحالية أولًا، ثم الباقي بطابور (ملفان معًا) حتى لا ينافس الجاري تحميله. */
   const MIC = new Map(); const mfile = (p) => Math.ceil(p / 2); let mQ = [], mFly = 0;
   function mWarm(p) {
@@ -10200,21 +10235,12 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   }
   function ayahFromIndex(gi) { const A = acum(); let s = 1; while (s < 114 && A[s + 1] <= gi) s++; return [s, gi - A[s] + 1]; }
   function mkPageOfIndex(gi) { mkInit(); let lo = 1, hi = MP_N; while (lo < hi) { const m = (lo + hi) >> 1; if (MKC[m] > gi) hi = m; else lo = m + 1; } return lo; }
-  const qPin = () => (S.qpin && S.qpin.s ? S.qpin : null);
-  /* حلقة التثبيت حول علامة نهاية الآية المثبتة (لا تظليل للنص) */
-  function mpinHTML(p) {
-    const pin = qPin(); if (!pin) return ''; mkInit(); const gi = ayahIndex(pin.s, pin.a);
-    if (mkPageOfIndex(gi) !== p) return '';
-    const m = MKP[p - 1][gi - MKC[p - 1]]; if (!m) return '';
-    const w = mwin(p), y = mkY(p, m[0]);
-    return '<span class="mpin" aria-label="الآية المثبتة" style="left:' + ((m[1] - w.x) / w.w * 100).toFixed(2) + '%;top:' + ((y - w.y) / w.h * 100).toFixed(2) + '%"></span>';
-  }
   function mfavHTML(p) {
-    const f = qFavA()[0]; if (!f) return ''; mkInit(); const gi = ayahIndex(f[0], f[1]);
+    const f = curMark(); if (!f) return ''; mkInit(); const gi = ayahIndex(f[0], f[1]);
     if (mkPageOfIndex(gi) !== p) return '';
     const m = MKP[p - 1][gi - MKC[p - 1]]; if (!m) return '';
     const w = mwin(p), y = mkY(p, m[0]);
-    return '<span class="mpin mfv" aria-label="الآية المفضلة" style="left:' + ((m[1] - w.x) / w.w * 100).toFixed(2) + '%;top:' + ((y - w.y) / w.h * 100).toFixed(2) + '%"></span>';
+    return '<span class="mpin mfv" aria-label="علامتك" style="left:' + ((m[1] - w.x) / w.w * 100).toFixed(2) + '%;top:' + ((y - w.y) / w.h * 100).toFixed(2) + '%"></span>';
   }
   /* ---------- تحديث 171: حدود الآية على صورة الصفحة (من بعد علامة التي قبلها إلى علامتها) ---------- */
   const MK_HALF = 19; /* نصف عرض علامة نهاية الآية بإحداثيات الصورة */
@@ -10253,7 +10279,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   function mCell(p, ids) {
     if (tjOn()) return tjCellHTML(p, ids); /* تحديث 173: صفحة التجويد الملوّنة */
     const rdy = ((MIC.get(mfile(p)) || {}).complete) ? ' rdy' : '';
-    return '<div class="mpw' + rdy + '"' + (ids ? ' id="mpw"' : '') + ' data-p="' + p + '" data-o="' + (p % 2) + '" style="' + mwrap(p) + '"><img' + (ids ? ' id="mimg"' : '') + ' class="mimg" fetchpriority="high" decoding="async" src="' + mimg(p) + '" style="' + mimgcss(p) + '" alt="صفحة ' + ar(p) + ' من مصحف المدينة النبوية" draggable="false">' + qxLayers(p) + mpinHTML(p) + mfavHTML(p) + '</div>';
+    return '<div class="mpw' + rdy + '"' + (ids ? ' id="mpw"' : '') + ' data-p="' + p + '" data-o="' + (p % 2) + '" style="' + mwrap(p) + '"><img' + (ids ? ' id="mimg"' : '') + ' class="mimg" fetchpriority="high" decoding="async" src="' + mimg(p) + '" style="' + mimgcss(p) + '" alt="صفحة ' + ar(p) + ' من مصحف المدينة النبوية" draggable="false">' + frDeco(p) + qxLayers(p) + mfavHTML(p) + '</div>';
   }
 
   /* ---------- القائمة (تبويب القرآن) ---------- */
@@ -10272,10 +10298,8 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     + '<button class="qxrb play" data-act="qxsura" data-s="' + s + '" aria-label="استماع لسورة ' + SN[s] + '">' + mic('play') + '<small>استماع</small></button></div>';
   /* تبويب «علاماتي»: المثبّتة والمفضلة وما حُفظ من كل سورة */
   function qxMineHTML() {
-    const pin = qPin(), q = quran(), m = (S.hf && S.hf.sur) || {};
-    let h = '';
-    if (pin) h += '<h4 class="qxh4">📌 الآية المثبتة</h4><button class="qi" data-act="qopenp" data-p="' + (pin.p || pageOf(pin.s, pin.a)) + '" data-s="' + pin.s + '" data-a="' + pin.a + '"><span class="qn">📌</span><span class="qm"><b>سورة ' + SN[pin.s] + ' · آية ' + ar(pin.a) + '</b></span></button>';
-    h += '<h4 class="qxh4">★ المفضلة (آخر موضع)</h4>' + (favN() ? favItemsHTML(false) : '<p class="note">لا شيء بعد. اضغط مطوّلًا على أي آية في المصحف ثم «المفضلة».</p>');
+    const q = quran(), m = (S.hf && S.hf.sur) || {};
+    let h = '<h4 class="qxh4">★ علامتي</h4>' + (favN() ? favItemsHTML(false) : '<p class="note">لا توجد علامة. اضغط مطوّلًا على أي آية في المصحف ثم «ضع علامة».</p>');
     const done = Object.keys(m).map(Number).filter((s) => s >= 1 && s <= 114 && +m[s] > 0).sort((a, b) => a - b);
     h += '<h4 class="qxh4">✓ ما حفظتَه</h4>' + (done.length ? done.map((s) => qxSurRow(s, q[s].length - 1, hfSurTxt(s))).join('') : '<p class="note">المس آية ثم اضغط «حفظتها» ليظهر تقدّمك هنا.</p>');
     return h;
@@ -10290,13 +10314,17 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     if (!qv.top) qv.top = khOn() ? 'kh' : 'mu';
     if (qv.top === 'kh') return khHTML();
     const lp = qLastPage();
-    const pin = qPin();
-    const cont = pin ? '<button class="mcover" data-act="qgopin"><img src="assets/mushaf/cover.webp" alt="" width="64" height="91"><span><small>تابع من الآية المثبتة</small><b>سورة ' + SN[pin.s] + ' · آية ' + ar(pin.a) + '</b><em>صفحة ' + ar(pin.p || pageOf(pin.s, pin.a)) + ' · مصحف المدينة النبوية</em></span></button>' : '<button class="mcover" data-act="' + (lp ? 'qcont' : 'qopenp') + '" data-p="1"><img src="assets/mushaf/cover.webp" alt="" width="64" height="91"><span><small>' + (lp ? 'تابع القراءة' : 'ابدأ القراءة') + '</small><b>' + (lp ? 'صفحة ' + ar(lp) + ' · سورة ' + SN[surahOfPage(lp)] : 'سورة الفاتحة') + '</b><em>مصحف المدينة النبوية</em></span></button>';
+    const fa = qFavA()[0], fm = qMarks()[0], mp = fa ? pageOf(fa[0], fa[1]) : fm || 0;
+    const cover = (act, extra, small, b, em) => '<button class="mcover" data-act="' + act + '"' + extra + '><img src="assets/mushaf/cover.webp" alt="" width="64" height="91"><span><small>' + small + '</small><b>' + b + '</b><em>' + em + '</em></span></button>';
+    const cont = mp
+      ? cover('qopenp', ' data-p="' + mp + '"', 'تابع من علامتك', fa ? 'سورة ' + SN[fa[0]] + ' · آية ' + ar(fa[1]) : 'سورة ' + SN[surahOfPage(mp)], 'صفحة ' + ar(mp))
+        + '<div class="qxunder">' + (lp && lp !== mp ? '<button data-act="qcont">آخر صفحة فتحتها: ' + ar(lp) + ' ‹</button>' : '<span></span>') + '<button data-act="qmkdel">✕ امسح العلامة</button></div>'
+      : cover(lp ? 'qcont' : 'qopenp', ' data-p="1"', lp ? 'تابع القراءة' : 'ابدأ القراءة', lp ? 'صفحة ' + ar(lp) + ' · سورة ' + SN[surahOfPage(lp)] : 'سورة الفاتحة', 'مصحف المدينة النبوية');
     const quick = '<div class="qxquick"><button data-act="qteach">' + mic('teach') + '<b>المصحف المعلّم</b></button><button data-act="qsearch">' + mic('search') + '<b>بحث في الآيات</b></button><button data-act="qrv">' + mic('eye') + '<b>مراجعة الحفظ</b></button></div>';
     const seg = qv.seg === 'juz' || qv.seg === 'mine' ? qv.seg : 'sur';
     const body = seg === 'mine' ? '<div id="qlist" class="qlist">' + qxMineHTML() + '</div>'
       : '<input type="search" id="qsearch" class="qsearch" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off" value="' + esc(qv.q || '') + '"><div id="qlist" class="qlist">' + qItems() + '</div>';
-    return '<div class="wrap qxlist"><div class="top"><div class="brand">القرآن الكريم<small>مصحف المدينة النبوية بصفحاته الأصلية</small></div></div>' + khTabs() + cont + (favN() ? '<div class="qlist qxfavq"><small>علامتي ★ (التي علّمتها بنفسك)</small>' + favItemsHTML(false) + '</div>' : '') + '<button class="qxtjrow qoffrow" data-act="qoff"><i></i><b>القرآن بدون إنترنت</b><small>نزّل المصحف والتجويد وتلاوة شيخك</small></button><button class="qxtjrow" data-act="qtjopen"><i></i><b>مصحف التجويد الملوّن</b><small>أحكام التجويد بالألوان على صفحات المصحف</small></button>' + quick + hfCardHTML()
+    return '<div class="wrap qxlist"><div class="top"><div class="brand">القرآن الكريم<small>مصحف المدينة النبوية بصفحاته الأصلية</small></div></div>' + khTabs() + cont + '<button class="qxtjrow qoffrow" data-act="qoff"><i></i><b>القرآن بدون إنترنت</b><small>نزّل المصحف والتجويد وتلاوة شيخك</small></button><button class="qxtjrow" data-act="qtjopen"><i></i><b>مصحف التجويد الملوّن</b><small>أحكام التجويد بالألوان على صفحات المصحف</small></button>' + quick + hfCardHTML()
       + '<div class="seg qxseg"><button data-act="qseg" data-v="sur" aria-pressed="' + (seg === 'sur') + '">السور</button><button data-act="qseg" data-v="juz" aria-pressed="' + (seg === 'juz') + '">الأجزاء</button><button data-act="qseg" data-v="mine" aria-pressed="' + (seg === 'mine') + '">علاماتي</button></div>'
       + body
       + '<p class="note">صفحات المصحف من النسخة الرقمية المجانية لمصحف المدينة النبوية (طبعة 1441هـ) الصادرة عن مجمع الملك فهد لطباعة المصحف الشريف، كما هي دون أي تعديل. نص البحث من مشروع <a href="https://tanzil.net" target="_blank" rel="noopener">تنزيل (tanzil.net)</a>. الاعتماد في الحفظ والتلاوة على المصحف المطبوع وعلى المحفّظ.</p></div>';
@@ -10332,8 +10360,9 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       ? '<div class="mspread" id="mspread">' + (pg[0] ? mCell(pg[0]) : '<div class="mpw mpe"></div>') + (pg[1] ? mCell(pg[1]) : '<div class="mpw mpe"></div>') + '</div>'
       : mCell(p, true);
     const lbl = sp && pg[0] && pg[1] ? '\u2066' + ar(pg[0]) + '–' + ar(pg[1]) + '\u2069' : ar(p);
-    return '<div class="mr full' + ((qv.z || 1) > 1.03 ? ' zm' : '') + (sp ? ' msp' : '') + qxCls() + (tjOn() ? ' tjr' : '') + '" data-th="' + q.th + '"' + (q.br && q.br < 100 ? ' data-br="1"' : '') + ' id="mr" style="--mz:' + (qv.z || 1) + ';--mbr:' + ((q.br || 100) / 100) + '">'
+    return '<div class="mr full' + ((qv.z || 1) > 1.03 ? ' zm' : '') + (sp ? ' msp' : '') + qxCls() + (tjOn() ? ' tjr' : frOn(p) ? ' frm' : '') + '" data-th="' + q.th + '"' + (q.br && q.br < 100 ? ' data-br="1"' : '') + ' id="mr" style="--mz:' + (qv.z || 1) + ';--mbr:' + ((q.br || 100) / 100) + '">'
       + '<div class="mstage" id="mstage"><button class="mnav nx" data-act="qnext" aria-label="الصفحة التالية">' + mic('chev') + '</button>' + stage + '<button class="mnav pv" data-act="qprev" aria-label="الصفحة السابقة">' + mic('chev') + '</button></div>'
+      + (ktNow() ? '<div class="ktag" aria-hidden="true">' + KT_NAME[ktNow()] + '</div>' : '')
       + '<div class="mfpg" id="mfpg" aria-hidden="true">' + lbl + '</div>'
       + khPillHTML(sp ? pg : [p])
       + (qv.zb ? '<div class="qxzbar" id="qxzbar"><button data-act="qzout" aria-label="تصغير">−</button><button data-act="qzin" aria-label="تكبير">+</button><button class="ok" data-act="qzdone">تم</button></div>' : '')
@@ -10348,10 +10377,10 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     if (qv.ui || qv.rv) {
       const s = qv.sel ? qv.sel.s : surahOfPage(p);
       top = '<div class="qxtop"><button class="qxex" data-act="qxback" aria-label="رجوع خطوة">' + mic('chev') + '<span>رجوع</span></button>'
-        + '<button class="qxtl" data-act="qindex" data-seg="sur"><b>سورة ' + SN[s] + ' ▾</b><small>الجزء ' + ar(juzOfPage(p)) + ' · صفحة ' + ar(p) + '</small></button>'
+        + '<button class="qxtl" data-act="qindex" data-seg="sur"><b>سورة ' + SN[s] + ' ▾</b><small>' + (ktNow() ? '<i class="ktb">' + KT_NAME[ktNow()] + '</i> · ' : 'الجزء ' + ar(juzOfPage(p)) + ' · ') + 'صفحة ' + ar(p) + '</small></button>'
         + '<button class="qxtj" data-act="qtjtoggle" aria-pressed="' + tjOn() + '"><i></i><span>تجويد</span></button>'
         + '<button class="qxex" data-act="qhome" aria-label="خروج إلى الصفحة الرئيسية">' + mic('home') + '<span>خروج</span></button>'
-        + (qv.rv || (TL.on && !qv.sel) ? '' : '<div class="qxsurah"><button class="hear" data-act="qxhear" data-s="' + s + '">' + mic('play') + '<span>' + (pageOf(s, 1) === p ? 'استمع لسورة ' + SN[s] : 'استمع من هذه الصفحة') + '</span></button>' + (qv.sel ? '<button class="tafs" data-act="qtaf">' + mic('book') + '<span>تفسير الآية ' + ar(qv.sel.a) + '</span></button>' : '<button class="tafs" data-act="qxtsu" data-s="' + s + '">' + mic('book') + '<span>تفسير سورة ' + SN[s] + '</span></button>') + '</div>') + '</div>';
+        + (qv.rv || (TL.on && !qv.sel) ? '' : '<div class="qxsurah"><button class="hear" data-act="qxhear" data-s="' + s + '">' + mic('play') + '<span>' + (pageOf(s, 1) === p ? 'استمع لسورة ' + SN[s] : 'استمع من هذه الصفحة') + '</span></button>' + (qv.sel ? '<button class="tafs" data-act="qtaf">' + mic('book') + '<span>تفسير الآية ' + ar(qv.sel.a) + '</span></button>' : ktNow() === 'td' ? '<button class="tafs" data-act="qtafp">' + mic('book') + '<span>تفسير الصفحة</span></button>' : '<button class="tafs" data-act="qxtsu" data-s="' + s + '">' + mic('book') + '<span>تفسير سورة ' + SN[s] + '</span></button>') + '</div>') + '</div>';
     }
     const nav = () => '<div class="qxnav"><button data-act="qteach">' + mic('teach') + '<span>المعلّم</span></button>'
       + '<button data-act="qpal" aria-pressed="' + !!qv.pal + '"><i class="qxdot" style="background:' + ((QTH.find((x) => x[0] === qs().th) || QTH[0])[2]) + '"></i><span>لون الصفحة</span></button>'
@@ -10386,12 +10415,12 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   }
   const qxFirstHidden = () => { let n = -1; qxPages().sort((a, b) => a - b).some((p) => { const g = qxPageGis(p).find((x) => !qv.rv.open[x]); if (g === undefined) return false; n = g; return true; }); return n; };
   function qxCardHTML() {
-    const A = qv.sel, fav = favAHas(A.s, A.a);
+    const A = qv.sel, fav = kmMarked(A);
     const b = (act, ic, label, extra, on) => '<button data-act="' + act + '"' + (extra || '') + (on ? ' class="on"' : '') + '>' + mic(ic) + '<span>' + label + '</span></button>';
     return '<div class="qxcard"><div class="qxch"><b>سورة ' + SN[A.s] + ' · آية ' + ar(A.a) + '</b><button class="qxx" data-act="qxclose" aria-label="إغلاق">✕</button></div>'
       + tlRecBtnHTML(tlRecId())
       + '<div class="qxmain"><button class="qxbtn gold" data-act="qxplay">' + mic('play') + ' استمع للآية</button><button class="qxbtn line" data-act="qxfrom">من هنا وأكمل</button></div>'
-      + '<div class="qxacts">' + b('qxrep', 'rep', 'كرّر للحفظ') + b('qfava', 'star', 'المفضلة', '', fav) + b('hfayah', 'check', 'حفظتها', ' data-m="ayah"') + b('qcopy', 'copy', 'نسخ') + '</div></div>';
+      + '<div class="qxacts">' + b('qxrep', 'rep', 'كرّر للحفظ') + b('qfava', 'star', kmMarkLbl(), '', fav) + b('hfayah', 'check', 'حفظتها', ' data-m="ayah"') + b('qcopy', 'copy', 'نسخ') + '</div></div>';
   }
   /* تحديث الأدوات والتظليل في مكانها بلا إعادة رسم الصفحة (لا وميض) */
   function qxRefresh() {
@@ -10424,10 +10453,10 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     const st = qv.shst || (qv.shst = []), at = st.indexOf(k); if (at >= 0) st.length = at + 1; else st.push(k);
     if (k === 'index') {
       title = 'الفهرس'; const seg = qv.iseg || 'sur';
-      const segs = [['sur', 'السور'], ['juz', 'الأجزاء'], ['page', 'رقم الصفحة'], ['mk', 'المفضلة']];
+      const segs = [['sur', 'السور'], ['juz', 'الأجزاء'], ['page', 'رقم الصفحة'], ['mk', 'علامتي']];
       body = '<div class="seg">' + segs.map((x) => '<button data-act="qiseg" data-v="' + x[0] + '" aria-pressed="' + (seg === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
       if (seg === 'page') body += '<div class="mgo"><label for="mgoin">اذهب إلى الصفحة (1 إلى 604)</label><div class="mgor"><input id="mgoin" type="number" inputmode="numeric" min="1" max="604" value="' + qv.p + '"><button class="btn" data-act="qgo">اذهب</button></div><input type="range" id="mfsl" dir="rtl" min="1" max="' + MP_N + '" step="1" value="' + qv.p + '" aria-label="اسحب للانتقال إلى صفحة"></div>';
-      else if (seg === 'mk') body += '<div class="qlist">' + (favN() ? favItemsHTML(false) : '<p class="note">المفضلة فارغة. اضغط ★ لحفظ الصفحة، أو اضغط مطولًا على آية ثم «أضف للمفضلة».</p>') + '</div>';
+      else if (seg === 'mk') body += '<div class="qlist">' + (favN() ? favItemsHTML(false) : '<p class="note">لا توجد علامة. اضغط مطوّلًا على آية ثم «ضع علامة».</p>') + '</div>';
       else { const sv = qv.seg; qv.seg = seg; body += '<input type="search" id="qsearch" class="qsearch" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off" value="' + esc(qv.q || '') + '"><div id="qlist" class="qlist">' + qItems() + '</div>'; qv.seg = sv; }
     } else if (k === 'search') {
       title = 'بحث في القرآن'; body = '<input type="search" id="msq" class="qsearch" placeholder="اكتب كلمة أو جزءًا من آية" autocomplete="off" value="' + esc(qv.sq || '') + '"><div id="mres" class="qlist">' + msearchHTML(qv.sq || '') + '</div>';
@@ -10440,7 +10469,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     } else if (k === 'tajweed') {
       title = 'مصحف التجويد الملوّن'; body = tajweedSheetHTML();
     } else if (k === 'menu') {
-      const pin = qPin(), su = surahOfPage(qv.p);
+      const su = surahOfPage(qv.p);
       const it = (act, ic, c, b, sm, extra) => '<button class="qxtile" style="--tc:' + c + '" data-act="' + act + '"' + (extra || '') + '><i>' + mic(ic) + '</i><b>' + b + '</b>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>';
       title = 'المزيد'; body = '<div class="qxtiles">'
         + it('qxtsu', 'book', '#0F6B3F', 'تفسير سورة ' + SN[su], 'يعمل بلا إنترنت', ' data-s="' + su + '"')
@@ -10451,13 +10480,12 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
         + it('qindex', 'list', '#13808A', 'اذهب إلى صفحة', '١ إلى ٦٠٤', ' data-seg="page"')
         + it('qpanel', 'gear', '#5B6770', 'إعدادات القراءة', 'اللون والسطوع')
         + it('qzopen', 'zoom', '#2F6F4F', 'تكبير الصفحة', 'وتصغيرها')
-        + (pin ? it('qgopin', 'pin', '#9A3566', 'الآية المثبتة', 'سورة ' + SN[pin.s] + ' · ' + ar(pin.a)) : '')
         + '</div>'
         + hfPageHTML() + '<div class="qlist"><button class="qi" data-act="tab" data-t="home"><span class="qn">' + mic('chev') + '</span><span class="qm"><b>العودة إلى الصلاة</b></span></button></div>';
     } else if (k === 'set') {
       const q = qs(), th = [['cream', 'كريمي مريح (الافتراضي)', '#FCF6EA'], ['ivory', 'عاجي فاتح', '#FFFDF6'], ['mint', 'أخضر هادئ مريح', '#E6EFDD'], ['paper', 'كما في المطبوع', '#FFFFFF'], ['warm', 'دافئ', '#F6EBD6'], ['sepia', 'ورقي قديم', '#E3CF9F'], ['green', 'أخضر هادئ', '#DDEBD3'], ['blue', 'أزرق فاتح', '#D6E6F2'], ['rose', 'وردي', '#F3DADA'], ['gray', 'رمادي', '#D9D9D9'], ['night', 'ليلي', '#1B1B1B'], ['nightwarm', 'ليلي دافئ', '#2A2116']].map((x) => '<button data-act="qset" data-k="th" data-v="' + x[0] + '" aria-pressed="' + (q.th === x[0]) + '"><i class="qsw" style="background:' + x[2] + '"></i>' + x[1] + '</button>').join(''),
         spm = [['auto', 'تلقائي'], ['1', 'صفحة واحدة'], ['2', 'صفحتان']].map((x) => '<button data-act="qset" data-k="sp" data-v="' + x[0] + '" aria-pressed="' + ((q.sp || 'auto') === x[0]) + '">' + x[1] + '</button>').join('');
-      title = 'إعدادات القراءة'; body = '<div class="qrow qcol"><span>الخلفية</span><div class="seg">' + th + '</div></div><div class="qrow qcol"><span>إطار الصفحة</span><div class="seg">' + [['0', 'بلا إطار (أكبر وأريح)'], ['1', 'مع الإطار كما في المطبوع']].map((x) => '<button data-act="qset" data-k="fr" data-v="' + x[0] + '" aria-pressed="' + ((q.fr === '1' ? '1' : '0') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="qrow qcol"><span>عرض الصفحات (صفحتان متقابلتان كالمصحف الورقي)</span><div class="seg">' + spm + '</div></div><div class="qrow qcol"><span>سطوع الصفحة</span><input type="range" id="mbr" min="60" max="100" step="1" value="' + (q.br || 100) + '" aria-label="سطوع الصفحة"></div><div class="qrow"><span>إبقاء الشاشة مضاءة أثناء القراءة</span><div class="seg"><button data-act="qset" data-k="wake" data-v="1" aria-pressed="' + (q.wake === '1') + '">نعم</button><button data-act="qset" data-k="wake" data-v="0" aria-pressed="' + (q.wake !== '1') + '">لا</button></div></div><p class="note">المس أي آية لتظهر أدواتها. يمكنك تقليب الصفحات بالسحب من اليسار إلى اليمين للصفحة التالية، أو بالأسهم. الصفحات هي صفحات المصحف المطبوع نفسها.</p>';
+      title = 'إعدادات القراءة'; body = '<div class="qrow qcol"><span>الخلفية</span><div class="seg">' + th + '</div></div><div class="qrow qcol"><span>شكل المصحف</span><div class="seg">' + [['1', 'بالإطار (الأساسي)'], ['0', 'بلا إطار، كلام أكبر']].map((x) => '<button data-act="qset" data-k="fr" data-v="' + x[0] + '" aria-pressed="' + ((q.fr === '0' ? '0' : '1') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="qrow qcol"><span>عرض الصفحات (صفحتان متقابلتان كالمصحف الورقي)</span><div class="seg">' + spm + '</div></div><div class="qrow qcol"><span>سطوع الصفحة</span><input type="range" id="mbr" min="60" max="100" step="1" value="' + (q.br || 100) + '" aria-label="سطوع الصفحة"></div><div class="qrow"><span>إبقاء الشاشة مضاءة أثناء القراءة</span><div class="seg"><button data-act="qset" data-k="wake" data-v="1" aria-pressed="' + (q.wake === '1') + '">نعم</button><button data-act="qset" data-k="wake" data-v="0" aria-pressed="' + (q.wake !== '1') + '">لا</button></div></div><p class="note">المس أي آية لتظهر أدواتها. يمكنك تقليب الصفحات بالسحب من اليسار إلى اليمين للصفحة التالية، أو بالأسهم. الصفحات هي صفحات المصحف المطبوع نفسها.</p>';
     }
     return '<div class="msheet' + (k === 'taf' || k === 'teach' ? ' ' + k : '') + '" id="msheet" role="dialog" aria-label="' + title + '"><div class="msh">' + (st.length > 1 ? '<button class="qsbk" data-act="qsback">' + mic('chev') + '<span>رجوع</span></button>' : '') + '<b>' + title + '</b><button class="icon-btn" data-act="qclose" aria-label="إغلاق">✕</button></div><div class="msb">' + body + '</div></div>';
   }
@@ -10475,10 +10503,10 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     return r.map((x) => '<button class="qi qr" data-act="qopenp" data-p="' + pageOf(x.s, x.a) + '" data-s="' + x.s + '" data-a="' + x.a + '"><span class="qm"><b class="qtx">' + esc(ayahText(x.s, x.a)) + '</b><small>سورة ' + SN[x.s] + ' · آية ' + ar(x.a) + ' · صفحة ' + ar(pageOf(x.s, x.a)) + '</small></span></button>').join('') + (r.length >= 60 ? '<p class="note">عُرضت أول 60 نتيجة، فاكتب كلمات أكثر لتضييق البحث.</p>' : '');
   }
   function mGo(p, keepSheet) {
-    p = clampP(p); qv.p = p; S.qlast = { p }; qv.sel = null; save(); khTrack(p);
+    p = clampP(p); qv.p = p; S.qlast = { p }; qv.sel = null; save(); kmTrack(p);
     const hadSheet = !!qv.sheet; if (!keepSheet) qv.sheet = null;
     const img = $('#mimg'); if (!img || keepSheet || hadSheet || qv._sp || mSpread() || TL.on || qv.ui || qv.rv) { renderApp(); mWarm(p); return; }
-    const pic = mHold(mfile(p)), url = mimg(p), apply = () => { if (!qv || qv.p !== p) return; img.src = url; img.style.cssText = mimgcss(p); const w = $('#mpw'); if (w) { w.classList.remove('ld'); w.style.cssText = mwrap(p); w.dataset.p = p; w.dataset.o = p % 2; w.querySelectorAll('.mpin,.tlhi,.qxsel,.qxmask').forEach((o) => o.remove()); w.insertAdjacentHTML('beforeend', mpinHTML(p) + mfavHTML(p)); } };
+    const pic = mHold(mfile(p)), url = mimg(p), apply = () => { if (!qv || qv.p !== p) return; img.src = url; img.style.cssText = mimgcss(p); const w = $('#mpw'); if (w) { w.classList.remove('ld'); w.style.cssText = mwrap(p); w.dataset.p = p; w.dataset.o = p % 2; w.querySelectorAll('.frd,.mpin,.tlhi,.qxsel,.qxmask').forEach((o) => o.remove()); w.insertAdjacentHTML('beforeend', frDeco(p) + qxLayers(p) + mfavHTML(p)); } };
     img.alt = 'صفحة ' + ar(p) + ' من مصحف المدينة النبوية';
     if (pic.complete && pic.naturalWidth) apply(); /* جاهزة: تظهر فورًا */
     else { const w = $('#mpw'); if (w) { w.classList.add('ld'); } (pic.decode ? pic.decode() : Promise.resolve()).then(apply, apply); } /* وإلا تبقى الصفحة السابقة ظاهرة (خافتة) حتى تجهز الجديدة بدل وميض فارغ */
@@ -10486,7 +10514,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     const st = $('#mstage'); if (st) st.scrollTop = 0;
     mWarm(p);
   }
-  document.addEventListener('load', (e) => { const t = e.target; if (t && t.id === 'mimg' && t.parentNode) t.parentNode.classList.add('rdy'); }, true);
+  document.addEventListener('load', (e) => { const t = e.target; if (t && t.classList && t.classList.contains('mimg') && t.parentNode) t.parentNode.classList.add('rdy'); /* تحديث 179: والصفحتان أيضًا */ }, true);
   setTimeout(() => { try { mIdleWarm(); } catch (e) { /* تجاهل */ } }, 5000); /* بعد استقرار بدء التشغيل */
 
   /* اللمس (تحديث 171): لمسة على آية تحدّدها وتُظهر أدواتها، ولمسة أخرى عليها تُخفي كل شيء. لمسة خارج الصفحة تُظهر الأزرار أو تُخفيها.
@@ -10573,7 +10601,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   function mushafAfter() {
     const reading = tab === 'quran' && qv && qv.view === 'read';
     wakeOn(reading && (qs().wake === '1' || (TL.on && TL.playing)));
-    if (reading) { tjMarks(); khTrack(qv.p); }
+    if (reading) { tjMarks(); kmTrack(qv.p); }
     if (reading && !S.qhint3) { S.qhint3 = 1; save(); toast('تكة على الصفحة تُظهر الأزرار · اضغط مطوّلًا على الآية لأدواتها'); }
     if (reading) { mWarm(qv.p); qxLift(); } else if (tab === 'quran') mIdleWarm();
     const si = $('#qsearch'); if (si && qv && qv.sheet === 'index' && !qv.iseg) { /* بلا تركيز تلقائي */ }
@@ -10594,12 +10622,12 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
         const hist = inRead ? (qv.hist || []) : [], from = tab !== 'quran' ? { t: tab, mv } : inRead ? qv.from : null;
         if (inRead && pg !== qv.p) hist.push(qv.p);
         tab = 'quran'; mv = null; av = null;
-        qv = Object.assign(qv || { seg: 'sur', q: '' }, { view: 'read', p: pg, sheet: null, full: true, sel: null, ui: false, rv: null, z: 1, zb: false, pal: false, hist, from });
+        qv = Object.assign(qv || { seg: 'sur', q: '' }, { view: 'read', p: pg, kt: d.kt || '', sheet: null, full: true, sel: null, ui: false, rv: null, z: 1, zb: false, pal: false, hist, from });
         if (d.s && d.a) qxSelect({ s: +d.s, a: +d.a, p: pg });
         S.qlast = { p: qv.p }; save(); lastPage = ''; renderApp(); return true;
       }
       case 'qcont': { const p = qLastPage() || 1; return mushafAct('qopenp', { p }); }
-      case 'qback': if (TL.on && qv && qv.rv) tlStop(true); if (qv) { qv.view = 'list'; qv.sheet = null; qv.full = false; qv.sel = null; qv.ui = false; qv.rv = null; qv.z = 1; qv.zb = false; qv.hist = []; qv.from = null; qv.shst = []; } renderApp(); return true;
+      case 'qback': if (TL.on && qv && qv.rv) tlStop(true); if (qv) { qv.view = 'list'; qv.kt = ''; qv.sheet = null; qv.full = false; qv.sel = null; qv.ui = false; qv.rv = null; qv.z = 1; qv.zb = false; qv.hist = []; qv.from = null; qv.shst = []; } renderApp(); return true;
       case 'qxback': {
         if (qv.sel || qv.pal) return mushafAct('qxclose', {});
         if (qv.rv) { if (TL.on) tlStop(true); qv.rv = null; qv.ui = true; renderApp(); return true; }
@@ -10654,9 +10682,6 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       }
       case 'qnext': { const sp = qv._sp ? mSpreadPages(qv.p) : [qv.p], n = (sp[1] || sp[0]) + 1; if (n <= MP_N) mGo(n); return true; }
       case 'qprev': { const sp = qv._sp ? mSpreadPages(qv.p) : [qv.p], n = (sp[0] || sp[1]) - 1; if (n >= 1) mGo(n); return true; }
-      case 'qpin': { const A = qv.ay; if (!A) return true; S.qpin = { s: A.s, a: A.a, p: A.p }; save(); qv.sheet = null; renderApp(); toast('ثبّتُّ القراءة عند سورة ' + SN[A.s] + ' آية ' + ar(A.a)); return true; }
-      case 'qunpin': delete S.qpin; save(); qv.sheet = null; renderApp(); toast('أُزيل التثبيت'); return true;
-      case 'qgopin': { const P = qPin(); if (!P) return true; return mushafAct('qopenp', { p: P.p || pageOf(P.s, P.a) }); }
       case 'qcopy': { const A = qv.ay; if (!A) return true; const t = ayahText(A.s, A.a) + ' ﴿' + ar(A.a) + '﴾ [سورة ' + SN[A.s] + ']'; try { navigator.clipboard.writeText(t).then(() => toast('نُسخت الآية'), () => toast('تعذّر النسخ')); } catch (e) { toast('تعذّر النسخ'); } qv.sheet = null; renderApp(); return true; }
       case 'qindex': qv.sheet = 'index'; qv.iseg = d.seg || 'sur'; qv.q = ''; renderApp(); return true;
       case 'qiseg': qv.iseg = d.v; qv.q = ''; renderApp(); return true;
@@ -10664,13 +10689,14 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
       case 'qmenu': qv.sheet = 'menu'; renderApp(); return true;
       case 'qpanel': qv.sheet = 'set'; renderApp(); return true;
       case 'qclose': qv.sheet = null; renderApp(); return true;
-      case 'qgo': { const i = $('#mgoin'), was = qv.p; mGo(i ? i.value : qv.p); if (qv.p !== was) (qv.hist || (qv.hist = [])).push(was); return true; }
+      case 'qgo': { qv.kt = ''; const i = $('#mgoin'), was = qv.p; mGo(i ? i.value : qv.p); if (qv.p !== was) (qv.hist || (qv.hist = [])).push(was); return true; }
       case 'qnight': { const q = qs(); q.th = (q.th === 'night' || q.th === 'nightwarm') ? 'cream' : 'night'; S.q = q; save(); const mr = $('#mr'); if (mr) mr.dataset.th = q.th; document.body.dataset.qth = q.th; return true; }
       case 'qpal': qv.pal = !qv.pal; qxRefresh(); return true;
       case 'qth': { const q = qs(); q.th = d.v; S.q = q; save(); const mr = $('#mr'); if (mr) { mr.dataset.th = q.th; mr.querySelectorAll('.mfsw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === q.th)); } document.body.dataset.qth = ({ cream: 'paper', ivory: 'paper', mint: 'paper', nightwarm: 'night' })[q.th] || q.th; return true; }
       case 'qsp': { const q = qs(); q.sp = qv._sp ? '1' : '2'; S.q = q; save(); renderApp(); return true; }
       case 'qset': { const q = qs(); q[d.k] = d.v; S.q = q; save(); renderApp(); return true; }
-      case 'qfava': { const A = qv && qv.ay; if (!A) return true; const had = favAHas(A.s, A.a); S.qfava = had ? [] : [[A.s, A.a]]; S.qmarks = []; save(); qv.sheet = null; renderApp(); toast(had ? 'أُزيلت الآية من المفضلة' : 'صارت سورة ' + SN[A.s] + ' آية ' + ar(A.a) + ' آخر موضع في المفضلة ★'); return true; }
+      case 'qfava': { const A = qv && qv.ay; return A ? kmMarkAyah(A) : true; }
+      case 'qmkdel': S.qfava = []; S.qmarks = []; save(); renderApp(); toast('أُزيلت العلامة'); return true;
       case 'qmark': {
         const pgs = (qv._sp ? mSpreadPages(qv.p) : [qv.p]).filter(Boolean); const had = pgs.some((x) => qMarks().indexOf(x) >= 0);
         S.qmarks = had ? [] : [qv.p]; S.qfava = []; save(); const was = qv.sheet; qv.sheet = null; if (was) renderApp(); else { const b = $('#mmk'); if (b) { b.classList.toggle('on', !had); b.setAttribute('aria-pressed', !had); } }
@@ -10700,7 +10726,7 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
     else if (t.id === 'mfsl') { const v = clampP(+t.value), fp = $('#mfpg'); if (fp) fp.textContent = ar(v); }
     else if (t.id === 'msq') { qv.sq = t.value; clearTimeout(mSQ); mSQ = setTimeout(() => { const l = $('#mres'); if (l) l.innerHTML = msearchHTML(qv.sq); }, 180); }
   });
-  document.addEventListener('change', (e) => { const t = e.target; if (t && t.id === 'mfsl' && qv && qv.view === 'read') { const v = clampP(+t.value); if (v !== qv.p) { (qv.hist || (qv.hist = [])).push(qv.p); mGo(v); } } });
+  document.addEventListener('change', (e) => { const t = e.target; if (t && t.id === 'mfsl' && qv && qv.view === 'read') { const v = clampP(+t.value); if (v !== qv.p) { qv.kt = ''; (qv.hist || (qv.hist = [])).push(qv.p); mGo(v); } } });
   let mSQ = 0, mRz = 0;
   window.addEventListener('resize', () => { clearTimeout(mRz); mRz = setTimeout(() => { if (tab === 'quran' && qv && qv.view === 'read' && !qv.sheet && mSpread() !== !!qv._sp) renderApp(); }, 200); });
   /* فحص ذاتي لبيانات علامات الآيات (للاختبارات): العدد 6236، وكل آية تنتهي في صفحتها أو قبلها بصفحة، وأول نقطة في كل صفحة تقع في آيتها الأولى */
@@ -11000,13 +11026,12 @@ function tjMarks() {
   const words = document.querySelectorAll('#mr .mpw.tj .tjw'); if (!words.length) return;
   const rv = qv.rv, sel = !rv && qv.sel && qv.ui ? ayahIndex(qv.sel.s, qv.sel.a) : -1;
   const play = TL.on && TL.gi >= 0 && !TL.nt && !(tlIsFile(TL.rec) && !TL.tm) ? TL.gi : -1;
-  const pin = qPin(), pgi = pin ? ayahIndex(pin.s, pin.a) : -1, fav = qFavA()[0], fgi = fav ? ayahIndex(fav[0], fav[1]) : -1;
+  const fav = curMark(), fgi = fav ? ayahIndex(fav[0], fav[1]) : -1;
   words.forEach((w) => {
     const gi = +w.dataset.gi, c = w.classList;
     c.toggle('tjm-mask', !!rv && !rv.open[gi]);
     c.toggle('tjm-sel', gi === sel);
     c.toggle('tjm-play', gi === play);
-    c.toggle('tjm-pin', !!w.dataset.end && gi === pgi);
     c.toggle('tjm-fav', !!w.dataset.end && gi === fgi);
   });
   /* للأجهزة القديمة التي لا تعرف وحدة cqw */
@@ -11043,7 +11068,7 @@ function tajweedAct(a, d) {
       toast(q.tj === '1' ? (first ? 'مصحف التجويد. دليل الألوان في «المزيد».' : 'المصحف بألوان التجويد') : 'المصحف العادي');
       return true;
     }
-    case 'qtjopen': { const q = qs(); q.tj = '1'; S.q = q; S.tjSeen = 1; save(); return mushafAct('qopenp', { p: (qPin() && qPin().p) || qLastPage() || 1 }); }
+    case 'qtjopen': { const q = qs(); q.tj = '1'; S.q = q; S.tjSeen = 1; save(); return mushafAct('qopenp', { p: qLastPage() || 1 }); }
     case 'qtjretry': { Object.keys(TJP.f).forEach((k) => { if (TJP.f[k].st === 'err') delete TJP.f[k]; }); TJP.err = false; TJP.pr = TJP.data ? TJP.pr : null; renderApp(); return true; }
     default: return false;
   }
@@ -12069,13 +12094,107 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
   const khStep = (act, v, lbl) => '<button class="khst" data-act="' + act + '" data-d="' + v + '" aria-label="' + lbl + '">' + (v > 0 ? '+' : '−') + '</button>';
 
   /* تحديث 178: «وقفت فين» في الورد = آخر صفحة فُتحت داخل ورد اليوم (علامة واحدة، الأحدث تحل محل القديمة) */
+  /* تحديث 179: لو علّمت «وقفت هنا» نرجع للعلامة، وإلا لآخر صفحة فُتحت من زر الختمة */
+  const khIdx = (P, p) => { if (p) for (let k = P.f; k < P.t; k++) if (khPg(k) === p) return k; return -1; };
   function khResume(P) {
-    const at = P.K.at; if (at) for (let k = P.f; k < P.t; k++) if (khPg(k) === at) return { p: at, k };
-    return { p: khPg(P.f), k: P.f };
+    const m = P.K.mk, mi = m ? khIdx(P, m.p) : -1;
+    if (mi >= 0) return { p: m.p, k: mi, m };
+    const ai = khIdx(P, P.K.at); return ai >= 0 ? { p: P.K.at, k: ai } : { p: khPg(P.f), k: P.f };
   }
   function khTrack(p) {
     if (!khOn() || !p) return; const P = khPlan(); if (P.done || P.fin || S.kh.at === p) return;
     for (let k = P.f; k < P.t; k++) if (khPg(k) === p) { S.kh.at = p; save(); return; }
+  }
+
+  /* ======================================================================
+     تحديث 179: ثلاث ختمات منفصلة — قراءة (S.kh) وتدبّر (S.td) وسماع (S.sm).
+     كل واحدة لها موضعها، ولا تتحرك إلا لما تدخلها من زرها (qv.kt)، والتصفح العادي لا يمسّها.
+     ====================================================================== */
+  const KT_NAME = { wird: 'ورد اليوم', td: 'ختمة التدبّر', sm: 'ختمة السماع' };
+  const ktNow = () => (TL.on && TL.sama && S.sm ? 'sm' : (qv && qv.kt) || '');
+  function kmTrack(p) {
+    if (!qv || !p) return;
+    if (qv.kt === 'wird') return khTrack(p);
+    if (qv.kt === 'td' && S.td && S.td.at !== p) { S.td.at = p; save(); }
+  }
+  /* العلامة الظاهرة على الصفحة: علامة الختمة المفتوحة، وإلا علامتك العامة (لا يختلطان) */
+  function curMark() {
+    const t = ktNow(), x = t === 'wird' && S.kh ? S.kh.mk : t === 'td' && S.td ? S.td.mk : null;
+    if (t === 'sm') return null;
+    if (t === 'wird' || t === 'td') return x && x.s ? [x.s, x.a] : null;
+    return qFavA()[0] || null;
+  }
+  /* زر العلامة على الآية: يعلّم في المكان الصحيح ويحذف العلامة السابقة وحدها */
+  function kmMarkAyah(A) {
+    const t = ktNow(), ref = 'سورة ' + SN[A.s] + ' آية ' + ar(A.a), p = A.p || pageOf(A.s, A.a);
+    const done = (msg) => { save(); qv.sel = null; qv.ui = false; qv.sheet = null; renderApp(); toast(msg); return true; };
+    if (t === 'sm') { S.sm.gi = ayahIndex(A.s, A.a); return done('ختمة السماع ستكمل من ' + ref); }
+    let K = null;
+    if (t === 'wird' && khOn()) { const P = khPlan(); if (khIdx(P, p) >= 0) K = S.kh; }
+    if (t === 'td' && S.td) K = S.td;
+    if (K) {
+      if (K.mk && K.mk.s === A.s && K.mk.a === A.a) { delete K.mk; return done('أُزيلت علامة ' + KT_NAME[t]); }
+      K.mk = { s: A.s, a: A.a, p }; K.at = p; return done('علامة ' + KT_NAME[t] + ': ' + ref);
+    }
+    const had = favAHas(A.s, A.a); S.qfava = had ? [] : [[A.s, A.a]]; S.qmarks = [];
+    return done(had ? 'أُزيلت علامتك' : 'علامتك الآن: ' + ref + ' (وحُذفت السابقة)');
+  }
+  const kmMarked = (A) => { const m = curMark(); return !!m && m[0] === A.s && m[1] === A.a; };
+  const kmMarkLbl = () => { const t = ktNow(); return t ? 'وقفت هنا' : 'ضع علامة'; };
+  /* دخول ختمة من زرها */
+  function ktOpen(t, p) { mushafAct('qopenp', { p, kt: t }); return true; }
+  function smPlay() {
+    if (!S.sm) return true; const a = ayahFromIndex(S.sm.gi || 0);
+    if (!pkReady('mushaf')) return mushafAct('qopenp', { p: pageOf(a[0], a[1]) });
+    mushafAct('qopenp', { p: pageOf(a[0], a[1]), kt: 'sm' }); tlStart(a[0], a[1], '', { gap: false, sama: true }); return true;
+  }
+  /* تتبّع السماع: آخر آية يُسمعك إياها */
+  function smTrack(gi) { if (!TL.sama || !S.sm || gi < 0) return; if (S.sm.gi !== gi) { S.sm.gi = gi; save(); } }
+
+  const ktBar = (pct) => '<div class="khbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
+  const ktConf = (t) => (qv.ktc === t
+    ? '<div class="khconf"><p>تبدأ ' + KT_NAME[t] + ' من جديد؟ يُحذف موضعك فيها فقط.</p><div class="khbtns"><button class="btn ghost" data-act="ktnew2" data-v="' + t + '">نعم، من جديد</button><button class="btn" data-act="ktno">لا</button></div></div>'
+    : '<button class="btn ghost khrs" data-act="ktnew" data-v="' + t + '">إنهاؤها والبدء من جديد</button>');
+  const ktStart = (t, title, text) => { const lp = qLastPage();
+    return '<div class="khform ktnew"><h3>' + title + '</h3><p class="khmeta">' + text + '</p><button class="btn big gold" data-act="ktstart" data-v="' + t + '" data-p="1">ابدأ من أول المصحف</button>'
+      + (lp > 1 ? '<button class="btn ghost" data-act="ktstart" data-v="' + t + '" data-p="' + lp + '">ابدأ من صفحة ' + ar(lp) + ' (آخر ما فتحت)</button>' : '') + '</div>'; };
+  function tdHTML() {
+    const n = S.tdn || 0, extra = n ? '<p class="note">ختمات تدبّر مكتملة: ' + ar(n) + '</p>' : '';
+    if (!S.td) return ktStart('td', 'ختمة التدبّر', 'بلا ورد يومي ولا مدة. تقرأ على مهلك، والتفسير قريب منك، وتكمل من حيث وقفت.') + extra;
+    const m = S.td.mk, p = (m && m.p) || S.td.at || 1, a = m ? [m.s, m.a] : firstAyahOfPage(p), pct = (p - 1) / KH_P * 100;
+    return '<div class="khh"><div class="khhd"><small>ختمة التدبّر</small><b>' + ar(Math.round(pct)) + '٪</b></div>'
+      + '<div class="khat"><small>' + (m ? 'علامتك' : 'وقفت عند') + '</small><b>' + khRef(a[0], a[1]) + '</b><em>صفحة ' + ar(p) + '</em></div>' + ktBar(pct)
+      + '<button class="btn big gold khgo" data-act="ktgo" data-v="td">أكمل التدبّر</button>'
+      + (m && S.td.at && S.td.at !== m.p ? '<button class="btn ghost" data-act="ktlast" data-v="td">أو من آخر صفحة فتحتها: ' + ar(S.td.at) + '</button>' : '')
+      + (p >= KH_P ? '<button class="btn ghost khok2" data-act="ktdone" data-v="td">✓ أتممت ختمة التدبّر</button>' : '')
+      + '<p class="khend">داخل المصحف: اضغط مطوّلًا على الآية ثم «وقفت هنا» أو «تفسير الآية»</p></div>' + ktConf('td') + extra;
+  }
+  function smHTML() {
+    const n = S.smn || 0, extra = n ? '<p class="note">ختمات سماع مكتملة: ' + ar(n) + '</p>' : '';
+    if (!S.sm) return ktStart('sm', 'ختمة السماع', 'تسمع على مهلك، والتطبيق يحفظ آخر آية سمعتها فتكمل منها.') + extra;
+    const gi = S.sm.gi || 0, a = ayahFromIndex(gi), pct = gi / 6236 * 100, playing = TL.on && TL.sama;
+    return '<div class="khh"><div class="khhd"><small>ختمة السماع</small><b>' + ar(Math.round(pct)) + '٪</b></div>'
+      + '<div class="khat"><small>تكمل من</small><b>' + khRef(a[0], a[1]) + '</b><em>صفحة ' + ar(pageOf(a[0], a[1])) + '</em></div>' + ktBar(pct)
+      + '<button class="btn big gold khgo" data-act="ktgo" data-v="sm">' + (playing ? 'افتح الصفحة' : 'أكمل السماع') + '</button>'
+      + (gi >= 6235 ? '<button class="btn ghost khok2" data-act="ktdone" data-v="sm">✓ أتممت ختمة السماع</button>' : '')
+      + '<p class="khend">القارئ: ' + esc(tlRecObj(tlRecId())[1]) + ' · تغيّره من المشغّل</p></div>' + ktConf('sm') + extra;
+  }
+  function ktAct(a, d) {
+    const t = d.v === 'sm' ? 'sm' : 'td';
+    switch (a) {
+      case 'kseg': qv.kseg = d.v; qv.ktc = ''; renderApp(); return true;
+      case 'ktstart': { const p = clampP(d.p);
+        if (t === 'sm') { const f = firstAyahOfPage(p); S.sm = { gi: ayahIndex(f[0], f[1]), sd: khDK() }; save(); return smPlay(); }
+        S.td = { at: p, sd: khDK() }; save(); return ktOpen('td', p); }
+      case 'ktgo': if (t === 'sm') { if (TL.on && TL.sama) { const c = tlCur(); return ktOpen('sm', pageOf(c[0], c[1])); } return smPlay(); }
+        return S.td ? ktOpen('td', (S.td.mk && S.td.mk.p) || S.td.at || 1) : true;
+      case 'ktlast': if (S.td) { delete S.td.mk; save(); return ktOpen('td', S.td.at || 1); } return true;
+      case 'ktnew': qv.ktc = t; renderApp(); return true;
+      case 'ktno': qv.ktc = ''; renderApp(); return true;
+      case 'ktnew2': if (t === 'sm') { if (TL.on && TL.sama) tlStop(true); delete S.sm; } else delete S.td; qv.ktc = ''; save(); renderApp(); return true;
+      case 'ktdone': if (t === 'sm') { if (TL.on && TL.sama) tlStop(true); delete S.sm; S.smn = (S.smn || 0) + 1; } else { delete S.td; S.tdn = (S.tdn || 0) + 1; } save(); renderApp(); toast('ما شاء الله، تقبّل الله منك'); return true;
+      default: return false;
+    }
   }
 
   /* ---------- الواجهة ---------- */
@@ -12117,9 +12236,10 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
     } else {
       const at = khResume(P), a = firstAyahOfPage(at.p), started = at.k > P.f, left = P.t - at.k;
       hero = '<div class="khh"><div class="khhd"><small>وردك اليوم</small><b>اليوم ' + ar(P.idx + 1) + ' من ' + ar(K.days) + '</b></div>'
-        + '<div class="khat"><small>' + (started ? 'وقفت عند' : 'تبدأ من') + '</small><b>' + khRef(a[0], a[1]) + '</b><em>صفحة ' + ar(at.p) + '</em></div>'
+        + '<div class="khat"><small>' + (at.m ? 'علامتك' : started ? 'وقفت عند' : 'تبدأ من') + '</small><b>' + (at.m ? khRef(at.m.s, at.m.a) : khRef(a[0], a[1])) + '</b><em>صفحة ' + ar(at.p) + '</em></div>'
         + '<p class="khmeta">باقي من ورد اليوم ' + ar(left) + ' صفحة · نحو ' + ar(khMin(left)) + ' دقيقة</p>'
-        + '<button class="btn big gold khgo" data-act="khread">' + (started ? 'أكمل وردك' : 'ابدأ وردك') + '</button>'
+        + '<button class="btn big gold khgo" data-act="khread">' + (started || at.m ? 'أكمل وردك' : 'ابدأ وردك') + '</button>'
+        + (at.m && K.at && K.at !== at.p && khIdx(P, K.at) >= 0 ? '<button class="btn ghost" data-act="khreadat">أو من آخر صفحة فتحتها: ' + ar(K.at) + '</button>' : '')
         + '<button class="btn ghost khok2" data-act="khdone">✓ أتممت ورد اليوم</button>'
         + '<p class="khend">ينتهي ورد اليوم عند ' + khRef(r.b[0], r.b[1]) + '</p></div>';
     }
@@ -12139,9 +12259,10 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       + (K && K.on ? (qv.khconf ? '<div class="khconf"><p>تنهي هذه الختمة وتبدأ غيرها؟ يُحذف تقدّمك فيها.</p><div class="khbtns"><button class="btn ghost" data-act="khrestart2">نعم، ابدأ ختمة جديدة</button><button class="btn" data-act="khno">لا</button></div></div>' : '<button class="btn ghost khrs" data-act="khrestart">إنهاء هذه الختمة وبدء ختمة جديدة</button>') : '');
   }
   function khHTML() {
-    const act = khOn();
-    return '<div class="wrap kh"><div class="top"><div class="brand">القرآن الكريم<small>ختمتي · ورد يومي منظّم</small></div>' + (act ? '<button class="icon-btn" data-act="khshare" aria-label="مشاركة تقدّمي">⤴</button>' : '') + '</div>' + khTabs()
-      + (act ? khActiveHTML() : khFormHTML()) + hfCardHTML() + (hfLast() ? hfNameHTML() : '') + khSettingsHTML() + '</div>';
+    const act = khOn(), g = qv.kseg === 't' || qv.kseg === 's' ? qv.kseg : 'r';
+    const segs = '<div class="seg ktseg">' + [['r', 'قراءة'], ['t', 'تدبّر'], ['s', 'سماع']].map((x) => '<button data-act="kseg" data-v="' + x[0] + '" aria-pressed="' + (g === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+    return '<div class="wrap kh"><div class="top"><div class="brand">القرآن الكريم<small>ختمتي · قراءة وتدبّر وسماع</small></div>' + (act && g === 'r' ? '<button class="icon-btn" data-act="khshare" aria-label="مشاركة تقدّمي">⤴</button>' : '') + '</div>' + khTabs() + segs
+      + (g === 't' ? tdHTML() : g === 's' ? smHTML() : (act ? khActiveHTML() : khFormHTML()) + hfCardHTML() + (hfLast() ? hfNameHTML() : '') + khSettingsHTML()) + '</div>';
   }
 
   /* ---------- تحديث 178: «أكمل وردك» في الصفحة الرئيسية ---------- */
@@ -12153,14 +12274,14 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
     const P = khPlan(), pct = P.K.c / KH_P * 100;
     if (P.fin) return card('أتممت ختمتك', 'ما شاء الله، تقبّل الله منك.', pct, open('ختمة جديدة'));
     if (P.done) return card('✓ أتممت ورد اليوم', 'تقبّل الله منك. ورد الغد ينتظرك بإذن الله.', pct, open('افتح ختمتي', true));
-    const at = khResume(P), a = firstAyahOfPage(at.p), started = at.k > P.f;
-    return card(started ? 'أكمل وردك' : 'ورد اليوم', (started ? 'وقفت عند ' : 'تبدأ من ') + khRef(a[0], a[1]) + ' · باقي ' + ar(P.t - at.k) + ' صفحة', pct,
+    const at = khResume(P), a = at.m ? [at.m.s, at.m.a] : firstAyahOfPage(at.p), started = !!at.m || at.k > P.f;
+    return card(started ? 'أكمل وردك' : 'ورد اليوم', (at.m ? 'علامتك: ' : started ? 'وقفت عند ' : 'تبدأ من ') + khRef(a[0], a[1]) + ' · باقي ' + ar(P.t - at.k) + ' صفحة', pct,
       '<button class="btn gold" data-act="khread">' + (started ? 'أكمل وردك' : 'ابدأ وردك') + '</button>');
   }
 
   /* ---------- زر «أتممت» داخل المصحف عند آخر صفحة في الورد ---------- */
   function khPillHTML(pgs) {
-    if (!khOn()) return '';
+    if (!khOn() || ktNow() !== 'wird') return '';
     const P = khPlan(); if (P.done || P.fin) return '';
     const last = khPg(P.t - 1); if (pgs.indexOf(last) < 0) return '';
     return '<div class="mkw"><span>هذه آخر صفحة في ورد اليوم</span><button class="btn gold" data-act="khdone">أتممت القراءة</button></div>';
@@ -12182,8 +12303,9 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
   function khAct(a, d) {
     switch (a) {
       case 'khtop': if (!qv) qv = { view: 'list', seg: 'sur', q: '', p: qLastPage() || 1 }; qv.top = d.v === 'kh' ? 'kh' : 'mu'; renderApp(); return true;
-      case 'wirdOpen': if (!qv) qv = { view: 'list', seg: 'sur', q: '', p: qLastPage() || 1 }; qv.view = 'list'; qv.top = 'kh'; tab = 'quran'; renderApp(); window.scrollTo(0, 0); return true;
-      case 'khread': return khOn() ? mushafAct('qopenp', { p: khResume(khPlan()).p }) : true;
+      case 'wirdOpen': if (!qv) qv = { view: 'list', seg: 'sur', q: '', p: qLastPage() || 1 }; qv.view = 'list'; qv.top = 'kh'; qv.kseg = 'r'; qv.kt = ''; tab = 'quran'; renderApp(); window.scrollTo(0, 0); return true;
+      case 'khread': return khOn() ? ktOpen('wird', khResume(khPlan()).p) : true;
+      case 'khreadat': { if (!khOn()) return true; delete S.kh.mk; save(); return ktOpen('wird', khResume(khPlan()).p); }
       case 'khfold': khOpen[d.v] = !khOpen[d.v]; renderApp(); return true;
       case 'khmode': khv.mode = d.v === 'ppd' ? 'ppd' : 'days'; renderApp(); return true;
       case 'khdays': khv.days = Math.max(7, Math.min(90, khv.days + (+d.d || 0))); renderApp(); return true;
@@ -12197,7 +12319,7 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       }
       case 'khdone': {
         if (!khOn()) return true; const P = khPlan(), K = S.kh; if (P.done || P.fin) return true;
-        K.tf = P.f; K.tt = P.t; K.c = P.t; K.dn = P.dk; K.h = (K.h || []).concat([{ d: P.dk, f: P.f, t: P.t }]).slice(-400);
+        delete K.mk; K.tf = P.f; K.tt = P.t; K.c = P.t; K.dn = P.dk; K.h = (K.h || []).concat([{ d: P.dk, f: P.f, t: P.t }]).slice(-400);
         const D = tkDay(P.dk); D.wird = true; D.pages = Math.min(99, (D.pages || 0) + (P.t - P.f));
         if (K.c >= KH_P) { K.fin = 1; S.khn = (S.khn || 0) + 1; toast('ما شاء الله، أتممت الختمة! تقبّل الله منك'); } else toast('تقبّل الله منك. أتممت ورد اليوم');
         save(); khSoon(); renderApp(); return true;
@@ -12214,7 +12336,7 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       case 'khshare': { if (!khOn()) return true; const K = S.kh; doShare('ختمتي في تطبيق صحبة: أتممت ' + ar(K.c) + ' من ' + ar(KH_P) + ' صفحة (' + ar(Math.round(K.c / KH_P * 100)) + '٪)، وأيام متتالية: ' + ar(khStreak(K)) + '. اللهم بارك.'); return true; }
       case 'hfayah': return hfMark(d.m === 'page' ? 'page' : 'ayah');
       case 'hfpage': return hfMark('page');
-      default: return false;
+      default: return ktAct(a, d);
     }
   }
   document.addEventListener('change', (e) => {
@@ -14207,7 +14329,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 178;
+const APP_BUILD = 179;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -15574,6 +15696,7 @@ function tlDoPlay(el) {
 function tlPlayCur(seq) {
   const c = tlCur(); if (!c) return tlStop();
   TL.playing = true; TL.waiting = false; TL.done = false; clearTimeout(TL.endT); TL.endT = 0;
+  smTrack(TL.gi);
   if (tlIsFile(TL.rec)) tlPlayFile(c, seq);
   else {
     const el = tlEl(); TL.nt = false; TL.tm = null; el.muted = false;
@@ -15673,7 +15796,7 @@ const TL_ENDL = { next: 'يكمل للسورة التالية', stop: 'يقف ع
 function tlSuraEnd(s) {
   if (TL.to !== TL_LAST) return false;
   const m = tlEndMode();
-  if (m === 'stop') { toast('انتهت سورة ' + SN[s] + '. تقبّل الله.'); tlStop(); return true; }
+  if (m === 'stop') { smTrack(Math.min(6235, ayahIndex(s, tlSurN(s)) + 1)); toast('انتهت سورة ' + SN[s] + '. تقبّل الله.'); tlStop(); return true; }
   if (m === 'rep') { TL.gi = ayahIndex(s, 1); TL.leftA = TL.rA; TL.fresh = true; tlShow(); tlPlayCur(); tlPaint(); return true; }
   return false;
 }
@@ -15688,10 +15811,10 @@ function tlStart(s, a, rid, opt) {
   TL.to = opt.to === undefined ? TL_LAST : Math.max(TL.gi, opt.to);
   TL.rA = opt.rA === undefined ? tlRep() : opt.rA; TL.leftA = TL.rA;
   TL.rR = opt.rR === undefined ? 1 : opt.rR; TL.leftR = TL.rR;
-  TL.gap = !!opt.gap; TL.one = !!opt.one;
+  TL.gap = !!opt.gap; TL.one = !!opt.one; TL.sama = !!opt.sama;
   TL.on = true; TL.tries = 0; TL.fresh = a === 1; TL.nt = false; TL.done = false;
   const p = pageOf(s, a); if (!qv) qv = { view: 'read', seg: 'sur', q: '', p };
-  if (qv.p !== p) { qv.p = p; S.qlast = { p }; save(); }
+  if (qv.p !== p) { qv.p = p; qv.kt = ''; S.qlast = { p }; save(); }
   qv.sheet = null; qv.sel = null; qv.ui = false; if (!opt.keepRv) qv.rv = null; qv.view = 'read'; qv.full = true; qv.hc = false; qv.ret = null;
   tlPlayCur(); renderApp();
   tlScan(TL.rec);
