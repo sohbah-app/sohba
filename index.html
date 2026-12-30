@@ -1854,6 +1854,26 @@ body.night[data-mode] .qxquick button,body.night[data-mode] .qxtjrow{background:
 body.night[data-mode] .qxquick button svg{stroke:#EAF2FF}
 body.night[data-mode] .qxtjrow small{color:#C9DAFF}
 
+/* ===== تحديث 191 ===== */
+/* المشغّل: «أوقف الصوت» هو الزر الأكبر */
+#rdmini .rmb,#stopbar .rmb{grid-template-columns:2.6fr 1fr 1fr 1fr}
+#rdmini .rmb .rms,#stopbar .rmb .rms{background:#E6B84F;color:#1B2A25;font-size:15px;min-height:42px}
+#rdmini .rmb .rmp,#stopbar .rmb .rmp{background:rgba(255,255,255,.16);color:#fff;font-size:16px}
+#rdmini.rm-live .rmb{grid-template-columns:2.6fr 1fr}
+#stopbar.rm-only .rmb{grid-template-columns:1fr}
+/* صحبة الأصحاب: زر النشيد في الأعلى */
+.nshtop{margin:0 0 10px;text-align:center}
+.nshtop.on{position:sticky;top:8px;z-index:20;background:#1B3A32;border:1.5px solid #E6B84F;border-radius:14px;padding:8px;color:#fff}
+.nshtop small{display:block;font-size:12.5px;margin-bottom:6px;opacity:.95}
+.nshtop button{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px var(--font);cursor:pointer}
+.nshtop.on button{border:0;background:#E6B84F;color:#1B2A25;font-size:17px}
+/* النسخة الليلية: ضيّ هادئ كاللؤلؤ على المربعات والبطاقات (بلا وميض) */
+body.night[data-mode] :is(.qgrid .qg,.row,.sec,.week,.vsec,.wcard,.fscard,.mpanel,.mpanel .mgc.mini i,.mgrid .mgc,.qxquick button,.qxtjrow,.hirow .hic,.mqc){
+  box-shadow:0 0 12px rgba(176,202,255,.24),0 0 2px rgba(225,236,255,.45),inset 0 1px 12px rgba(220,233,255,.11)}
+body.night[data-mode] :is(.qgrid .qg,.row:not(.now),.sec,.week,.vsec,.mpanel,.mgrid .mgc,.qxquick button,.qxtjrow){border-color:rgba(188,210,255,.46)}
+body.night[data-mode] .qgrid .qg.qg-glow{border-color:rgba(255,223,145,.9)}
+body.night[data-mode] .qgrid .qg.qg-radio{border-color:#7FD0FF}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -12138,7 +12158,11 @@ function frdMainHTML() {
 function frdChooseHTML() {
   return '<div class="sec"><h3>رنّوا لبعض وقت الفجر والقيام</h3><p>' + g('أنشئ', 'أنشئي') + ' رمزك الدائم، ثم ' + g('اربطه', 'اربطيه') + ' برمز ' + g('صاحبك', 'صديقتك') + ' (مسح أو كتابة). أيٌّ منكما يقدر يرنّ على الآخر فورًا ليستيقظا معًا، بلا حسابات ولا كلمات سر.</p></div>' + (frdMsg ? '<p class="hint">' + esc(frdMsg) + '</p>' : '') + '<div class="sec"><input id="frdName" class="tin" maxlength="30" placeholder="' + g('اكتب اسمك كما يعرفك أصحابك', 'اكتبي اسمك كما يعرفك صديقاتك') + '" autocomplete="off"><div class="btns"><button class="btn" data-act="frdInit">أنشئ رمزي</button></div></div>';
 }
-function frdNshPlayerHTML() { return '<button class="row" data-act="sohbaNshToggle" style="width:100%;cursor:pointer;background:none;border:1px solid var(--line);margin-bottom:10px" aria-pressed="' + sohbaNshPlaying + '"><span class="n">' + (sohbaNshPlaying ? '⏸ إيقاف نشيد الترحيب' : '▶ نشيد «لي صاحب» — بدر النفيس') + '<small>يشتغل تلقائيًا كل ما تفتح صُحبة الأصحاب</small></span></button>'; }
+function frdNshPlayerHTML() { /* 191: زر واحد واضح في أعلى الصفحة، ويبقى ظاهرًا مع التمرير طالما النشيد يعمل */
+  return sohbaNshPlaying
+    ? '<div class="nshtop on"><small>🎵 «لي صاحب» — بدر النفيس</small><button data-act="sohbaNshToggle">⏹ أوقف الصوت</button></div>'
+    : '<div class="nshtop"><button data-act="sohbaNshToggle">▶ اسمع نشيد «لي صاحب»</button></div>';
+}
 /* تجربة شكل الرنّة على نفس الموبايل (تحديث 186): تظهر في تطبيق الأندرويد فقط */
 function frdPlug() { try { const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SohbaFcm; return p && typeof p.test === 'function' && window.Capacitor.isNativePlatform() ? p : null; } catch (e) { return null; } }
 function frdAdhanPref() { try { const p = frdPlug(); if (p) p.setPrefs({ adhan: 'a_' + String(adhanIdFor('fajr')).replace(/^b/, '') }).catch(() => {}); } catch (e) { /* تجاهل */ } }
@@ -13163,7 +13187,8 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
      (طلب 28 ديسمبر 2026 مساءً، صُحِّح 29 ديسمبر 2026 ليرتبط بصُحبة الأصحاب لا بصفحة صُحبة العامة) */
   const SOHBA_NSH_URL = 'assets/nasheed/n11.mp3';
   let sohbaNshPlaying = false;
-  function sohbaNshStart() { stopAudio(); sohbaNshPlaying = true; playUrl(SOHBA_NSH_URL).then(() => { sohbaNshPlaying = false; renderApp(); }); }
+  let sohbaNshRun = 0;
+  function sohbaNshStart() { stopAudio(); sohbaNshPlaying = true; const my = ++sohbaNshRun; playUrl(SOHBA_NSH_URL).then(() => { if (my !== sohbaNshRun) return; sohbaNshPlaying = false; renderApp(); }); renderApp(); } /* 191: الزر يظهر «أوقف» فورًا */
   function sohbaNshStop() { stopAudio(); sohbaNshPlaying = false; renderApp(); }
   /* صفحة «صُحبة» الموحدة: تجمع متابعة الأسرة وصُحبة الأصحاب خلف أيقونة مربّعة واحدة في الرئيسية (طلب صريح 28 ديسمبر 2026) */
   function sohbaHubHTML() {
@@ -14677,7 +14702,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 190;
+const APP_BUILD = 191;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -14789,7 +14814,7 @@ let barNode = null, barDrag = false;
 function stopBarBuild() {
   const el = document.createElement('div'); el.id = 'stopbar'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'مشغّل الصوت');
   el.innerHTML = '<div class="rmt"><b class="sbt"></b><span class="sbc" dir="ltr"></span></div><input type="range" class="sbr" min="0" max="1" value="0" step="1" aria-label="موضع التشغيل">'
-    + '<div class="rmb"><button type="button" class="rmp"></button><button type="button" class="rmj" data-s="-10" aria-label="رجوع 10 ثوان">−10</button><button type="button" class="rmj" data-s="10" aria-label="تقديم 10 ثوان">+10</button><button type="button" class="rms">إيقاف</button></div>';
+    + '<div class="rmb"><button type="button" class="rms">⏹ أوقف الصوت</button><button type="button" class="rmp"></button><button type="button" class="rmj" data-s="-10" aria-label="رجوع 10 ثوان">−10</button><button type="button" class="rmj" data-s="10" aria-label="تقديم 10 ثوان">+10</button></div>';
   el.querySelector('.rmp').addEventListener('click', () => { const n = barNode; if (!n) return; if (n._hold) sndResume(n); else sndHold(n); stopBarRefresh(); });
   el.querySelectorAll('.rmj').forEach((b) => b.addEventListener('click', () => { const n = barNode; if (!n) return; sndSeek(n, n.currentTime - sndSpan(n).base + Number(b.dataset.s)); stopBarRefresh(); }));
   el.querySelector('.rms').addEventListener('click', stopEverything);
@@ -14799,14 +14824,15 @@ function stopBarBuild() {
   document.body.appendChild(el); return el;
 }
 function stopBarRefresh() {
-  const m = barModel(); let el = document.getElementById('stopbar');
+  let m = barModel(); let el = document.getElementById('stopbar');
+  try { if (m && tab === 'more' && mv === 'frd' && sohbaNshPlaying) m = null; } catch (e) { /* قبل التهيئة */ } /* 191: صفحة الأصحاب لها زر إيقاف واحد كبير في أعلاها، فلا شريط يغطي الكتابة */
   if (!m) { barT0 = 0; barNode = null; barDrag = false; if (el) { el.remove(); dockSync(); } return; }
   const an = (adhanTest && adhanTestId && ADH[adhanTestId]) ? String(ADH[adhanTestId].name) : ''; /* تجربة أذان من المكتبة: نعرض اسم المؤذن */
   if (!el) el = stopBarBuild();
   barNode = m.node || null;
   el.classList.toggle('rm-only', !barNode);
   const nm = an || barName(m.file) || m.what, t = el.querySelector('.sbt'); if (t.textContent !== nm) t.textContent = nm;
-  const pp = el.querySelector('.rmp'), lab = barNode && barNode._hold ? '▶ استكمال' : '⏸ إيقاف مؤقت'; if (pp.textContent !== lab) pp.textContent = lab;
+  const pp = el.querySelector('.rmp'), lab = barNode && barNode._hold ? '▶' : '⏸'; if (pp.textContent !== lab) { pp.textContent = lab; pp.setAttribute('aria-label', lab === '▶' ? 'استكمال' : 'إيقاف مؤقت'); }
   const r = el.querySelector('.sbr');
   if (barNode && !barDrag) { r.max = Math.max(1, Math.round(m.dur)); r.value = Math.round(m.el); }
   el.querySelector('.sbc').textContent = fmtS(m.el) + (m.dur ? ' / ' + fmtS(m.dur) : '');
@@ -15800,10 +15826,10 @@ function rdMiniBuild() {
   el = document.createElement('div'); el.id = 'rdmini'; el.hidden = true;
   el.innerHTML = '<div class="rmt"><b id="rm-name"></b><span id="rm-time" dir="ltr"></span></div>'
     + '<input type="range" id="rm-seek" min="0" max="1" value="0" step="1" aria-label="موضع التشغيل">'
-    + '<div class="rmb"><button type="button" id="rm-pp" class="rmp" data-act="rdPause"></button>'
+    + '<div class="rmb"><button type="button" class="rms" data-act="rdStop">⏹ أوقف الصوت</button><button type="button" id="rm-pp" class="rmp" data-act="rdPause"></button>'
     + '<button type="button" class="rmj" data-act="rdJump" data-s="-10" aria-label="رجوع 10 ثوان">−10</button>'
     + '<button type="button" class="rmj" data-act="rdJump" data-s="10" aria-label="تقديم 10 ثوان">+10</button>'
-    + '<button type="button" class="rms" data-act="rdStop">إيقاف</button></div>';
+    + '</div>';
   document.body.appendChild(el); return el;
 }
 let rmKey = '';
@@ -15844,7 +15870,7 @@ function rdMiniShow() {
   if (!show) { if (el && !el.hidden) el.hidden = true; return; }
   el = rdMiniBuild(); const au = RD.au, sk = rdSeekable(), paused = rdPaused();
   const key = RD.name + '|' + sk + '|' + paused; 
-  if (key !== rmKey) { rmKey = key; el.querySelector('#rm-name').textContent = RD.name || ''; el.querySelector('#rm-pp').textContent = paused ? '▶ استكمال' : '⏸ إيقاف مؤقت'; el.classList.toggle('rm-live', !sk); }
+  if (key !== rmKey) { rmKey = key; el.querySelector('#rm-name').textContent = RD.name || ''; el.querySelector('#rm-pp').textContent = paused ? '▶' : '⏸'; el.querySelector('#rm-pp').setAttribute('aria-label', paused ? 'استكمال' : 'إيقاف مؤقت'); el.classList.toggle('rm-live', !sk); }
   if (el.hidden) el.hidden = false;
   const k = el.querySelector('#rm-seek'), t = el.querySelector('#rm-time');
   if (sk) { if (au.duration && isFinite(au.duration)) RD.dur = au.duration; if (!rdDrag) { k.max = Math.max(1, Math.round(RD.dur || 1)); k.value = Math.round(au.currentTime || 0); t.textContent = fmtDur(au.currentTime) + ' / ' + fmtDur(RD.dur); } } else t.textContent = paused ? 'متوقف مؤقتًا' : 'بث مباشر';
