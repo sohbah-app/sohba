@@ -1880,6 +1880,14 @@ body.night[data-mode] .qgrid .qg.qg-radio{border-color:#7FD0FF}
 .mlead small{display:block;font-size:13.5px;margin-top:4px;color:#F2D48A}
 .top .icon-btn{white-space:nowrap;flex:0 0 auto}
 
+/* ===== تحديث 193: أحكام البداية والطهر + الرنّة بمكالمة ===== */
+.wslots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.wslots .chip{min-height:40px}
+.wjudge .wv{background:var(--accent-soft,#F3E6C4);color:#1B3A32;border-radius:12px;padding:10px 12px;line-height:1.9}
+body.night .wjudge .wv{background:#26355C;color:#fff}
+.ftel{width:100%;box-sizing:border-box;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink);font:600 15px var(--font)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -12182,7 +12190,20 @@ function frdTest() {
   p.test({ kind: frdKind, sound: frdSound, from: g('تجربة', 'تجربة'), delay: 7 }).then(() => toast('سترنّ بعد ٧ ثوانٍ…')).catch(() => toast('تعذّرت التجربة.'));
   renderApp();
 }
-function frdHTML() { return '<div class="wrap fam">' + backBar('صُحبة', 'رنّة الفجر والقيام') + frdNshPlayerHTML() + (D ? frdMainHTML() : frdChooseHTML()) + frdSoundHTML() + frdTestHTML() + '</div>'; }
+/* تحديث 193: رنّة بمكالمة، لأن الآيفون لا يستقبل الرنّة الفورية من نسخة المتصفح. الأسماء والأرقام على هذا الجهاز فقط */
+let frdTel = store.get('qurra.frdTel', []), frdTelMsg = '';
+function frdTelHTML() {
+  const rows = frdTel.map((x, i) => '<div class="fcard"><b>' + esc(x.n) + '</b><div class="btns"><a class="btn" href="tel:' + esc(x.t) + '">📞 ' + g('رنّ عليه', 'رنّي عليها') + '</a><button class="btn ghost" data-act="frdTelDel" data-i="' + i + '">إزالة</button></div></div>').join('');
+  return '<div class="sec"><h3>' + g('صاحبك على آيفون؟', 'صديقتك على آيفون؟') + '</h3><p class="hint">' + g('احفظ رقمه هنا، وفي وقت الفجر اضغط «رنّ عليه» ودعه يرنّ ثم أغلق.', 'احفظي رقمها هنا، وفي وقت الفجر اضغطي «رنّي عليها» ودعيه يرنّ ثم أغلقي.') + '</p>' + rows
+    + '<input type="text" id="frdTelName" class="ftel" placeholder="الاسم" maxlength="30" aria-label="الاسم"><input type="tel" id="frdTelNum" class="ftel" dir="ltr" placeholder="+20…" maxlength="20" aria-label="رقم الهاتف"><div class="btns"><button class="btn ghost" data-act="frdTelAdd">حفظ الرقم</button></div>' + (frdTelMsg ? '<p class="hint">' + esc(frdTelMsg) + '</p>' : '')
+    + '<details class="wr"><summary>كيف ترنّ المكالمة على الآيفون وهو صامت</summary><p>هذه الخطوة على الآيفون الذي سيستقبل المكالمة: من «جهات الاتصال» تُفتح صفحة المتصل ← «تعديل» ← «نغمة الرنين» ← يُفعّل «Emergency Bypass» (تجاوز الطوارئ) ← «تم». بعدها ترنّ مكالمته حتى في الصامت ووضع النوم.</p></details></div>';
+}
+function frdTelAdd() {
+  const n = (($('#frdTelName') || {}).value || '').trim().slice(0, 30), t = (($('#frdTelNum') || {}).value || '').replace(/[^0-9+]/g, '').slice(0, 20);
+  if (!n || t.replace(/\D/g, '').length < 7) { frdTelMsg = 'اكتب الاسم ورقمًا صحيحًا.'; renderApp(); return; }
+  frdTel.push({ n, t }); store.set('qurra.frdTel', frdTel); frdTelMsg = ''; renderApp();
+}
+function frdHTML() { return '<div class="wrap fam">' + backBar('صُحبة', 'رنّة الفجر والقيام') + frdNshPlayerHTML() + (D ? frdMainHTML() : frdChooseHTML()) + frdTelHTML() + frdSoundHTML() + frdTestHTML() + '</div>'; }
 function frdAct(a, d) {
   switch (a) {
     case 'frdInit': frdInit(); return true;
@@ -12198,6 +12219,8 @@ function frdAct(a, d) {
     case 'frdSetKind': frdKind = d.v === 'qiyam' ? 'qiyam' : 'fajr'; renderApp(); return true;
     case 'frdSetSound': frdSound = FRD_SN[d.v] ? d.v : 'n13'; store.set('qurra.frdSnd', frdSound); frdPreview(frdSound); sohbaNshPlaying = false; renderApp(); return true;
     case 'frdTest': frdTest(); return true;
+    case 'frdTelAdd': frdTelAdd(); return true;
+    case 'frdTelDel': frdTel.splice(+d.i, 1); store.set('qurra.frdTel', frdTel); renderApp(); return true;
     case 'frdRing1': frdRing(d.p, false); return true;
     case 'frdRingAll': frdRing(null, true); return true;
     case 'frdRm': frdConfirm = 'rm:' + d.p; renderApp(); return true;
@@ -14712,7 +14735,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 192;
+const APP_BUILD = 193;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -15059,7 +15082,9 @@ function taatAct(a, d) {
     if (!womenOn()) return false; const t = todayK();
     return cycSorted().some((c) => c.s <= k && (c.e ? c.e >= k : k <= t));
   }
-  function periodNow() { const k = todayK(); const c = cycSorted().filter((x) => x.s <= k && (!x.e || x.e >= k)).pop(); return c || null; }
+  function periodNow() { const k = todayK(); const c = cycSorted().filter((x) => x.s <= k && (!x.e || x.e > k || (x.e === k && !x.ew))).pop(); return c || null; }
+  /* 193: يوم تسجيل الطهر تعود تذكيرات الصلاة في اليوم نفسه */
+  const periodSilent = (dk) => periodOn(dk) && !W0().cyc.some((x) => x.e === dk && x.ew);
   function periodPaused() {
     if (!womenOn() || W0().pause === false) return false; const c = periodNow(); if (!c || c.skip) return false;
     if (!c.e && kDiff(c.s, todayK()) >= PAUSE_MAX) return false;
@@ -15157,6 +15182,49 @@ function taatAct(a, d) {
   const backBar = (t, sub) => '<div class="top"><div class="brand">' + t + '<small>' + sub + '</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>';
   const srcLine = (s, sn) => '<small class="msrc">' + (sn ? '<em class="sn">من السنن</em>' : '') + s + '</small>';
 
+  /* ---------- تحديث 193: وقت الصلاة عند البداية وعند الطهر (طلب محمد 30 ديسمبر). يعرض أقوال أهل العلم ولا يفتي ---------- */
+  const WSL = { fajr: 'الفجر', duha: 'الضحى', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+  function wSlot(t) {
+    const L = dayWins(todayY()).list, by = {}; L.forEach((x) => { by[x.key] = x; });
+    if (!by.fajr || !by.dhuhr || !by.asr || !by.maghrib || !by.isha) return 'duha';
+    if (t < by.fajr.start || t >= by.isha.start) return 'isha';
+    if (t >= by.maghrib.start) return 'maghrib';
+    if (t >= by.asr.start) return 'asr';
+    if (t >= by.dhuhr.start) return 'dhuhr';
+    return t < by.fajr.end ? 'fajr' : 'duha';
+  }
+  const wChips = (act, c, cur, keys) => '<div class="wslots">' + keys.map((s) => '<button class="chip' + (cur === s ? '' : ' soft') + '" data-act="' + act + '" data-v="' + s + '" data-s="' + c.s + '" aria-pressed="' + (cur === s) + '">' + WSL[s] + '</button>').join('') + '</div>';
+  const wRam = (k) => hpOf(k).m === 9;
+  const wDayTime = (s) => s === 'fajr' || s === 'duha' || s === 'dhuhr' || s === 'asr';
+  function wStartCard(c) {
+    if (!c || !c.sw) return ''; const n = WSL[c.sw];
+    let h = '<div class="sec wjudge"><h3>وقت بداية الدم</h3><p class="hint">اختاري الوقت الصحيح إن لم يكن هو المحدّد.</p>' + wChips('wSw', c, c.sw, ['fajr', 'duha', 'dhuhr', 'asr', 'maghrib', 'isha']);
+    if (c.sw === 'duha') h += '<p>بدأ في وقت لا صلاة مفروضة فيه، فلا صلاة عليكِ من هذا الوقت.</p>';
+    else {
+      h += '<p><b>هل صلّيتِ ' + n + ' قبل نزول الدم؟</b></p><div class="wslots"><button class="chip' + (c.spr === true ? '' : ' soft') + '" data-act="wSpr" data-v="1" data-s="' + c.s + '" aria-pressed="' + (c.spr === true) + '">نعم صلّيتها</button><button class="chip' + (c.spr === false ? '' : ' soft') + '" data-act="wSpr" data-v="0" data-s="' + c.s + '" aria-pressed="' + (c.spr === false) + '">لم أصلّها</button></div>';
+      if (c.spr === true) h += '<p>الحمد لله، لا شيء عليكِ في ' + n + '.</p>';
+      else if (c.spr === false) h += '<p class="wv">المسألة فيها خلاف. خلاصة فتوى الشيخ ابن باز: إن لم تؤخّريها حتى ضاق وقتها فلا يلزمكِ قضاؤها، وإن قضيتِ فلا حرج. وإن أخّرتِها حتى ضاق الوقت فاقضيها. ومن أهل العلم من يوجب قضاءها بعد الطهر.</p><small class="msrc">ابن باز: «حكم من حاضت بعد دخول وقت الصلاة» (binbaz.org.sa)، والإسلام سؤال وجواب (الفتوى 26336).</small>';
+    }
+    if (wDayTime(c.sw)) h += '<p>' + (wRam(c.s) ? 'صيام هذا اليوم لا يصحّ، وتقضينه، ولو نزل قبل المغرب بدقائق.' : 'إن كنتِ صائمة اليوم فلا يصحّ الصوم، وإن كان واجبًا فاقضيه.') + '</p>';
+    return h + '</div>';
+  }
+  function wEndPending() {
+    if (!womenOn() || periodNow() && !periodNow().e) return null;
+    const c = cycSorted().filter((x) => x.e && x.ew && !x.eg).pop(); return c && kDiff(c.e, todayK()) <= 1 ? c : null;
+  }
+  const wMust = (s) => ({ fajr: 'صلّي الفجر', duha: 'لا صلاة فائتة عليكِ، وصلّي الظهر إذا دخل وقتها', dhuhr: 'صلّي الظهر', asr: 'صلّي الظهر والعصر', maghrib: 'صلّي المغرب', isha: 'صلّي المغرب والعشاء' }[s]);
+  function wEndCard(c) {
+    if (!c) return '';
+    let h = '<div class="sec wjudge"><h3>طهرتِ بحمد الله</h3><p class="hint">في أي وقت انقطع الدم ورأيتِ الطهر؟</p>' + wChips('wEw', c, c.ew, ['fajr', 'duha', 'dhuhr', 'asr', 'maghrib', 'isha'])
+      + '<p class="wv">اغتسلي، ثم <b>' + wMust(c.ew) + '</b>.</p>';
+    if (c.ew === 'asr' || c.ew === 'isha') h += '<p class="hint">هذا ما أفتى به الشيخ ابن باز وقال إنه قول جمهور أهل العلم. ومن أهل العلم من يقول: تصلّين ' + (c.ew === 'asr' ? 'العصر' : 'العشاء') + ' فقط.</p>';
+    if (c.spr === false && c.sw && c.sw !== 'duha') h += '<p class="hint">ولا تنسي ' + WSL[c.sw] + ' الذي نزل الدم في وقته قبل أن تصلّيه: من أهل العلم من يوجب قضاءه.</p>';
+    if (wRam(c.e)) h += '<p>' + (c.ew === 'isha' ? 'إن طهرتِ قبل الفجر فصومي، ولو أخّرتِ الغسل إلى ما بعد الفجر.' : 'طهرتِ بعد دخول الفجر، فتقضين صيام هذا اليوم.') + '</p>';
+    h += '<details class="wr"><summary>صفة الغسل باختصار</summary><p>انوي الغسل من الحيض، ثم أوصلي الماء إلى البدن كله وأصول الشعر، مع المضمضة والاستنشاق. والأكمل: الوضوء أولًا، ثم إفاضة الماء على الرأس ثم سائر الجسد، ثم تتبّع أثر الدم بقطعة قطن مطيّبة.</p><small class="msrc">رواه مسلم (حديث أسماء في غسل المحيض).</small></details>';
+    h += '<small class="msrc">ابن باز: «حكم من طهرت من حيضها في أحد أوقات الصلاة»، و«حكم صلاتي المغرب والعشاء إذا طهرت قبل الفجر» (binbaz.org.sa).</small><div class="btns"><button class="btn" data-act="wGhusl" data-s="' + c.s + '">✓ اغتسلتُ وصلّيت</button></div></div>';
+    return h;
+  }
+
   /* ---------- قسم «النساء» ---------- */
   const WRULES = [
     ['الصلاة والصيام', 'في أيام الحيض لا تصلّين ولا تصومين. وتقضين الصيام ولا تقضين الصلاة.', 'رواه مسلم (حديث عائشة)، وفي البخاري (حديث أبي سعيد): أليس إذا حاضت لم تصلِّ ولم تصم.'],
@@ -15164,6 +15232,7 @@ function taatAct(a, d) {
     ['قراءة القرآن', 'اختلف العلماء فيها. والذي رجّحه الشيخ ابن باز أنه لا حرج في القراءة عن ظهر قلب، من غير مسّ المصحف إلا بحائل عند الحاجة. وجمهور الفقهاء على المنع. أما القراءة من شاشة الجوال فاسألي من تثقين به.', 'موقع الشيخ ابن باز (binbaz.org.sa)، والإسلام سؤال وجواب (السؤال 2564).'],
     ['الصدقة وأعمال الخير', 'لا يمنعها الحيض: تصدّقي وأحسني وبرّي والديكِ وأعيني من حولكِ.', 'بيان أهل العلم.'],
     ['عند انتهاء الدم', 'إذا ذهب قدر الحيضة غسلتِ الدم واغتسلتِ وصلّيتِ، ثم تقضين الصيام الفائت.', 'متفق عليه (حديث فاطمة بنت أبي حبيش).'],
+    ['الصلاة التي أصلّيها بعد الطهر', 'إن طهرتِ في العصر فصلّي الظهر والعصر، وإن طهرتِ ليلًا قبل الفجر فصلّي المغرب والعشاء، وإن طهرتِ قبل طلوع الشمس فصلّي الفجر. وهو ما رجّحه الشيخ ابن باز، ومن أهل العلم من يقتصر على صلاة الوقت.', 'ابن باز: «حكم صلاتي المغرب والعشاء إذا طهرت قبل الفجر» (binbaz.org.sa).'],
     ['إن استمر الدم أو اضطرب', 'قد يكون استحاضة أو غير ذلك، والتطبيق لا يحكم فيه. اسألي مختصة أو مختصًا (وبعض الحالات تحتاج طبيبة).', ''],
   ];
   /* أيقونة قسم النساء (تحديث 188، اختيار محمد): محجبة بلا ملامح بوردتين ذهبيتين. رقم ٢ لمربع الرئيسية، ورقم ٣ أعلى القسم */
@@ -15183,14 +15252,15 @@ function taatAct(a, d) {
       : (c && !c.e && kDiff(c.s, k) >= PAUSE_MAX ? '<p class="note">مرّ ' + ar(PAUSE_MAX) + ' يومًا بلا نهاية مسجّلة، فعادت تذكيرات الصلاة. إن كان الدم مستمرًا فاسألي مختصة أو مختصًا.</p>' : '');
     const quick = '<div class="btns">' + (c ? (c.e ? '' : '<button class="btn" data-act="wEnd">انتهت دورتي اليوم</button>') : '<button class="btn" data-act="wStart">بدأت دورتي اليوم</button>') + '<button class="btn ghost" data-act="wForm" data-v="1">تسجيل بتاريخ آخر</button></div>';
     const form = wf ? wFormHTML() : '';
-    const hist = cycSorted().slice().reverse().slice(0, 8).map((x, i) => '<div class="whi"><div><b>' + wBoth(x.s) + '</b><small>' + (x.e ? 'إلى ' + wBoth(x.e) + ' · ' + ar(kDiff(x.s, x.e) + 1) + ' أيام' : 'مستمرة') + '</small></div><button class="chip soft" data-act="wDel" data-s="' + x.s + '" aria-label="حذف">حذف</button></div>').join('');
+    const judge = wEndCard(wEndPending()) + (c && !c.e ? wStartCard(c) : '');
+    const hist = cycSorted().slice().reverse().slice(0, 8).map((x, i) => '<div class="whi"><div><b>' + wBoth(x.s) + '</b><small>' + (x.e ? 'إلى ' + wBoth(x.e) + ' · ' + ar(kDiff(x.s, x.e) + 1) + ' أيام' : 'مستمرة') + (x.sw ? ' · بدأت وقت ' + WSL[x.sw] : '') + (x.ew ? ' · طهرتِ وقت ' + WSL[x.ew] : '') + '</small></div><button class="chip soft" data-act="wDel" data-s="' + x.s + '" aria-label="حذف">حذف</button></div>').join('');
     const pred = pr ? '<div class="sec"><h3>التوقع</h3><p>متوسط ما بين البدايتين: ' + ar(pr.cycle) + ' يومًا' + (pr.len ? '، ومتوسط المدة: ' + ar(pr.len) + ' أيام' : '') + '. الموعد المتوقع التقريبي: <b>' + wBoth(pr.next) + '</b>. هذا حساب من تسجيلاتكِ فقط وقد يختلف.</p>' + chk('wRem', w.remNext !== false, 'نبّهيني قبل الموعد المتوقع بيومين') + '</div>' : '';
     const qd = '<div class="sec"><h3>قضاء رمضان</h3><p>' + (oi.owed ? 'فاتكِ ' + ar(oi.owed) + ' يومًا، وقضيتِ ' + ar(oi.done) + '، <b>والباقي ' + ar(oi.left) + '</b>. أيام الدورة داخل رمضان تُحسب تلقائيًا.' : 'لا أيام عليكِ مسجّلة. تُحسب أيام الدورة داخل رمضان تلقائيًا.') + '</p><div class="btns"><button class="btn ghost" data-act="fOpen" data-v="ram">سجل رمضان والقضاء</button></div></div>';
     const rules = '<div class="sec"><h3>ما يخصّكِ في هذه الأيام</h3>' + WRULES.map((r) => '<details class="wr"><summary>' + r[0] + '</summary><p>' + r[1] + '</p>' + (r[2] ? '<small class="msrc">' + r[2] + '</small>' : '') + '</details>').join('') + '<p class="note">المحتوى يحتاج مراجعة مختص قبل النشر العام.</p></div>';
     const set = '<div class="sec"><h3>الخصوصية والإعدادات</h3><p>كل ما تكتبينه محفوظ على هذا الجهاز فقط، بلا حساب ولا إرسال لأي جهة. ومسح بيانات المتصفح يمسحه.</p>'
       + '<div class="chk">' + chk('wPause', w.pause !== false, 'أوقفي تذكير الصلاة تلقائيًا أيام الدورة') + chk('wDhikr', w.remDhikr !== false, 'ذكّريني بالذكر والدعاء في هذه الأيام') + '</div>'
       + '<div class="btns"><button class="btn ghost" data-act="wHide">إخفاء هذا الكرت</button></div></div>';
-    return '<div class="wrap">' + backBar('النساء', 'يظهر لكِ وحدكِ') + '<svg class="whero" viewBox="0 0 24 24" aria-hidden="true">' + womenEmblem('#FBF3DF', '#D9A441', '#8A621A') + '</svg>' + st + pausedNote + quick + form + pred + (hist ? '<div class="sec"><h3>تسجيلاتي</h3>' + hist + '</div>' : '') + qd + rules + set + '</div>';
+    return '<div class="wrap">' + backBar('النساء', 'يظهر لكِ وحدكِ') + '<svg class="whero" viewBox="0 0 24 24" aria-hidden="true">' + womenEmblem('#FBF3DF', '#D9A441', '#8A621A') + '</svg>' + st + judge + pausedNote + quick + form + pred + (hist ? '<div class="sec"><h3>تسجيلاتي</h3>' + hist + '</div>' : '') + qd + rules + set + '</div>';
   }
   function wFormHTML() {
     const cal = wf.cal, ty = todayY(), hy = hnow().y;
@@ -15259,8 +15329,9 @@ function taatAct(a, d) {
 
   /* ---------- بطاقات الرئيسية ---------- */
   function womenHomeHTML() {
+    const dn = wEndPending(); if (dn) return '<section class="wcard"><div class="vt">طهرتِ بحمد الله</div><p class="fi">اغتسلي ثم ' + wMust(dn.ew) + '.</p><div class="btns"><button class="btn" data-act="mopen" data-v="mine">التفاصيل</button><button class="btn ghost" data-act="wGhusl" data-s="' + dn.s + '">✓ تم</button></div></section>';
     if (!periodPaused()) return ''; const c = periodNow();
-    return '<section class="wcard"><div class="vt">أيام العذر · اليوم ' + ar(kDiff(c.s, todayK()) + 1) + '</div><p class="fi">توقّفت تذكيرات الصلاة عنكِ. أكثري من الذكر والدعاء والاستغفار، وهي عبادة مقبولة بإذن الله.</p><div class="btns"><button class="btn" data-act="mopen" data-v="tasbih">السبحة</button><button class="btn ghost" data-act="mopen" data-v="mine">خاص بي</button>' + (c.e ? '' : '<button class="btn ghost" data-act="wEnd">انتهت دورتي</button>') + '</div></section>';
+    return '<section class="wcard"><div class="vt">أيام العذر · اليوم ' + ar(kDiff(c.s, todayK()) + 1) + '</div><p class="fi">توقّفت تذكيرات الصلاة عنكِ. أكثري من الذكر والدعاء والاستغفار، وهي عبادة مقبولة بإذن الله.</p><div class="btns"><button class="btn" data-act="mopen" data-v="tasbih">السبحة</button><button class="btn ghost" data-act="mopen" data-v="mine">النساء</button>' + (c.e ? '' : '<button class="btn ghost" data-act="wEnd">انتهت دورتي</button>') + '</div></section>';
   }
   function fastHomeHTML() {
     const t = todayK(), ts = fastTypesOn(t).filter((x) => planned(x) && !(x === 'sh6' && sh6Done(hnow().y) >= 6)); if (!ts.length || periodOn(t)) return '';
@@ -15294,8 +15365,8 @@ function taatAct(a, d) {
   function wRender() { renderApp(); }
   function womenAct(a, d) {
     switch (a) {
-      case 'wStart': { const w = W0(), k = todayK(); if (!periodNow()) { w.cyc.push({ s: k, e: null }); save(); } if (ov && !ov.demo && ov.mode === 'call') { stopAudio(); ov = null; renderLayer(); } toast('سُجّلت البداية. توقّفت تذكيرات الصلاة، وتصلكِ تذكيرات الذكر.'); wRender(); return true; }
-      case 'wEnd': { const c = periodNow(); if (c && !c.e) { c.e = todayK(); save(); toast('سُجّلت النهاية. عادت تذكيرات الصلاة، فاغتسلي وصلّي بإذن الله.'); } wRender(); return true; }
+      case 'wStart': { const w = W0(), k = todayK(); if (!periodNow()) { const back = w.cyc.find((x) => x.e === k && x.ew); if (back) { back.e = null; delete back.ew; delete back.eg; } else w.cyc.push({ s: k, e: null, sw: wSlot(now()) }); save(); } if (ov && !ov.demo && ov.mode === 'call') { stopAudio(); ov = null; renderLayer(); } toast('سُجّلت البداية. توقّفت تذكيرات الصلاة، وتصلكِ تذكيرات الذكر.'); wRender(); return true; }
+      case 'wEnd': { const c = periodNow(); if (c && !c.e) { c.e = todayK(); c.ew = wSlot(now()); save(); toast('سُجّلت النهاية. عادت تذكيرات الصلاة.'); } wRender(); return true; }
       case 'wForm': { if (d.v === '1') wFormOpen(); else wf = null; wRender(); return true; }
       case 'wCal': { if (!wf || wf.cal === d.v) return true; const s = keyOf(wf.s, wf.cal), e = keyOf(wf.e, wf.cal); wf.cal = d.v; wf.s = partsOf(s, d.v); wf.e = partsOf(e, d.v); W0().cal = d.v; save(); wRender(); return true; }
       case 'wOngoing': if (wf) { wf.ongoing = !wf.ongoing; wRender(); } return true;
@@ -15304,6 +15375,11 @@ function taatAct(a, d) {
         if (s > t) { toast('تاريخ البداية بعد اليوم.'); return true; } if (e && e < s) { toast('النهاية قبل البداية.'); return true; }
         if (e && e > t) { toast('النهاية بعد اليوم.'); return true; }
         const w = W0(); w.cyc = w.cyc.filter((x) => x.s !== s); w.cyc.push({ s, e }); w.cal = wf.cal; wf = null; save(); toast('تم الحفظ.'); wRender(); return true;
+      }
+      case 'wSw': case 'wEw': case 'wSpr': case 'wGhusl': {
+        const c = W0().cyc.find((x) => x.s === d.s); if (!c) return true;
+        if (a === 'wSw') { c.sw = d.v; delete c.spr; } else if (a === 'wEw') c.ew = d.v; else if (a === 'wSpr') c.spr = d.v === '1'; else { c.eg = true; toast('تقبّل الله منكِ.'); }
+        save(); wRender(); return true;
       }
       case 'wDel': { const w = W0(); w.cyc = w.cyc.filter((x) => x.s !== d.s); save(); wRender(); return true; }
       case 'wPause': { const w = W0(); w.pause = !(w.pause !== false); save(); wRender(); return true; }
@@ -16937,7 +17013,7 @@ function nvDay(i, ymd0, t) {
   const d = PT.addDays(ymd0, i), dk = PT.dateKey(d), out = []; const woman = typeof womenOn === 'function' && womenOn();
   dayWins(d).list.forEach((win, wi) => {
     if (logOf(dk, win.key)) return;
-    if (woman && typeof periodOn === 'function' && periodOn(dk)) return; /* أيام العذر: لا تذكير بالصلاة */
+    if (woman && typeof periodSilent === 'function' && periodSilent(dk)) return; /* أيام العذر: لا تذكير بالصلاة */
     const p = pname(win.key, dk), base = (i + 1) * 1000 + wi * 100, plan = adhanPlan(win.key), adhFull = plan ? nvAdhanClip(win.key) : null;
     const ev = buildEvents(win), x = { dk, k: win.key };
     const add = (id, at, title, body, ch, e2) => { if (at <= t + 3000) return; const mm = meetMode(at); if (mm !== 'off' && !(mm === 'short' && /^call/.test(String(e2)))) ch = 'qurra-quiet'; out.push({ id, title, body, schedule: { at: new Date(at), allowWhileIdle: true }, channelId: ch, actionTypeId: 'PRAYER', extra: Object.assign({}, x, { id: e2 }) }); };
@@ -17450,7 +17526,7 @@ function amWindows() {
   const t = now(), ymd0 = PT.civilDate(t, city().tz), out = [], woman = typeof womenOn === 'function' && womenOn();
   for (let i = 0; i < 5; i++) {
     const d = PT.addDays(ymd0, i), dk = PT.dateKey(d);
-    if (woman && typeof periodOn === 'function' && periodOn(dk)) continue;
+    if (woman && typeof periodSilent === 'function' && periodSilent(dk)) continue;
     dayWins(d).list.forEach((win) => { const x = amSlot(win, d, dk); if (x.e > t + 60e3) out.push(x); });
   }
   out.sort((a, b) => a.s - b.s);
@@ -17461,7 +17537,7 @@ function mqWindows() {
   const t = now(), ymd0 = PT.civilDate(t, city().tz), out = [], woman = typeof womenOn === 'function' && womenOn();
   for (let i = 0; i < 5; i++) {
     const d = PT.addDays(ymd0, i), dk = PT.dateKey(d);
-    if (woman && typeof periodOn === 'function' && periodOn(dk)) continue;
+    if (woman && typeof periodSilent === 'function' && periodSilent(dk)) continue;
     dayWins(d).list.forEach((win) => { const x = amSlot(win, d, dk); if (x.e > t + 60e3) out.push({ s: x.s, e: x.e, n: x.n }); });
   }
   out.sort((a, b) => a.s - b.s);
