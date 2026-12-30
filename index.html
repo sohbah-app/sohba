@@ -1813,6 +1813,47 @@ body.night[data-mode] .wrap.fam .tin{border-color:color-mix(in srgb,var(--accent
 #stopbar.rm-only .rmb{grid-template-columns:1fr}
 #rdmini.dtop,#stopbar.dtop{top:max(8px,env(safe-area-inset-top));bottom:auto}
 
+/* ===== تحديث 190 ===== */
+/* مئذنة أيقونتي صحبة والنساء */
+.qgrid .qg svg.mnsvg{width:44px!important;height:56px!important;margin:-6px 0 -4px;overflow:visible}
+.qgrid .qg svg.mnsvg .mnr,svg .mnr,svg .mnr *{stroke-linecap:round}
+.qgrid .qg.qg-women,.qgrid .qg.qg-wide{padding-top:8px!important;padding-bottom:7px!important}
+.qgrid .qg svg.mnsvg .mnr path,.qgrid .qg svg.mnsvg .mnr rect,.qgrid .qg svg.mnsvg .mnr circle{stroke:#A87A22;stroke-width:.3}
+.mpanel .mgc.mini svg.wmi{width:38px;height:46px;stroke:none}
+.mpanel .mgc.mini svg.wmi .mnr *{stroke:#A87A22;stroke-width:.3}
+/* حديث اليوم: نص مفرود على عرض المربع */
+.vsec .vcard{padding:14px 10px}
+.vsec .vcard .vh{text-wrap:wrap;text-align:justify;text-align-last:center}
+.vsec .vcard .vs{text-align:center}
+/* قيام الليل في النسخة الليلية: لؤلؤ مضيء */
+body.night[data-mode] .thirds{color:#14254F;border:1.5px solid #FFFFFF;
+  background:radial-gradient(120% 90% at 18% 0%,#FFFFFF 0,rgba(255,255,255,0) 55%),radial-gradient(90% 80% at 100% 30%,#F6E4F0 0,rgba(246,228,240,0) 60%),radial-gradient(100% 90% at 0% 100%,#D9F1EE 0,rgba(217,241,238,0) 60%),linear-gradient(155deg,#F4F2FB,#DCE5F8 55%,#EEE9F6);
+  box-shadow:0 0 0 3px rgba(220,230,255,.22),0 0 22px 4px rgba(214,226,255,.5),inset 0 0 22px rgba(255,255,255,.85);
+  animation:pearl 4.5s ease-in-out infinite}
+body.night[data-mode] .thirds h3,body.night[data-mode] .thirds .th b{color:#14254F}
+body.night[data-mode] .thirds .thh span,body.night[data-mode] .thirds .th small,body.night[data-mode] .thirds .th .tg,body.night[data-mode] .thirds .thhd small{color:#44578A}
+body.night[data-mode] .thirds .th{background:rgba(255,255,255,.55);border-color:rgba(72,96,160,.34)}
+body.night[data-mode] .thirds .th.done{opacity:.55}
+body.night[data-mode] .thirds .th.cur{background:#FFFFFF;border:2px solid #C9962E;box-shadow:0 0 12px rgba(201,150,46,.45)}
+body.night[data-mode] .thirds .th.cur .tg{color:#7A5200}
+body.night[data-mode] .thirds .thbar{background:#D5DCEF}body.night[data-mode] .thirds .thbar i{background:#C9962E}
+body.night[data-mode] .thirds .thlast{color:#1D3470;border-color:rgba(72,96,160,.45);background:rgba(255,255,255,.45)}
+body.night[data-mode] .thirds .thhd{color:#14254F}
+@keyframes pearl{50%{box-shadow:0 0 0 3px rgba(235,240,255,.34),0 0 34px 8px rgba(224,234,255,.68),inset 0 0 26px rgba(255,255,255,.95)}}
+@media (prefers-reduced-motion:reduce){body.night[data-mode] .thirds{animation:none}}
+/* النسخة الليلية الزرقاء: خلفيات الأيقونات أفتح وأوضح */
+body.night[data-mode] .qgrid .qg{background:linear-gradient(165deg,#3560B0,#264585);border-color:rgba(182,208,255,.66)}
+body.night[data-mode] .qgrid .qg.qg-glow{background:linear-gradient(135deg,#6A628C,#2F4F96);border-color:rgba(255,223,145,.9)}
+body.night[data-mode] .qgrid .qg.qg-radio{background:linear-gradient(135deg,#2580B6,#27488A);border-color:#7FD0FF}
+body.night[data-mode] .mpanel .mgc.mini i{background:linear-gradient(160deg,#3560B0,#284A8C);box-shadow:inset 0 0 0 1px rgba(182,208,255,.45)}
+body.night[data-mode] .mpanel .mgc.mini svg{stroke:#EAF2FF}
+body.night[data-mode] .mpanel.ess .mgc.mini i{background:linear-gradient(135deg,#3A68BC,#2B4F98);box-shadow:inset 0 0 0 1.5px rgba(255,227,160,.6)}
+body.night[data-mode] .mpanel.ess .mgc.mini svg{stroke:var(--lit)}
+body.night[data-mode] .mpanel.ess .mgc.mini svg.wmi,body.night[data-mode] .mpanel .mgc.mini svg.wmi{stroke:none}
+body.night[data-mode] .qxquick button,body.night[data-mode] .qxtjrow{background:linear-gradient(160deg,#2C5196,#213D74);border-color:rgba(182,208,255,.55)}
+body.night[data-mode] .qxquick button svg{stroke:#EAF2FF}
+body.night[data-mode] .qxtjrow small{color:#C9DAFF}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -9338,7 +9379,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
 
   /* ---------- ترتيب كروت الرئيسية وإخفاؤها ---------- */
   const HM_DEF = ['bd', 'women', 'fast', 'ram', 'fri', 'games', 'draw', 'virtue', 'story', 'radio', 'wird'];
-  const HM_NAME = { bd: 'وقفة مع العمر (يوم ميلادك فقط)', women: 'خاص بي', fast: 'صيامي', ram: 'رمضان', fri: 'الجمعة', games: 'الألعاب', draw: 'لوّن لوحتك', virtue: 'حديث اليوم', story: 'قصة اليوم (الهمم الدعوية)', radio: 'الإذاعة والتلاوات والرقية', wird: 'أكمل وردك (ختمتي)' };
+  const HM_NAME = { bd: 'وقفة مع العمر (يوم ميلادك فقط)', women: 'النساء', fast: 'صيامي', ram: 'رمضان', fri: 'الجمعة', games: 'الألعاب', draw: 'لوّن لوحتك', virtue: 'حديث اليوم', story: 'قصة اليوم (الهمم الدعوية)', radio: 'الإذاعة والتلاوات والرقية', wird: 'أكمل وردك (ختمتي)' };
   const hmOrder = () => { const o = ((S.hm && S.hm.o) || []).filter((x) => HM_DEF.includes(x)); HM_DEF.forEach((x) => { if (!o.includes(x)) o.push(x); }); return o; };
   const hmHidden = (id) => (S.hm && S.hm.h && id in S.hm.h ? !!S.hm.h[id] : id === 'radio');
   function homeCardsHTML(h) {
@@ -9381,12 +9422,18 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     ['share', 'شارك', '<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>'],
   ];
   const QG_MOSQUE_ICON = '<path d="M12 2v3M9 9a3 3 0 0 1 6 0v3H9zM4 21V11l3-2 2 2v10M18 21V11l-2-2-2 2v10M2 21h20"/>';
-  const QG_SOHBA_ICON = '<path d="M2 23V11.5C2 6.6 8.2 5 12 2.4c3.8 2.6 10 4.2 10 9.1V23z" fill="#1B3A32" stroke="#C9962E" stroke-width=".9"/><path d="M4.6 21.8H19.4" stroke="#C9962E" stroke-width=".9"/><g fill="none" stroke="#F2C45A"><path d="M6.8 20.3H15.4" stroke-width="1.5"/><path d="M9 18.1 16.6 18.8" stroke-width="1.9"/><path d="M8.9 17.6C8.4 15.2 9 12.9 10.6 11.6" stroke-width="2.6"/></g><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#1B3A32" stroke-width="2"/><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#F2C45A" stroke-width="1"/><circle cx="12.1" cy="9.1" r="1.9" fill="#F2C45A" stroke="none"/><path d="M10.2 8.5C10.3 6.2 13.9 6.3 14.1 8.9z" fill="#FFF8E6" stroke="none"/><circle class="fin" cx="12" cy="1.3" r="1.1"/><path class="sig g1" d="M9.2 3.4a3.4 3.4 0 0 1 0-3.6M14.8 3.4a3.4 3.4 0 0 0 0-3.6"/><path class="sig g2" d="M6.8 4.4a6 6 0 0 1 0-5.4M17.2 4.4a6 6 0 0 0 0-5.4"/>'; /* مسجد وبداخله مصلٍّ خاشع في جلسة الصلاة، وإشارة تخرج من أعلاه */
-  const QG_WOMEN_ICON = womenEmblem('#1B3A32', '#F2C45A', '#A87A22');
+  /* مئذنة فوق قمة الأيقونتين (صحبة والنساء) بدل موجات الإشارة، بطلب 30 ديسمبر 2026 */
+  const QG_MINARET = '<g class="mnr" fill="#F2C45A" stroke="#A87A22" stroke-width=".3" stroke-linejoin="round">'
+    + '<path d="M10.7 3.1V-.7h2.6v3.8z"/><rect x="9.2" y="-1.7" width="5.6" height="1.2" rx=".35"/>'
+    + '<path d="M11.1-1.7v-2h1.8v2z"/><path d="M10.3-3.6C11.5-4 12-4.8 12-6c0 1.2.5 2 1.7 2.4z"/><circle cx="12" cy="-6.2" r=".65"/>'
+    + '<path d="M11.55 1.7V.7a.45.45 0 0 1 .9 0v1z" fill="#1B3A32" stroke="none"/></g>';
+  const QG_MN_BOX = '0 -7.2 24 31.2';
+  const QG_SOHBA_ICON = '<path d="M2 23V11.5C2 6.6 8.2 5 12 2.4c3.8 2.6 10 4.2 10 9.1V23z" fill="#1B3A32" stroke="#C9962E" stroke-width=".9"/><path d="M4.6 21.8H19.4" stroke="#C9962E" stroke-width=".9"/><g fill="none" stroke="#F2C45A"><path d="M6.8 20.3H15.4" stroke-width="1.5"/><path d="M9 18.1 16.6 18.8" stroke-width="1.9"/><path d="M8.9 17.6C8.4 15.2 9 12.9 10.6 11.6" stroke-width="2.6"/></g><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#1B3A32" stroke-width="2"/><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#F2C45A" stroke-width="1"/><circle cx="12.1" cy="9.1" r="1.9" fill="#F2C45A" stroke="none"/><path d="M10.2 8.5C10.3 6.2 13.9 6.3 14.1 8.9z" fill="#FFF8E6" stroke="none"/>' + QG_MINARET;
+  const QG_WOMEN_ICON = womenEmblem('#1B3A32', '#F2C45A', '#A87A22') + QG_MINARET;
   const QG_LOCK_ICON = '<g class="lk"><circle cx="19" cy="18.6" r="5" fill="#4B5560" stroke="#fff" stroke-width=".8"/><rect x="16.7" y="18" width="4.6" height="3.5" rx=".7" fill="#fff" stroke="none"/><path d="M17.600 18v-1.1a1.400 1.400 0 0 1 2.8 0V18" fill="none" stroke="#fff" stroke-width=".8"/></g>';
   function womenTileHTML() {
     const open = womenAllowed();
-    return '<button class="qg qg-women' + (open ? '' : ' locked') + '" data-act="wTile" aria-label="' + (open ? 'قسم النساء' : 'قسم النساء (مقفل)') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="wf">' + QG_WOMEN_ICON + '</g>' + (open ? '' : QG_LOCK_ICON) + '</svg><span>النساء</span></button>';
+    return '<button class="qg qg-women' + (open ? '' : ' locked') + '" data-act="wTile" aria-label="' + (open ? 'قسم النساء' : 'قسم النساء (مقفل)') + '"><svg class="mnsvg" viewBox="' + QG_MN_BOX + '" aria-hidden="true"><g class="wf">' + QG_WOMEN_ICON + '</g>' + (open ? '' : QG_LOCK_ICON) + '</svg><span>النساء</span></button>';
   }
   /* أيقونة «في اجتماع»: جرس مع خط قطري (كتم مؤقت)، لتظهر بجانب «مساجد قريبة» بدل شريط الرئيسية المنفصل (طلب صريح 29 ديسمبر 2026) */
   const QG_MEET_ICON = '<path d="M18 8.5a6 6 0 0 0-10.2-4.3M6 8.5v3.5l-2.5 4h15"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/><path d="M3 3l18 18"/>';
@@ -9401,7 +9448,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     const mosqueBtn = '<button class="qg" data-act="m_mosques" data-v="mosques"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_MOSQUE_ICON + '</svg><span>مساجد قريبة</span></button>';
     const meetBtn = '<button class="qg" data-act="hgo" data-v="meet"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_MEET_ICON + '</svg><span>في اجتماع</span></button>';
     /* صحبة: توهّج ذهبي بلون الأبليكيشن. الإذاعة: رجعت لونها الأزرق المميز زي الأول، بموجة ترددات خفيفة بدل التوهّج الموحّد (طلب صريح 28 ديسمبر 2026 مساءً) */
-    const sohbaBtn = '<button class="qg qg-glow qg-wide" data-act="hgo" data-v="sohba"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><span>صحبة</span></button>';
+    const sohbaBtn = '<button class="qg qg-glow qg-wide" data-act="hgo" data-v="sohba"><svg class="mnsvg" viewBox="' + QG_MN_BOX + '" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><span>صحبة</span></button>';
     const tiles = QG.map((q) => '<button class="qg' + (q[0] === 'radio' ? ' qg-radio' : '') + '" data-act="hgo" data-v="' + q[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + q[2] + '</svg><span>' + q[1] + '</span></button>');
     /* 15 بندا على 4 أعمدة: صحبة بعرض مربعين في وسط الصف الأول بين الإذاعة والنساء، ثم 3 صفوف كاملة */
     return '<div class="qgrid">' + tiles[0] + sohbaBtn + womenTileHTML() + tiles.slice(1).join('') + mosqueBtn + meetBtn + '</div>';
@@ -10325,7 +10372,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     }
   }
   function featSettingsHTML() {
-    return ((S.gender === 'f' && (S.age || 0) >= 9 && S.w && S.w.hide) ? '<div class="sec"><h3>كرت «خاص بي»</h3><p>مخفي الآن، وإيقاف تذكير الصلاة أيام الدورة متوقف.</p><button class="btn ghost" data-act="wShow">إظهاره</button></div>' : '') + '<div class="sec"><h3>تذكيرات الجمعة</h3><p>قبل الجمعة بقليل: تجهّز، سورة الكهف، وساعة الإجابة.</p><button class="btn ghost" data-act="toggle" data-key="friRem">' + (S.friRem !== false ? 'مفعّلة، اضغط لإيقافها' : 'متوقفة، اضغط لتشغيلها') + '</button></div>'
+    return ((S.gender === 'f' && (S.age || 0) >= 9 && S.w && S.w.hide) ? '<div class="sec"><h3>قسم «النساء»</h3><p>مخفي الآن، وإيقاف تذكير الصلاة أيام الدورة متوقف.</p><button class="btn ghost" data-act="wShow">إظهاره</button></div>' : '') + '<div class="sec"><h3>تذكيرات الجمعة</h3><p>قبل الجمعة بقليل: تجهّز، سورة الكهف، وساعة الإجابة.</p><button class="btn ghost" data-act="toggle" data-key="friRem">' + (S.friRem !== false ? 'مفعّلة، اضغط لإيقافها' : 'متوقفة، اضغط لتشغيلها') + '</button></div>'
       + '<div class="sec"><h3>رمضان</h3><p>السحور والإفطار وثلث الليل الأخير والتراويح. الوضع التلقائي يعتمد تقويم أم القرى، وقد يختلف يومًا عن الرؤية في بلدك.</p><div class="seg"><button data-act="set" data-key="ramMode" data-val="auto" aria-pressed="' + (S.ramMode === 'auto') + '">تلقائي</button><button data-act="set" data-key="ramMode" data-val="on" aria-pressed="' + (S.ramMode === 'on') + '">مفعّل الآن</button><button data-act="set" data-key="ramMode" data-val="off" aria-pressed="' + (S.ramMode === 'off') + '">متوقف</button></div>'
       + '<button class="btn ghost" data-act="toggle" data-key="ramRem" style="margin-top:8px">' + (S.ramRem !== false ? 'تذكيرات رمضان مفعّلة، اضغط لإيقافها' : 'تذكيرات رمضان متوقفة، اضغط لتشغيلها') + '</button></div>';
   }
@@ -10416,7 +10463,8 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
   function mshare() { return qv && qv.p ? qv.p : 1; }
 
   /* ---------- الصفحتان المتقابلتان (كمصحف ورقي: الزوجية يسارًا والفردية يمينًا، وصفحة ١ وحدها يمينًا) ---------- */
-  const mSpreadPages = (p) => (p <= 1 ? [null, 1] : p % 2 === 0 ? [p, p + 1 <= MP_N ? p + 1 : null] : [p - 1, p]);
+  /* [يسار، يمين]: الصفحة الفردية يمينًا والزوجية التالية يسارها، كالمصحف المطبوع (الفاتحة تقابل أول البقرة) */
+  const mSpreadPages = (p) => { const o = p % 2 ? p : p - 1; return [o + 1 <= MP_N ? o + 1 : null, o]; };
   function mSpread() { const m = qs().sp || 'auto'; if (m === '1') return false; if (m === '2') return true; const w = window.innerWidth, r = w / Math.max(1, window.innerHeight - 130); return r >= 1.22 || (w >= 600 && r >= 0.9); }
 
   /* ---------- تحديد الآية عند الضغط: علامات نهاية الآيات مقيسة من صور المصحف نفسها (MP_MK) ---------- */
@@ -10895,8 +10943,8 @@ const MP_MK = '0.248;1.206;2.377;2.161;3.239;4.349;6.273|1.1679;2.1678;3.1569;4.
         if (next < 0) { toast('ظهرت كل آيات الصفحة. اسحب للصفحة التالية.'); return true; }
         qv.rv.open[next] = 1; qxRefresh(); return true;
       }
-      case 'qnext': { const sp = qv._sp ? mSpreadPages(qv.p) : [qv.p], n = (sp[1] || sp[0]) + 1; if (n <= MP_N) mGo(n); return true; }
-      case 'qprev': { const sp = qv._sp ? mSpreadPages(qv.p) : [qv.p], n = (sp[0] || sp[1]) - 1; if (n >= 1) mGo(n); return true; }
+      case 'qnext': { const sp = qv._sp ? mSpreadPages(qv.p) : [qv.p], n = (sp[0] || sp[1]) + 1; if (n <= MP_N) mGo(n); return true; }
+      case 'qprev': { const sp = qv._sp ? mSpreadPages(qv.p) : [qv.p], n = (sp[1] || sp[0]) - 1; if (n >= 1) mGo(n); return true; }
       case 'qcopy': { const A = qv.ay; if (!A) return true; const t = ayahText(A.s, A.a) + ' ﴿' + ar(A.a) + '﴾ [سورة ' + SN[A.s] + ']'; try { navigator.clipboard.writeText(t).then(() => toast('نُسخت الآية'), () => toast('تعذّر النسخ')); } catch (e) { toast('تعذّر النسخ'); } qv.sheet = null; renderApp(); return true; }
       case 'qindex': qv.sheet = 'index'; qv.iseg = d.seg || 'sur'; qv.q = ''; renderApp(); return true;
       case 'qiseg': qv.iseg = d.v; qv.q = ''; renderApp(); return true;
@@ -11604,7 +11652,7 @@ function qrReadGray(g, W, H) {
    الخادم: Cloudflare Worker + D1 بحساب المالك (family-server/). كل شيء يعمل بلا حسابات: مفتاح عشوائي طويل لكل جهاز. */
 const FAM_API = 'https://sohba-family.sohbah-app.workers.dev';
 const FAM_PK = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-const SOHBA_DL = 'https://github.com/sohbah-app/sohba/releases/download/test/Sohba-test.apk';
+const SOHBA_DL = 'https://sohbah-app.github.io/sohba/get/'; /* صفحة تحميل دائمة تناسب كل جهاز (pwa/get) */
 const FAM_PN = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
 let F = store.get('qurra.fam', null) || { role: '' };
 F.wh = F.wh || {};
@@ -13038,8 +13086,8 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
     const it = [...(edOwner() ? [['studio', 'استوديو التطبيق', 'عدّل الألوان والنصوص والأقسام بنفسك'], ['usage', 'عدد المستخدمين', 'عدّاد تنزيلات/استخدام بلا متجر']] : []), ['ctl', 'التحكم في كل شيء', 'شغّل أو أوقف أي تذكير أو صوت من مكان واحد'], ['upd', 'تحديث التطبيق', 'تحقق من نسخة جديدة وحدّث بضغطة واحدة'], ['evlog', 'سجل الأصوات والأحداث', 'عدّاد الثواني وكل ما حدث، تنسخه وترسله'], ['taat', 'طاعاتي اليوم', 'صلواتك وأذكارك ووردك'], ['ready', 'جاهزية التذكير', 'الصوت والإشعارات في الخلفية'], ['mqmode', 'كتم الهاتف وقت الصلاة', 'تلقائي بعد الأذان، ووضع المسجد بالموقع'], ...(nshList().length ? [['nsh', 'الأناشيد', 'اسمعها واضبط وقتها']] : []), ['cust', 'منبهاتي', 'أذان أو نشيد أو نص تذكير في ساعتك'], ['qibla', 'القبلة', 'اتجاه الكعبة من موقعك'], ['hijri', 'التقويم الهجري', 'مع المناسبات'], ['tasbih', 'السبحة', 'عدّاد إلكتروني'], ['fasts', 'صيامي', 'تذكير وتقارير'], ['duha', 'الضحى والقيام', 'الشروق والإشراق وقيام الليل'], ['eid', 'العيدان', 'المواعيد والتكبير'], ['dawa', 'فضل الدعوة', 'وسنّة حسنة تبقى'], ['radio', 'الإذاعة والتلاوات', 'بث مباشر وتلاوات القرّاء'], ['ruqyah', 'الرقية الشرعية', 'مكتوبة ومسموعة من الكتاب والسنة'], ...(S.mode === 'adult' ? [['journey', 'رحلتي نحو الحرمين', 'محطات وأوسمة هادئة']] : []), ['mosques', 'مساجد قريبة', 'تفتح خريطة هاتفك'], ['umrah', 'العمرة', 'خطوات وعدّاد الطواف والسعي'], ['hajj', 'الحج', 'المناسك يومًا بيوم'], ['share', 'شارك التطبيق', 'صدقة جارية'], ['dlqr', 'رمز تحميل صحبة', 'رمز QR ثابت يحمّل أحدث نسخة، لا يتغيّر مع التحديثات'], ['settings', 'الإعدادات', 'الصوت والأوقات']];
     it.push(['fam', 'متابعة الأسرة', 'تابع صلاة أولادك أو اربط هاتفك بأسرتك']);
     it.push(['frd', 'صُحبة', g('اربط أصحابك', 'اربطي صديقاتك') + ' برمز دائم، ورنّوا لبعض وقت الفجر والقيام']);
-    if (womenOn()) it.splice(3, 0, ['mine', 'خاص بي', 'للسيدات وحدهن']);
-    else if (S.gender === 'f' && (S.age || 0) >= 9 && S.w && S.w.hide) it.splice(3, 0, ['wshow', 'خاص بي (مخفي)', 'اضغط لإظهاره من جديد']);
+    if (womenOn()) it.splice(3, 0, ['mine', 'النساء', 'للسيدات وحدهن']);
+    else if (S.gender === 'f' && (S.age || 0) >= 9 && S.w && S.w.hide) it.splice(3, 0, ['wshow', 'النساء (مخفي)', 'اضغط لإظهاره من جديد']);
     return it;
   }
   const tileAct = (id) => (id === 'wshow' ? 'wShow' : /^(mosques|share|settings|nsh|cust)$/.test(id) ? 'm_' + id : 'mopen');
@@ -13101,7 +13149,7 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
     const ic = { mosques: 'mosque', settings: 'gear', wshow: 'mine', studio: 'gear', ctl: 'gear', sched: 'cust', evlog: 'taat', mqmode: 'mosque', usage: 'gear' };
     /* أسماء قصيرة للمربعات حتى تتساوى الأسطر؛ الشرح الكامل يبقى في البحث وداخل كل صفحة */
     const SH = { mqmode: 'وضع المسجد', fam: 'متابعة الأسرة', frd: 'صُحبة', taat: 'طاعاتي', hijri: 'التقويم', journey: 'رحلة الحرمين', radio: 'الإذاعة', ruqyah: 'الرقية', ctl: 'التحكم', ready: 'جاهزية التذكير', upd: 'التحديث', share: 'شارك التطبيق', dlqr: 'رمز التحميل', evlog: 'سجل الأصوات', wshow: 'خاص بي (مخفي)' };
-    const tile = (x) => '<button class="mgc mini" data-act="' + tileAct(x[0]) + '" data-v="' + x[0] + '"' + (x[0] === 'wshow' ? ' style="opacity:.6"' : '') + '><i><svg viewBox="0 0 24 24" aria-hidden="true">' + MI[ic[x[0]] || x[0]] + '</svg></i><b>' + (SH[x[0]] || x[1]) + '</b></button>';
+    const tile = (x) => '<button class="mgc mini" data-act="' + tileAct(x[0]) + '" data-v="' + x[0] + '"' + (x[0] === 'wshow' ? ' style="opacity:.6"' : '') + '><i>' + (x[0] === 'mine' || x[0] === 'wshow' ? '<svg class="wmi" viewBox="' + QG_MN_BOX + '" aria-hidden="true">' + QG_WOMEN_ICON + '</svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true">' + MI[ic[x[0]] || x[0]] + '</svg>') + '</i><b>' + (SH[x[0]] || x[1]) + '</b></button>';
     const panel = (title, list, cls) => (list.length ? '<section class="mpanel ' + cls + '">' + (title ? '<h4>' + title + '</h4>' : '') + '<div class="mpg' + (list.length === 2 ? ' two' : '') + '">' + list.map(tile).join('') + '</div></section>' : '');
     const panels = custom ? panel('', it0, '') : GR.map((g, gi) => panel(g[0], it0.filter((x) => gOf(x[0]) === gi).sort((a, b) => g[1].indexOf(a[0]) - g[1].indexOf(b[0])), gi === 0 ? 'ess' : '')).join('');
     return '<div class="wrap"><div class="top"><div class="brand">المزيد<small data-act="edKnock">' + APP + ' · بلا إعلانات وبلا حسابات</small></div></div>'
@@ -13120,7 +13168,7 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
   /* صفحة «صُحبة» الموحدة: تجمع متابعة الأسرة وصُحبة الأصحاب خلف أيقونة مربّعة واحدة في الرئيسية (طلب صريح 28 ديسمبر 2026) */
   function sohbaHubHTML() {
     return '<div class="wrap fam">' + backBar('صُحبة', 'ربط الأصحاب ومتابعة الأسرة') + '<div class="mgrid">'
-      + '<button class="mgc" data-act="hgo" data-v="frd"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><b>صُحبة الأصحاب</b><small>رنّة الفجر والقيام مع أصحابك</small></button>'
+      + '<button class="mgc" data-act="hgo" data-v="frd"><svg viewBox="' + QG_MN_BOX + '" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><b>صُحبة الأصحاب</b><small>رنّة الفجر والقيام مع أصحابك</small></button>'
       + '<button class="mgc" data-act="hgo" data-v="fam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.4c3 0 5.5 2 5.5 5.2"/></svg><b>متابعة الأسرة</b><small>تابع صلاة أولادك، أو اربط جهازك بأسرتك</small></button>'
       + '</div></div>';
   }
@@ -13138,7 +13186,7 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
   /* رمز تحميل ثابت (28 ديسمبر 2026): رابط release/latest لا يتغيّر مع التحديثات، يصلح لطباعته أو مشاركته مرة واحدة للأبد. */
   function dlqrHTML() {
     let qr = ''; try { qr = qrSvg(SOHBA_DL, 230); } catch (e) { /* تجاهل */ }
-    return '<div class="wrap fam">' + backBar('رمز تحميل صحبة', 'ثابت لا يتغيّر مع كل تحديث') + '<div class="sec finv"><p>أرِ هذا الرمز لأي شخص يريد تحميل «صحبة» (أندرويد)، أو شاركه معه. يحمّل دائمًا أحدث نسخة، فلا تحتاج لتغييره بعد كل تحديث.</p><div class="fqr">' + qr + '</div></div><div class="btns"><button class="btn ghost" data-act="dlqrCopy">نسخ الرابط</button><button class="btn" data-act="dlqrShare">مشاركة</button></div><p class="note">هذا للأندرويد. نسخة الآيفون/الويب تُفتح مباشرة من رابط الموقع، ونسخة ويندوز من ملف التثبيت.</p></div>';
+    return '<div class="wrap fam">' + backBar('رمز تحميل صحبة', 'ثابت لا يتغيّر مع كل تحديث') + '<div class="sec finv"><p>أرِ هذا الرمز لأي شخص يريد تحميل «صحبة»، أو شاركه معه. يفتح صفحة تحميل تناسب جهازه، ولا يتغيّر مع التحديثات.</p><div class="fqr">' + qr + '</div></div><div class="btns"><button class="btn ghost" data-act="dlqrCopy">نسخ الرابط</button><button class="btn" data-act="dlqrShare">مشاركة</button></div><p class="note">يعمل مع أندرويد وآيفون وويندوز.</p></div>';
   }
   /* مشاركة النص عبر قائمة المشاركة الكاملة في أندرويد (تليجرام، درايف، رسائل…)؛ داخل غلاف أندرويد لا يوجد navigator.share.
      ترجع true إن بدأت المشاركة، وإن فشلت (نسخة قديمة بلا الدالة) تنفّذ fb كحل بديل. */
@@ -14629,7 +14677,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 189;
+const APP_BUILD = 190;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -14948,7 +14996,7 @@ function taatAct(a, d) {
 }
 
   /* ======================================================================
-     «خاص بي» للسيدات (من سن 9) و«صيامي» للجميع، مع التقارير الشهرية والسنوية.
+     «النساء» للسيدات (من سن 9) و«صيامي» للجميع، مع التقارير الشهرية والسنوية.
      كل البيانات على جهاز المستخدم فقط (S.w للدورة، S.fl/S.fe/S.fp للصيام).
      لا يحكم التطبيق في الحيض والاستحاضة: يسجّل ما تكتبه السيدة ويحسب الأيام.
      ====================================================================== */
@@ -15073,7 +15121,7 @@ function taatAct(a, d) {
   const backBar = (t, sub) => '<div class="top"><div class="brand">' + t + '<small>' + sub + '</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>';
   const srcLine = (s, sn) => '<small class="msrc">' + (sn ? '<em class="sn">من السنن</em>' : '') + s + '</small>';
 
-  /* ---------- كرت «خاص بي» ---------- */
+  /* ---------- قسم «النساء» ---------- */
   const WRULES = [
     ['الصلاة والصيام', 'في أيام الحيض لا تصلّين ولا تصومين. وتقضين الصيام ولا تقضين الصلاة.', 'رواه مسلم (حديث عائشة)، وفي البخاري (حديث أبي سعيد): أليس إذا حاضت لم تصلِّ ولم تصم.'],
     ['الذكر والدعاء', 'مشروعان وفيهما خير كثير: التسبيح والاستغفار والدعاء والصلاة على النبي ﷺ. وأمر النبي ﷺ بخروج الحُيَّض يوم العيد ليشهدن الخير ودعوة المسلمين، وقال لعائشة وهي حائض في الحج: افعلي ما يفعل الحاج غير ألا تطوفي بالبيت حتى تطهري.', 'متفق عليه (حديث أم عطية، وحديث عائشة).'],
@@ -15106,7 +15154,7 @@ function taatAct(a, d) {
     const set = '<div class="sec"><h3>الخصوصية والإعدادات</h3><p>كل ما تكتبينه محفوظ على هذا الجهاز فقط، بلا حساب ولا إرسال لأي جهة. ومسح بيانات المتصفح يمسحه.</p>'
       + '<div class="chk">' + chk('wPause', w.pause !== false, 'أوقفي تذكير الصلاة تلقائيًا أيام الدورة') + chk('wDhikr', w.remDhikr !== false, 'ذكّريني بالذكر والدعاء في هذه الأيام') + '</div>'
       + '<div class="btns"><button class="btn ghost" data-act="wHide">إخفاء هذا الكرت</button></div></div>';
-    return '<div class="wrap">' + backBar('خاص بي', 'يظهر لكِ وحدكِ') + '<svg class="whero" viewBox="0 0 24 24" aria-hidden="true">' + womenEmblem('#FBF3DF', '#D9A441', '#8A621A') + '</svg>' + st + pausedNote + quick + form + pred + (hist ? '<div class="sec"><h3>تسجيلاتي</h3>' + hist + '</div>' : '') + qd + rules + set + '</div>';
+    return '<div class="wrap">' + backBar('النساء', 'يظهر لكِ وحدكِ') + '<svg class="whero" viewBox="0 0 24 24" aria-hidden="true">' + womenEmblem('#FBF3DF', '#D9A441', '#8A621A') + '</svg>' + st + pausedNote + quick + form + pred + (hist ? '<div class="sec"><h3>تسجيلاتي</h3>' + hist + '</div>' : '') + qd + rules + set + '</div>';
   }
   function wFormHTML() {
     const cal = wf.cal, ty = todayY(), hy = hnow().y;
@@ -15194,7 +15242,7 @@ function taatAct(a, d) {
       out.push({ id: 'wd3', t: W.isha + 40 * MIN, title: 'دعاء قبل النوم', body: 'اختمي يومكِ بالدعاء والاستغفار والصلاة على النبي ﷺ', priv: true });
     }
     const c = cycSorted().filter((x) => x.s <= dk && !x.e).pop(); if (c && kDiff(c.s, dk) === 6) out.push({ id: 'wq', t: W.dhuhr, title: 'تذكير خاص', body: 'إن انتهت دورتكِ فسجّلي ذلك ليعود تذكير الصلاة.', priv: true });
-    const pr = predict(); if (pr && w.remNext !== false && kDiff(dk, pr.next) === 2) out.push({ id: 'wp', t: W.dhuhr, title: 'تذكير خاص', body: 'افتحي كرت «خاص بي» في تبويب المزيد.', priv: true });
+    const pr = predict(); if (pr && w.remNext !== false && kDiff(dk, pr.next) === 2) out.push({ id: 'wp', t: W.dhuhr, title: 'تذكير خاص', body: 'افتحي قسم «النساء» في تبويب المزيد.', priv: true });
     return out;
   }
   function fastEvents(ymd, dk, W) {
@@ -15226,7 +15274,7 @@ function taatAct(a, d) {
       case 'wResume': { const c = periodNow(); if (c) { c.skip = true; save(); } toast('عادت تذكيرات الصلاة.'); wRender(); return true; }
       case 'wDhikr': { const w = W0(); w.remDhikr = !(w.remDhikr !== false); save(); wRender(); return true; }
       case 'wRem': { const w = W0(); w.remNext = !(w.remNext !== false); save(); wRender(); return true; }
-      case 'wHide': { W0().hide = true; save(); mv = null; toast('أُخفي الكرت. تجدينه في «المزيد» باسم «خاص بي (مخفي)». وتوقّف إيقاف التذكير التلقائي.'); renderApp(); return true; }
+      case 'wHide': { W0().hide = true; save(); mv = null; toast('أُخفي الكرت. تجدينه في «المزيد» باسم «النساء (مخفي)». وتوقّف إيقاف التذكير التلقائي.'); renderApp(); return true; }
       case 'wShow': { W0().hide = false; save(); renderApp(); return true; }
       /* مربع «النساء» في الرئيسية (تحديث 187): يفتح للنساء فقط، ومقفل عند الرجال */
       case 'wTile': {
@@ -15244,7 +15292,7 @@ function taatAct(a, d) {
         const nx = order[(order.indexOf(cur) + 1) % order.length]; if (nx) S.fl[k] = nx; else delete S.fl[k]; if (S.ram && S.ram[k]) S.ram[k].fast = nx === 'ram'; save(); renderApp(); return true;
       }
       case 'fRam': { const k = d.k, s = dayState(k); S.fl = S.fl || {}; S.fe = S.fe || {};
-        if (k > todayK()) return true; if (s === 'p') { toast('هذا اليوم من أيام دورتكِ المسجّلة. غيّريه من «خاص بي».'); return true; }
+        if (k > todayK()) return true; if (s === 'p') { toast('هذا اليوم من أيام دورتكِ المسجّلة. غيّريه من «النساء».'); return true; }
         if (s === 'f') { delete S.fl[k]; if (S.ram && S.ram[k]) S.ram[k].fast = false; S.fe[k] = 1; } else if (s === 'm') { delete S.fe[k]; } else { S.fl[k] = 'ram'; }
         save(); renderApp(); return true; }
       case 'fYear': { const hy = hnow(); const cur = fvY || (hy.m >= 9 ? hy.y : hy.y - 1); fvY = Math.min(hy.y, cur + Number(d.v)); renderApp(); return true; }
