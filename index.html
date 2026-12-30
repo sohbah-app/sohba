@@ -2140,6 +2140,19 @@ body.desk .thirds,body.desk .vsec{margin-top:12px}
 .ctl .cr .ayt{font-size:1.02em;line-height:1.9}
 .ctl .cr .ayb{flex:0 0 auto;min-width:104px;white-space:nowrap}
 
+/* 208: نسخة الكمبيوتر — القايمة كلها ظاهرة على شاشة اللابتوب، والتنبيه لا يغطي العنوان، وصفوف الأذان متساوية */
+@media (max-height:820px){
+  body.desk #desk{padding-block:6px;gap:3px}
+  body.desk #desk .dklogo{font-size:20px;line-height:1.3;padding:0 10px}
+  body.desk #desk .dkls,body.desk #desk .dkend{gap:0}
+  body.desk #desk .dkend{padding-top:3px}
+  body.desk #desk button{min-height:31px;padding-block:0;font-size:14px}
+  body.desk #desk button svg{width:19px;height:19px}
+}
+@media (max-height:660px){body.desk #desk button{min-height:29px;font-size:13.5px}}
+body.desk:not(.deskread) .banner{top:auto;bottom:110px;inset-inline-start:auto;inset-inline-end:16px;margin:0;width:320px;max-width:calc(100% - var(--dkw) - 32px)}
+body.desk .slot.adh>b{display:block;min-height:26px}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -15379,7 +15392,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 207;
+const APP_BUILD = 208;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
