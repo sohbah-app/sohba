@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>صحبة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F6B3F">
@@ -1887,6 +1888,17 @@ body.night[data-mode] .qgrid .qg.qg-radio{border-color:#7FD0FF}
 body.night .wjudge .wv{background:#26355C;color:#fff}
 .ftel{width:100%;box-sizing:border-box;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink);font:600 15px var(--font)}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* ===== تحديث 194: رنّة الويب ===== */
+.fsteps{margin:6px 0;padding-inline-start:22px;line-height:2}
+.btn[disabled]{opacity:.5}
+#frdAlert{position:fixed;inset:0;z-index:2000;background:#0F6B3F;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#frdAlert .fa-in{width:100%;max-width:360px}
+#frdAlert .fa-bell{font-size:72px}
+#frdAlert h2{margin:8px 0;font-size:24px;color:#fff}
+#frdAlert p{font-size:18px;margin:0 0 22px}
+#frdAlert .btn{width:100%;margin-top:10px;background:#fff;color:#0F6B3F;border-color:#fff}
+#frdAlert .btn.ghost{background:transparent;color:#fff}
 
 </style>
 </head>
@@ -12084,7 +12096,7 @@ async function frdRing(pid, all) {
   frdBusy = false;
   if (r.j && r.j.ok) {
     if (all) toast(r.j.sent ? ('رنّ عند ' + ar(r.j.sent) + ' من ' + g('أصحابك', 'صديقاتك') + ' ✓' + (r.j.offline ? (' · ' + ar(r.j.offline) + ' غير متاحين الآن') : '')) : ('لا أحد من ' + g('أصحابك', 'صديقاتك') + ' متاح لاستقبال الرنّة الآن.'));
-    else toast(r.j.sent ? 'وصلت الرنّة ✓' : (g('صاحبك', 'صديقتك') + ' ' + g('لم يفتح', 'لم تفتح') + ' التطبيق بعد منذ تفعيل الرنّة، فلم تصله الرنّة الآن.'));
+    else toast(r.j.sent ? 'وصلت الرنّة ✓' : (g('صاحبك', 'صديقتك') + ' ' + g('لم يفتح', 'لم تفتح') + ' استقبال الرنّة بعد، فلم تصل. ' + g('افتح', 'افتحي') + ' معه صفحة «صُحبة» وفعّلا الاستقبال.'));
   } else toast(FRD_ERR[(r.j && r.j.err) || 'net'] || 'تعذّرت الرنّة.');
   renderApp();
 }
@@ -12133,7 +12145,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && frd
 function frdSoundHTML() {
   return '<div class="sec frds"><h3>صوت الرنّة</h3><p class="hint">اضغط المربع لتختاره وتسمعه.</p><div class="frdsg">'
     + Object.keys(FRD_SN).map((k) => '<button class="nslt" data-act="frdSetSound" data-v="' + k + '" aria-pressed="' + (frdSound === k) + '"><b>' + FRD_SN[k] + '</b><small>' + FRD_SUB[k] + '</small></button>').join('')
-    + '</div><p class="note">توصيل الرنّة لموبايل صاحبك لسه تحت التجهيز.</p></div>';
+    + '</div><p class="note">هذا الصوت يرنّ على أندرويد. الآيفون يصله إشعار بصوته العادي.</p></div>';
 }
 function frdPreview(k) {
   stopAudio();
@@ -12194,7 +12206,7 @@ function frdTest() {
 let frdTel = store.get('qurra.frdTel', []), frdTelMsg = '';
 function frdTelHTML() {
   const rows = frdTel.map((x, i) => '<div class="fcard"><b>' + esc(x.n) + '</b><div class="btns"><a class="btn" href="tel:' + esc(x.t) + '">📞 ' + g('رنّ عليه', 'رنّي عليها') + '</a><button class="btn ghost" data-act="frdTelDel" data-i="' + i + '">إزالة</button></div></div>').join('');
-  return '<div class="sec"><h3>' + g('صاحبك على آيفون؟', 'صديقتك على آيفون؟') + '</h3><p class="hint">' + g('احفظ رقمه هنا، وفي وقت الفجر اضغط «رنّ عليه» ودعه يرنّ ثم أغلق.', 'احفظي رقمها هنا، وفي وقت الفجر اضغطي «رنّي عليها» ودعيه يرنّ ثم أغلقي.') + '</p>' + rows
+  return '<div class="sec"><h3>' + g('صاحبك على آيفون؟', 'صديقتك على آيفون؟') + '</h3><p class="hint">' + g('احفظ رقمه هنا، وفي وقت الفجر اضغط «رنّ عليه» ودعه يرنّ ثم أغلق. وإن كان آيفونه صامتًا فالإشعار لا يُسمع، والمكالمة هي التي ترنّ.', 'احفظي رقمها هنا، وفي وقت الفجر اضغطي «رنّي عليها» ودعيه يرنّ ثم أغلقي. وإن كان آيفونها صامتًا فالإشعار لا يُسمع، والمكالمة هي التي ترنّ.') + '</p>' + rows
     + '<input type="text" id="frdTelName" class="ftel" placeholder="الاسم" maxlength="30" aria-label="الاسم"><input type="tel" id="frdTelNum" class="ftel" dir="ltr" placeholder="+20…" maxlength="20" aria-label="رقم الهاتف"><div class="btns"><button class="btn ghost" data-act="frdTelAdd">حفظ الرقم</button></div>' + (frdTelMsg ? '<p class="hint">' + esc(frdTelMsg) + '</p>' : '')
     + '<details class="wr"><summary>كيف ترنّ المكالمة على الآيفون وهو صامت</summary><p>هذه الخطوة على الآيفون الذي سيستقبل المكالمة: من «جهات الاتصال» تُفتح صفحة المتصل ← «تعديل» ← «نغمة الرنين» ← يُفعّل «Emergency Bypass» (تجاوز الطوارئ) ← «تم». بعدها ترنّ مكالمته حتى في الصامت ووضع النوم.</p></details></div>';
 }
@@ -12203,7 +12215,82 @@ function frdTelAdd() {
   if (!n || t.replace(/\D/g, '').length < 7) { frdTelMsg = 'اكتب الاسم ورقمًا صحيحًا.'; renderApp(); return; }
   frdTel.push({ n, t }); store.set('qurra.frdTel', frdTel); frdTelMsg = ''; renderApp();
 }
-function frdHTML() { return '<div class="wrap fam">' + backBar('صُحبة', 'رنّة الفجر والقيام') + frdNshPlayerHTML() + (D ? frdMainHTML() : frdChooseHTML()) + frdTelHTML() + frdSoundHTML() + frdTestHTML() + '</div>'; }
+/* ===== تحديث 194: استقبال الرنّة على نسخة الويب (آيفون مضاف للشاشة الرئيسية) بإشعارات متتالية ===== */
+let frdWebKey = '', frdWebBusy = false, frdWebNote = '', frdWebSent = false;
+const frdWebHost = () => { try { if (window.__webPushTest) return true; return location.protocol === 'https:' && /\.github\.io$/.test(location.hostname) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } };
+const frdWebHas = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const frdWebOn = () => !!store.get('qurra.frdWeb', false) && frdWebHas() && Notification.permission === 'granted';
+const frdB64 = (s) => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+async function frdWebKeyGet() {
+  if (frdWebKey || !D || !D.tok) return;
+  const r = await frdCall('/api/frd_vapid', { tok: D.tok });
+  if (r.j && r.j.ok) { frdWebKey = r.j.key; if (frdPageOn()) renderApp(); }
+}
+async function frdWebSubscribe() {
+  const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: frdB64(frdWebKey) });
+  const r = await frdCall('/api/frd_websub', { tok: D.tok, sub: sub.toJSON() });
+  if (!(r.j && r.j.ok)) throw new Error('server');
+  store.set('qurra.frdWeb', true); frdWebSent = true;
+}
+/* يُستدعى من ضغطة المستخدم مباشرة: طلب الإذن أول سطر كي يقبله الآيفون */
+function frdWebEnable() {
+  if (frdWebBusy || !D || !frdWebKey) return; const ask = Notification.requestPermission(); frdWebBusy = true; frdWebNote = 'جارٍ التفعيل…'; renderApp();
+  Promise.resolve(ask).then(async (p) => {
+    if (p !== 'granted') { frdWebNote = 'لم يُمنح إذن الإشعارات.'; return; }
+    await frdWebSubscribe(); frdWebNote = 'تم التفعيل ✓';
+  }).catch(() => { frdWebNote = 'تعذّر التفعيل. أعد المحاولة.'; }).then(() => { frdWebBusy = false; renderApp(); });
+}
+async function frdWebTest() {
+  frdWebNote = 'جارٍ الإرسال…'; renderApp();
+  try { await frdWebSubscribe(); const r = await frdCall('/api/frd_webtest', { tok: D.tok }); frdWebNote = r.j && r.j.ok ? 'أُرسلت. اخرج من التطبيق واقفل الشاشة، وستصلك إشعارات متتالية.' : 'تعذّر الإرسال. أعد التفعيل.'; }
+  catch (e) { frdWebNote = 'تعذّر الإرسال. أعد التفعيل.'; }
+  renderApp();
+}
+async function frdWebOff() {
+  store.set('qurra.frdWeb', false); frdWebNote = '';
+  try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) { /* تجاهل */ }
+  if (D) await frdCall('/api/frd_websub', { tok: D.tok, sub: null });
+  renderApp();
+}
+function frdWebHTML() {
+  if (!frdWebHost()) return '';
+  const ios = instIOS();
+  if (ios && !instStandalone()) return '<div class="sec"><h3>لتصلك الرنّة على هذا الآيفون</h3><ol class="fsteps"><li>من Safari اضغط زر المشاركة (المربع والسهم).</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>افتح صحبة من الأيقونة الجديدة، وادخل «صُحبة» وأنشئ رمزك من هناك' + (D ? ' (النسخة المضافة تبدأ برمز جديد، فأعد ربط أصحابك بها)' : '') + '.</li><li>اضغط «فعّل استقبال الرنّة».</li></ol></div>';
+  if (!D) return '';
+  if (!frdWebHas()) return ios ? '<div class="sec"><p class="note">استقبال الرنّة على الآيفون يلزمه iOS 16.4 أو أحدث. حدّث الهاتف ثم أعد المحاولة.</p></div>' : '';
+  frdWebKeyGet();
+  let h = '<div class="sec"><h3>استقبال الرنّة على هذا الجهاز</h3>';
+  if (Notification.permission === 'denied') h += '<p>الإشعارات مرفوضة لصحبة. افتح إعدادات الهاتف ← الإشعارات ← صحبة، وفعّل «السماح بالإشعارات».</p>';
+  else if (frdWebOn()) h += '<p><b>مفعّل ✓</b></p><div class="btns"><button class="btn" data-act="frdWebTest">جرّب رنّة على هذا الجهاز</button><button class="btn ghost" data-act="frdWebOff">إيقاف</button></div>';
+  else h += '<div class="btns"><button class="btn" data-act="frdWebEnable"' + (frdWebKey && !frdWebBusy ? '' : ' disabled') + '>' + (frdWebKey ? '🔔 فعّل استقبال الرنّة' : 'جارٍ التحضير…') + '</button></div>';
+  if (frdWebNote) h += '<p class="hint">' + esc(frdWebNote) + '</p>';
+  return h + '<p class="hint">تصلك كإشعارات متتالية بصوت الإشعار العادي' + (ios ? '، ولا صوت لها والهاتف على الصامت. ولتصلك وقت النوم: الإعدادات ← التركيز ← النوم ← التطبيقات ← أضف صحبة' : '') + '.</p></div>';
+}
+function frdAlert(x) {
+  if (!x || document.getElementById('frdAlert')) return;
+  const el = document.createElement('div'); el.id = 'frdAlert'; el.setAttribute('role', 'alertdialog');
+  el.innerHTML = '<div class="fa-in"><div class="fa-bell">🔔</div><h2>' + (x.test ? 'تجربة رنّة صحبة' : esc(x.from || 'صاحبك') + ' بيرنّ عليك') + '</h2><p>' + (x.kind === 'qiyam' ? 'قم لقيام الليل' : 'قم لصلاة الفجر') + '</p><button class="btn" id="faOk">✓ صحيت</button><button class="btn ghost" id="faPlay">▶ اسمع «' + FRD_SN[frdSound] + '»</button></div>';
+  document.body.appendChild(el);
+  el.querySelector('#faOk').onclick = () => { stopAudio(); el.remove(); };
+  el.querySelector('#faPlay').onclick = () => frdPreview(frdSound);
+  if (D && D.tok) frdCall('/api/frd_ack', { tok: D.tok });
+}
+/* عامل الخدمة يحفظ آخر رنّة، فتظهر الشاشة ولو فُتح التطبيق من أيقونته لا من الإشعار */
+async function frdAlertPending() {
+  try {
+    if (!('caches' in window)) return; const c = await caches.open('sohba-ring'), r = await c.match('./last-ring'); if (!r) return;
+    const x = await r.json(); await c.delete('./last-ring'); if (Date.now() - x.ts < 180000) frdAlert(x);
+  } catch (e) { /* تجاهل */ }
+}
+if (frdWebHost()) {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.t === 'ring' && !document.hidden) { frdAlert(e.data); if (window.caches) caches.open('sohba-ring').then((c) => c.delete('./last-ring')); } });
+  setTimeout(frdAlertPending, 900);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(frdAlertPending, 300); });
+  /* تجديد الاشتراك بهدوء مرة لكل فتح (قد يتغيّر بعد التحديث) */
+  setTimeout(() => { if (D && D.tok && !frdWebSent && frdWebOn()) frdWebKeyGet().then(() => frdWebKey && frdWebSubscribe()).catch(() => {}); }, 4000);
+}
+function frdHTML() { return '<div class="wrap fam">' + backBar('صُحبة', 'رنّة الفجر والقيام') + frdNshPlayerHTML() + (frdWebHost() && instIOS() && !instStandalone() ? frdWebHTML() : '') + (D ? frdMainHTML() : frdChooseHTML()) + (instIOS() && !instStandalone() ? '' : frdWebHTML()) + frdTelHTML() + frdSoundHTML() + frdTestHTML() + '</div>'; }
 function frdAct(a, d) {
   switch (a) {
     case 'frdInit': frdInit(); return true;
@@ -12219,6 +12306,9 @@ function frdAct(a, d) {
     case 'frdSetKind': frdKind = d.v === 'qiyam' ? 'qiyam' : 'fajr'; renderApp(); return true;
     case 'frdSetSound': frdSound = FRD_SN[d.v] ? d.v : 'n13'; store.set('qurra.frdSnd', frdSound); frdPreview(frdSound); sohbaNshPlaying = false; renderApp(); return true;
     case 'frdTest': frdTest(); return true;
+    case 'frdWebEnable': frdWebEnable(); return true;
+    case 'frdWebTest': frdWebTest(); return true;
+    case 'frdWebOff': frdWebOff(); return true;
     case 'frdTelAdd': frdTelAdd(); return true;
     case 'frdTelDel': frdTel.splice(+d.i, 1); store.set('qurra.frdTel', frdTel); renderApp(); return true;
     case 'frdRing1': frdRing(d.p, false); return true;
@@ -12314,7 +12404,7 @@ async function updGo() {
     try { window.open(UPD.exe || UPD_EXE_DEF, '_blank', 'noopener'); } catch (e) { location.href = UPD.exe || UPD_EXE_DEF; }
   } else {
     updUI = { st: 'web', pct: 0, msg: '' }; updRedraw();
-    try { const regs = (navigator.serviceWorker && (await navigator.serviceWorker.getRegistrations())) || []; for (const g of regs) await g.unregister(); } catch (e) { /* تجاهل */ }
+    try { const regs = (navigator.serviceWorker && (await navigator.serviceWorker.getRegistrations())) || []; for (const g of regs) { if (store.get('qurra.frdWeb', false)) await g.update(); else await g.unregister(); } } /* إلغاء التسجيل يمسح اشتراك الرنّة */ catch (e) { /* تجاهل */ }
     try { const ks = (window.caches && (await caches.keys())) || []; for (const key of ks) if (key.indexOf('qurra-shell-') === 0) await caches.delete(key); } catch (e) { /* تجاهل */ }
     location.replace(location.pathname + '?u=' + Date.now());
   }
@@ -13842,7 +13932,7 @@ function pcAlert(win, dk, stage) {
 }
 function pcHTML() {
   if (S.mode === undefined || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return '';
-  const st = pcHelper() ? (pcSt === 'ok' ? 'المساعد يعمل: يفتح صحبة وحده قبل الأذان إن كانت مغلقة (مصغّرة في شريط المهام)، وتومض أيقونتها وقت الصلاة.' : pcSt === 'bad' ? 'المساعد لا يستجيب. أعد تشغيل صحبة من ملف «تشغيل صحبة.bat».' : 'جارٍ الفحص…') : 'للحصول على الرفع التلقائي فوق كل شيء ثبّت «صحبة لويندوز» (مجلد windows في ملفات المشروع).';
+  const st = pcHelper() ? (pcSt === 'ok' ? 'المساعد يعمل: يفتح صحبة وحده قبل الأذان إن كانت مغلقة (أيقونتها بجانب الساعة)، وتنبّهك وقت الصلاة.' : pcSt === 'bad' ? 'المساعد لا يستجيب. أعد تشغيل صحبة من ملف «تشغيل صحبة.bat».' : 'جارٍ الفحص…') : 'للحصول على الرفع التلقائي فوق كل شيء ثبّت «صحبة لويندوز» (مجلد windows في ملفات المشروع).';
   const perm = 'Notification' in window ? Notification.permission : 'denied';
   return '<div class="sec"><h3>وضع الكمبيوتر أو التابلت</h3><p>للطفل الذي يستخدم كمبيوترًا أو تابلت ويندوز: تبقى الشاشة صاحية، وتنبّه النافذة وقت الصلاة ولا تُغلق إلا بنقرة «قمتُ للصلاة».</p><p class="hint">' + esc(st) + '</p>'
     + '<div class="btns"><button class="btn ghost" data-act="pcToggle" aria-pressed="' + pcOn() + '">' + (pcOn() ? 'وضع الكمبيوتر: يعمل' : 'وضع الكمبيوتر: متوقف') + '</button>'
@@ -14735,7 +14825,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 193;
+const APP_BUILD = 196;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 

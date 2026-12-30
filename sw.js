@@ -2,7 +2,7 @@
    - القشرة (index وmanifest والأيقونات): تُخزَّن عند التثبيت وتُحدَّث بهدوء في الخلفية.
    - صفحات المصحف والأصوات: تُخزَّن عند أول استخدام (لا تُحمَّل كلها دفعة واحدة).
    VERSION يُستبدل عند كل بناء، فيتجدد التخزين عند صدور نسخة جديدة. */
-const VERSION = '202612301222-a199e4c7';
+const VERSION = '202612301325-20a24f6f';
 const SHELL = 'qurra-shell-' + VERSION, MEDIA = 'qurra-media-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
@@ -34,4 +34,26 @@ self.addEventListener('fetch', (e) => {
     const net = fetch(r).then((res) => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => hit || c.match('./index.html'));
     return hit || net;
   }));
+});
+
+/* رنّة الأصحاب على الويب (تحديث 194): كل رسالة تُظهر إشعارًا، ونحفظ آخر رنّة لتعرضها الصفحة */
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data.json(); } catch (x) { /* بلا حمولة */ }
+  const kind = d.kind === 'qiyam' ? 'qiyam' : 'fajr', from = String(d.from || 'صاحبك').slice(0, 40), ring = { t: 'ring', kind, from, test: !!d.test, ts: Date.now() };
+  e.waitUntil((async () => {
+    await self.registration.showNotification(d.test ? '🔔 تجربة رنّة صحبة' : '🔔 ' + from + ' بيرنّ عليك', { body: (kind === 'qiyam' ? 'قم لقيام الليل' : 'قم لصلاة الفجر') + ' · المس لفتح صحبة', tag: 'ring-' + (d.id || 0) + '-' + (d.i || 0), icon: './icons/icon-192.png', lang: 'ar', dir: 'rtl', data: ring });
+    if (!d.i) {
+      const c = await caches.open('sohba-ring'); await c.put('./last-ring', new Response(JSON.stringify(ring)));
+      (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).forEach((w) => w.postMessage(ring));
+    }
+  })());
+});
+self.addEventListener('notificationclick', (e) => {
+  const ring = e.notification.data; e.notification.close();
+  e.waitUntil((async () => {
+    (await self.registration.getNotifications()).forEach((n) => { if (String(n.tag).indexOf('ring-') === 0) n.close(); });
+    const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (cs.length) { await cs[0].focus().catch(() => {}); if (ring) cs[0].postMessage(ring); return; }
+    await self.clients.openWindow('./?src=ring');
+  })());
 });
