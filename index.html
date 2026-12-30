@@ -886,8 +886,13 @@ body[data-font=def]{--font:'Tajawal','Cairo',system-ui,sans-serif}
 .qgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
 .qg{flex-direction:column!important;justify-content:center;gap:6px!important;padding:10px 4px!important;min-height:78px!important;text-align:center!important;font-size:12.5px!important;line-height:1.25}
 .qg svg{width:26px!important;height:26px!important}
-/* 29 ديسمبر 2026: «مساجد قريبة» و«في اجتماع» آخر بندين في الشبكة، يتمددان ليملآ الصف الأخير بتناسق بدل بقاء أحدهما وحيدا */
-.qgrid .qg:nth-last-child(-n+2):not(.qgw){grid-column:span 2}
+/* 30 ديسمبر 2026: صحبة بعرض مربعين فتكتمل الصفوف الأربعة */
+.qgrid .qg.qg-wide{grid-column:span 2}
+/* قسم النساء (تحديث 187) */
+.qg-women svg{overflow:visible;width:42px!important;height:42px!important;margin:-9px 0 -5px}
+.qg-women .wf,.qg-women .wf *{stroke-linecap:round}
+.qg-women.locked .wf{filter:grayscale(1);opacity:.55}
+.qg-women.locked span{opacity:.6}
 .focus .nx{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--hero-soft);opacity:.95}
 .week .wkh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
 .week .wkh h3{margin:0}.week .wkh span{font-size:12px;color:var(--soft)}
@@ -9340,7 +9345,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     return hmOrder().map((id) => (!hmHidden(id) ? fn[id]() : '')).join('');
   }
   function hmHTML() {
-    const o = hmOrder().filter((id) => id !== 'women' || (S.gender === 'f' && (S.age || 0) >= 9));
+    const o = hmOrder().filter((id) => id !== 'women' || (S.gender === 'f' && womenAge()));
     return '<div class="slot"><b>كروت الصفحة الرئيسية</b><em>رتّب الكروت بالأسهم، وأخفِ ما لا تحتاجه. ما تخفيه لا يُحذف، وتُرجعه من هنا في أي وقت.</em>'
       + o.map((id, i) => '<div class="gaprow"><span>' + HM_NAME[id] + '</span><div><button class="btn ghost" data-act="hmMove" data-id="' + id + '" data-d="-1" aria-label="أعلى"' + (i === 0 ? ' disabled' : '') + '>▲</button><button class="btn ghost" data-act="hmMove" data-id="' + id + '" data-d="1" aria-label="أسفل"' + (i === o.length - 1 ? ' disabled' : '') + '>▼</button>'
         + '<button class="btn ghost" data-act="hmToggle" data-id="' + id + '" aria-pressed="' + !hmHidden(id) + '">' + (hmHidden(id) ? 'مخفي' : 'ظاهر') + '</button></div></div>').join('')
@@ -9376,6 +9381,13 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   ];
   const QG_MOSQUE_ICON = '<path d="M12 2v3M9 9a3 3 0 0 1 6 0v3H9zM4 21V11l3-2 2 2v10M18 21V11l-2-2-2 2v10M2 21h20"/>';
   const QG_SOHBA_ICON = '<path d="M2 23V11.5C2 6.6 8.2 5 12 2.4c3.8 2.6 10 4.2 10 9.1V23z" fill="#1B3A32" stroke="#C9962E" stroke-width=".9"/><path d="M4.6 21.8H19.4" stroke="#C9962E" stroke-width=".9"/><g fill="none" stroke="#F2C45A"><path d="M6.8 20.3H15.4" stroke-width="1.5"/><path d="M9 18.1 16.6 18.8" stroke-width="1.9"/><path d="M8.9 17.6C8.4 15.2 9 12.9 10.6 11.6" stroke-width="2.6"/></g><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#1B3A32" stroke-width="2"/><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#F2C45A" stroke-width="1"/><circle cx="12.1" cy="9.1" r="1.9" fill="#F2C45A" stroke="none"/><path d="M10.2 8.5C10.3 6.2 13.9 6.3 14.1 8.9z" fill="#FFF8E6" stroke="none"/><circle class="fin" cx="12" cy="1.3" r="1.1"/><path class="sig g1" d="M9.2 3.4a3.4 3.4 0 0 1 0-3.6M14.8 3.4a3.4 3.4 0 0 0 0-3.6"/><path class="sig g2" d="M6.8 4.4a6 6 0 0 1 0-5.4M17.2 4.4a6 6 0 0 0 0-5.4"/>'; /* مسجد وبداخله مصلٍّ خاشع في جلسة الصلاة، وإشارة تخرج من أعلاه */
+  /* أيقونة قسم النساء (تحديث 187): سيدة محجبة بنفس روح أيقونة صحبة؛ عليها قفل لغير النساء */
+  const QG_WOMEN_ICON = '<path d="M2 23V11.5C2 6.6 8.2 5 12 2.4c3.8 2.6 10 4.2 10 9.1V23z" fill="#1B3A32" stroke="#C9962E" stroke-width=".9"/><circle class="fin" cx="12" cy="1.3" r="1.1"/><path d="M12 6C9 6 7.5 8.400 7.500 11.200c0 1.900-.3 3.200-1.100 4.700C5.500 17.500 5 19.200 5.2 21.400h13.600c.2-2.2-.3-3.900-1.200-5.500-.8-1.5-1.100-2.800-1.100-4.700C16.500 8.400 15 6 12 6z" fill="#F2C45A" stroke="none"/><path d="M12 8.300c1.7 0 2.75 1.3 2.750 3.1 0 2-1.350 3.600-2.750 3.600s-2.750-1.600-2.750-3.600c0-1.800 1.050-3.100 2.750-3.100z" fill="#FFF8E6" stroke="none"/><path d="M10.2 11.300q.55.5 1.1 0M12.700 11.300q.55.5 1.1 0M11.1 13.200q.9.7 1.800 0" fill="none" stroke="#1B3A32" stroke-width=".5"/><path d="M9.100 13.400C9.800 16.400 13 17.600 16.700 15.900M7 18.500C9.700 20 13.600 20.100 17.600 18.300" fill="none" stroke="#B9862A" stroke-width=".8"/><path d="M4.6 21.8H19.4" stroke="#C9962E" stroke-width=".9"/>';
+  const QG_LOCK_ICON = '<g class="lk"><circle cx="19" cy="18.6" r="5" fill="#4B5560" stroke="#fff" stroke-width=".8"/><rect x="16.7" y="18" width="4.6" height="3.5" rx=".7" fill="#fff" stroke="none"/><path d="M17.600 18v-1.1a1.400 1.400 0 0 1 2.8 0V18" fill="none" stroke="#fff" stroke-width=".8"/></g>';
+  function womenTileHTML() {
+    const open = S.gender === 'f' && womenAge();
+    return '<button class="qg qg-women' + (open ? '' : ' locked') + '" data-act="wTile" aria-label="' + (open ? 'قسم النساء' : 'قسم النساء (مقفل)') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="wf">' + QG_WOMEN_ICON + '</g>' + (open ? '' : QG_LOCK_ICON) + '</svg><span>النساء</span></button>';
+  }
   /* أيقونة «في اجتماع»: جرس مع خط قطري (كتم مؤقت)، لتظهر بجانب «مساجد قريبة» بدل شريط الرئيسية المنفصل (طلب صريح 29 ديسمبر 2026) */
   const QG_MEET_ICON = '<path d="M18 8.5a6 6 0 0 0-10.2-4.3M6 8.5v3.5l-2.5 4h15"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/><path d="M3 3l18 18"/>';
   /* شمس تدور بالنهار وهلال تومض بجانبه نجمة بالليل */
@@ -9389,10 +9401,10 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     const mosqueBtn = '<button class="qg" data-act="m_mosques" data-v="mosques"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_MOSQUE_ICON + '</svg><span>مساجد قريبة</span></button>';
     const meetBtn = '<button class="qg" data-act="hgo" data-v="meet"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_MEET_ICON + '</svg><span>في اجتماع</span></button>';
     /* صحبة: توهّج ذهبي بلون الأبليكيشن. الإذاعة: رجعت لونها الأزرق المميز زي الأول، بموجة ترددات خفيفة بدل التوهّج الموحّد (طلب صريح 28 ديسمبر 2026 مساءً) */
-    const sohbaBtn = '<button class="qg qg-glow" data-act="hgo" data-v="sohba"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><span>صحبة</span></button>';
+    const sohbaBtn = '<button class="qg qg-glow qg-wide" data-act="hgo" data-v="sohba"><svg viewBox="0 0 24 24" aria-hidden="true">' + QG_SOHBA_ICON + '</svg><span>صحبة</span></button>';
     const tiles = QG.map((q) => '<button class="qg' + (q[0] === 'radio' ? ' qg-radio' : '') + '" data-act="hgo" data-v="' + q[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + q[2] + '</svg><span>' + q[1] + '</span></button>');
-    /* 14 بندا الآن (زوجي بالضبط على شبكة من 4 أعمدة: 3 صفوف كاملة + صف أخير بندين)؛ آخر صفين يتمددان ليملآ الصف الأخير بتناسق (قاعدة CSS .qgrid) */
-    return '<div class="qgrid">' + tiles[0] + sohbaBtn + tiles.slice(1).join('') + mosqueBtn + meetBtn + '</div>';
+    /* 15 بندا على 4 أعمدة: صحبة بعرض مربعين في وسط الصف الأول بين الإذاعة والنساء، ثم 3 صفوف كاملة */
+    return '<div class="qgrid">' + tiles[0] + sohbaBtn + womenTileHTML() + tiles.slice(1).join('') + mosqueBtn + meetBtn + '</div>';
   }
 
   /* بطاقة الصلاة الحالية: بدل «الوقت الآن» نكتب أن الأذان أُذِّن ومنذ متى، ونذكر الصلاة التي بعدها حتى لا يُظنّ أن العدّاد لدخول هذه الصلاة */
@@ -14607,7 +14619,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 186;
+const APP_BUILD = 187;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -14920,7 +14932,8 @@ function taatAct(a, d) {
   const hDisp = (k) => { const h = hOf(fromKey(k)); return ar(h.d) + ' ' + HM[h.m - 1] + ' ' + ar(h.y) + 'هـ'; };
   const dowOf = (k) => { const y = fromKey(k); return new Date(Date.UTC(y.y, y.m - 1, y.d)).getUTCDay(); };
   const W0 = () => { S.w = S.w || {}; S.w.cyc = S.w.cyc || []; return S.w; };
-  const womenOn = () => S.gender === 'f' && (S.age || 0) >= 9 && !(S.w && S.w.hide);
+  const womenAge = () => !(S.age > 0 && S.age < 9); // من سن ٩؛ ومن لم تُدخل عمرها لا تُحجب عنها
+  const womenOn = () => S.gender === 'f' && womenAge() && !(S.w && S.w.hide);
 
   /* ---------- الدورة ---------- */
   const cycSorted = () => W0().cyc.slice().sort((a, b) => (a.s < b.s ? -1 : 1));
@@ -15172,6 +15185,13 @@ function taatAct(a, d) {
       case 'wRem': { const w = W0(); w.remNext = !(w.remNext !== false); save(); wRender(); return true; }
       case 'wHide': { W0().hide = true; save(); mv = null; toast('أُخفي الكرت. تجدينه في «المزيد» باسم «خاص بي (مخفي)». وتوقّف إيقاف التذكير التلقائي.'); renderApp(); return true; }
       case 'wShow': { W0().hide = false; save(); renderApp(); return true; }
+      /* مربع «النساء» في الرئيسية (تحديث 187): يفتح للنساء فقط، ومقفل عند الرجال */
+      case 'wTile': {
+        if (S.gender !== 'f') { toast('قسم النساء للسيدات فقط'); return true; }
+        if (!womenAge()) { toast('يُفتح هذا القسم من سن ٩'); return true; }
+        if (S.w && S.w.hide) { W0().hide = false; save(); }
+        tab = 'more'; mv = 'mine'; av = null; wf = null; renderApp(); window.scrollTo(0, 0); return true;
+      }
       case 'fOpen': { fv = d.v || 'day'; tab = 'more'; mv = 'fasts'; renderApp(); return true; }
       case 'fPlan': { S.fp = S.fp || {}; S.fp[d.k] = !S.fp[d.k]; save(); renderApp(); return true; }
       case 'fRem': S.fsRem = S.fsRem === false; save(); renderApp(); return true;
@@ -17647,7 +17667,7 @@ try {
       case 'adhanDel': { stopAdhanTest(); const x = ADH[d.id]; if (x && x.builtin) break; if (x) URL.revokeObjectURL(x.url); delete ADH[d.id]; idb.del('adhan:' + d.id); adhIdx(d.id, false); if (S.adhanSel === d.id) { S.adhanSel = null; save(); } syncAdhan(); renderLayer(); break; }
       case 'toneTest': { if (adhanTest === 'tone') { stopAudio(); adhanTest = null; renderLayer(); break; } if (toneURL) { stopAudio(); const was = S.toneOn; S.toneOn = true; playTone(); S.toneOn = was; adhanTest = 'tone'; setTimeout(() => { if (adhanTest === 'tone') { adhanTest = null; renderLayer(); } }, ((S.toneLen || 20) + 1) * 1000); renderLayer(); } break; }
       case 'gapAdj': { const k = d.k, lim = { gapA: [0, 10], gapV: [0, 10], gapR: [15, 300], capR: [0, 30], capW: [4, 20] }[k]; if (!lim) break; S[k] = Math.round(Math.max(lim[0], Math.min(lim[1], gv(k) + Number(d.d))) * 10) / 10; save(); renderLayer(); break; }
-      case 'hmMove': { const o = hmOrder(), i = o.indexOf(d.id), vis = o.filter((id) => id !== 'women' || (S.gender === 'f' && (S.age || 0) >= 9)), vi = vis.indexOf(d.id), tj = o.indexOf(vis[vi + Number(d.d)]); if (i < 0 || tj < 0) break; o.splice(i, 1); o.splice(tj, 0, d.id); S.hm = Object.assign(S.hm || {}, { o }); save(); renderLayer(); renderApp(); break; }
+      case 'hmMove': { const o = hmOrder(), i = o.indexOf(d.id), vis = o.filter((id) => id !== 'women' || (S.gender === 'f' && womenAge())), vi = vis.indexOf(d.id), tj = o.indexOf(vis[vi + Number(d.d)]); if (i < 0 || tj < 0) break; o.splice(i, 1); o.splice(tj, 0, d.id); S.hm = Object.assign(S.hm || {}, { o }); save(); renderLayer(); renderApp(); break; }
       case 'hmToggle': { S.hm = S.hm || {}; S.hm.h = S.hm.h || {}; S.hm.h[d.id] = !hmHidden(d.id); save(); renderLayer(); renderApp(); break; }
       case 'hmReset': delete S.hm; save(); renderLayer(); renderApp(); break;
       case 'gapReset': { ['gapA', 'gapV', 'gapR', 'capR', 'capW'].forEach((k) => { delete S[k]; }); save(); renderLayer(); break; }
