@@ -2,7 +2,7 @@
    - القشرة (index وmanifest والأيقونات): تُخزَّن عند التثبيت وتُحدَّث بهدوء في الخلفية.
    - صفحات المصحف والأصوات: تُخزَّن عند أول استخدام (لا تُحمَّل كلها دفعة واحدة).
    VERSION يُستبدل عند كل بناء، فيتجدد التخزين عند صدور نسخة جديدة. */
-const VERSION = '202612301407-034cdeb4';
+const VERSION = '202612301453-a1a8c0b5';
 const SHELL = 'qurra-shell-' + VERSION, MEDIA = 'qurra-media-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
@@ -39,9 +39,13 @@ self.addEventListener('fetch', (e) => {
 /* رنّة الأصحاب على الويب (تحديث 194): كل رسالة تُظهر إشعارًا، ونحفظ آخر رنّة لتعرضها الصفحة */
 self.addEventListener('push', (e) => {
   let d = {}; try { d = e.data.json(); } catch (x) { /* بلا حمولة */ }
-  const kind = d.kind === 'qiyam' ? 'qiyam' : 'fajr', from = String(d.from || 'صاحبك').slice(0, 40), ring = { t: 'ring', kind, from, test: !!d.test, ts: Date.now() };
+  const kind = d.kind === 'qiyam' ? 'qiyam' : 'fajr', ring = { t: 'ring', kind, from: String(d.from || 'صاحبك').slice(0, 40), test: !!d.test, ts: Date.now() };
   e.waitUntil((async () => {
-    await self.registration.showNotification(d.test ? '🔔 تجربة رنّة صحبة' : '🔔 ' + from + ' بيرنّ عليك', { body: (kind === 'qiyam' ? 'قم لقيام الليل' : 'قم لصلاة الفجر') + ' · المس لفتح صحبة', tag: 'ring-' + (d.id || 0) + '-' + (d.i || 0), icon: './icons/icon-192.png', lang: 'ar', dir: 'rtl', data: ring });
+    let en = false; try { const r = await (await caches.open('sohba-ring')).match('./sohba-lang'); en = !!r && (await r.text()) === 'en'; } catch (x) { /* العربية */ }
+    const from = d.from ? ring.from : (en ? 'Your friend' : ring.from);
+    const title = d.test ? (en ? '🔔 Sohba test ring' : '🔔 تجربة رنّة صحبة') : '🔔 ' + from + (en ? ' is ringing you' : ' بيرنّ عليك');
+    const body = en ? (kind === 'qiyam' ? 'Get up for the night prayer' : 'Get up for Fajr') + ' · tap to open Sohba' : (kind === 'qiyam' ? 'قم لقيام الليل' : 'قم لصلاة الفجر') + ' · المس لفتح صحبة';
+    await self.registration.showNotification(title, { body, tag: 'ring-' + (d.id || 0) + '-' + (d.i || 0), icon: './icons/icon-192.png', lang: en ? 'en' : 'ar', dir: en ? 'ltr' : 'rtl', data: ring });
     if (!d.i) {
       const c = await caches.open('sohba-ring'); await c.put('./last-ring', new Response(JSON.stringify(ring)));
       (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).forEach((w) => w.postMessage(ring));

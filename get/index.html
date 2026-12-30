@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حمّل صحبة</title>
+<title>حمّل صحبة · Get Sohba</title>
 <meta name="theme-color" content="#0F6B3F">
 <meta name="description" content="صحبة تقرّبنا إلى الله. مجاني وبلا إعلانات.">
 <link rel="icon" href="../icons/favicon-48.png">
@@ -16,35 +16,45 @@ section.mine{border:2px solid #c9a24b;order:-1}h2{font-size:18px;margin:0 0 10px
 a.btn{display:block;text-align:center;background:#0F6B3F;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;font-size:17px}
 ol{margin:10px 0 0;padding-right:20px;font-size:14px;color:#3d544b}small{display:block;margin-top:8px;color:#8a6d1f;font-size:13px}
 #list{display:flex;flex-direction:column}
+#lang{position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:12px;border:1px solid #c9a24b;background:#fbf9f3;color:#1d3b31;font:800 18px/1 system-ui,sans-serif;cursor:pointer}
+html[dir=ltr] section{text-align:left}html[dir=ltr] ol{padding-right:0;padding-left:20px}
 </style>
 </head>
 <body>
+<button id="lang" type="button" aria-label="English">E</button>
 <main>
 <img src="../icons/icon-192.png" alt="">
-<h1>صحبة</h1>
-<p class="sub">تقرّبنا إلى الله · مجاني وبلا إعلانات</p>
+<h1 data-en="Sohba">صحبة</h1>
+<p data-en="Brings us closer to Allah · free, no ads" class="sub">تقرّبنا إلى الله · مجاني وبلا إعلانات</p>
 <div id="list">
 <section id="android">
-<h2>أندرويد (موبايل أو تابلت)</h2>
-<a class="btn" href="https://github.com/sohbah-app/sohba/releases/download/test/Sohba-test.apk">نزّل تطبيق أندرويد</a>
-<ol><li>بعد التنزيل افتح الملف.</li><li>لو طلب الإذن، اسمح بالتثبيت من هذا المصدر.</li><li>اضغط «تثبيت».</li></ol>
+<h2 data-en="Android (phone or tablet)">أندرويد (موبايل أو تابلت)</h2>
+<a data-en="Download the Android app" class="btn" href="https://github.com/sohbah-app/sohba/releases/download/test/Sohba-test.apk">نزّل تطبيق أندرويد</a>
+<ol><li data-en="After downloading, open the file.">بعد التنزيل افتح الملف.</li><li data-en="If asked, allow installing from this source.">لو طلب الإذن، اسمح بالتثبيت من هذا المصدر.</li><li data-en="Tap “Install”.">اضغط «تثبيت».</li></ol>
 </section>
 <section id="ios">
-<h2>آيفون وآيباد</h2>
-<a class="btn" href="../">افتح صحبة</a>
-<ol><li>افتح هذه الصفحة في متصفح Safari.</li><li>اضغط «افتح صحبة».</li><li>اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li></ol>
-<small>على الآيفون يعمل الأذان والتطبيق مفتوح فقط.</small>
+<h2 data-en="iPhone and iPad">آيفون وآيباد</h2>
+<a data-en="Open Sohba" class="btn" href="../">افتح صحبة</a>
+<ol><li data-en="Open this page in Safari.">افتح هذه الصفحة في متصفح Safari.</li><li data-en="Tap “Open Sohba”.">اضغط «افتح صحبة».</li><li data-en="Tap the Share button, then “Add to Home Screen”.">اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li></ol>
+<small data-en="On iPhone the adhan plays only while the app is open.">على الآيفون يعمل الأذان والتطبيق مفتوح فقط.</small>
 </section>
 <section id="windows">
-<h2>كمبيوتر ويندوز</h2>
-<a class="btn" href="https://github.com/sohbah-app/sohba/releases/download/test/Sohba-PC-Setup.exe">نزّل نسخة ويندوز</a>
-<ol><li>شغّل الملف بعد تنزيله.</li></ol>
+<h2 data-en="Windows computer">كمبيوتر ويندوز</h2>
+<a data-en="Download for Windows" class="btn" href="https://github.com/sohbah-app/sohba/releases/download/test/Sohba-PC-Setup.exe">نزّل نسخة ويندوز</a>
+<ol><li data-en="Run the file after downloading.">شغّل الملف بعد تنزيله.</li></ol>
 </section>
 </div>
 </main>
 <script>
 (function(){var u=navigator.userAgent,id=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(u)?'android':/Windows/i.test(u)?'windows':'';
-if(id)document.getElementById(id).className='mine';})();
+if(id)document.getElementById(id).className='mine';
+/* E / A: the same choice the app reads */
+var els=[].slice.call(document.querySelectorAll('[data-en]')),btn=document.getElementById('lang');
+els.forEach(function(e){e.setAttribute('data-ar',e.innerHTML);});
+function set(l){els.forEach(function(e){e.innerHTML=e.getAttribute(l==='en'?'data-en':'data-ar');});var h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';btn.textContent=l==='en'?'A':'E';btn.setAttribute('aria-label',l==='en'?'Arabic':'English');}
+var cur='ar';try{if(localStorage.getItem('sohba.lang')==='en')cur='en';}catch(x){}
+if(cur==='en')set('en');
+btn.onclick=function(){cur=cur==='en'?'ar':'en';try{localStorage.setItem('sohba.lang',cur);}catch(x){}set(cur);};})();
 </script>
 </body>
 </html>
