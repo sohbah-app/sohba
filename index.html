@@ -1874,6 +1874,12 @@ body.night[data-mode] :is(.qgrid .qg,.row:not(.now),.sec,.week,.vsec,.mpanel,.mg
 body.night[data-mode] .qgrid .qg.qg-glow{border-color:rgba(255,223,145,.9)}
 body.night[data-mode] .qgrid .qg.qg-radio{border-color:#7FD0FF}
 
+/* ===== تحديث 192: سطر المناسك وزر الرجوع ===== */
+.mlead{background:#1B3A32;border:1.5px solid #E6B84F;border-radius:16px;padding:14px 12px;margin:0 0 14px;text-align:center;color:#fff}
+.mlead b{display:block;font-size:18px;font-weight:800;line-height:1.7;text-wrap:balance}
+.mlead small{display:block;font-size:13.5px;margin-top:4px;color:#F2D48A}
+.top .icon-btn{white-space:nowrap;flex:0 0 auto}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -12959,6 +12965,9 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       + '<p class="note">إذا شككت في العدد فابنِ على الأقل. العدّاد مساعد لك، والاعتماد على ضبطك.</p></div>';
   }
 
+  /* تحديث 192: سطر يطمئن المستخدم أن الصفحة تمشي معه حتى يتمّ نسكه (طلب محمد 30 ديسمبر) */
+  const mLead = (t) => '<div class="mlead"><b>' + t + '</b><small>اقرأ الخطوة، اعملها، ثم اضغط «تمّت».</small></div>';
+  const UM_LEAD = 'عمرتك معك خطوة بخطوة حتى تتمّها بإذن الله', HJ_LEAD = 'حجّك معك خطوة بخطوة حتى طواف الوداع بإذن الله';
   // مسار مرتّب: خطوة واحدة كبيرة الآن، وتحتها القائمة كلها بالترتيب
   function flowHTML(ns, items, title, sub, extra, head) {
     const c = curIdx(ns, items), x = items[c], ck = x.ctr || (ns === 'um' ? (x.k === 'tawaf' ? 'tw' : x.k === 'sai' ? 'sa' : '') : ''), done = items.filter((y) => isDone(ns, y)).length, last = c === items.length - 1;
@@ -12973,13 +12982,14 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       return hd + '<button class="mli' + (i === c ? ' cur' : '') + (isDone(ns, y) ? ' ok' : '') + '" data-act="mnGo" data-ns="' + ns + '" data-i="' + i + '"><span class="mn">' + (isDone(ns, y) ? '✓' : ar(i + 1)) + '</span><span class="mt">' + y.t + '</span></button>';
     }).join('');
     return '<div class="wrap"><div class="top"><div class="brand">' + title + '<small>' + sub + '</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>'
+      + mLead(ns === 'um' ? UM_LEAD : HJ_LEAD)
       + '<div class="azbar"><div class="rbar"><i style="width:' + Math.round(done / items.length * 100) + '%"></i></div><span>' + ar(done) + ' من ' + ar(items.length) + '</span><button class="chip" data-act="mnResetNs" data-ns="' + ns + '">البدء من جديد</button></div>'
       + (head || '') + body + '<div class="mlist"><h4>كل الخطوات بالترتيب</h4>' + list + '</div>' + extra + '</div>';
   }
-  const umrahHTML = () => flowHTML('um', UM_STEPS, 'العمرة', 'خطوة بخطوة بالترتيب', '<p class="note">للتعلّم والتذكير. ما كان فيه خلاف أو حالة خاصة (مرض، حيض، ازدحام) فاسأل أهل العلم وبعثتك. المحتوى يحتاج مراجعة مختص قبل النشر العام.</p>');
+  const umrahHTML = () => flowHTML('um', UM_STEPS, 'العمرة', 'دليلك العملي', '<p class="note">للتعلّم والتذكير. ما كان فيه خلاف أو حالة خاصة (مرض، حيض، ازدحام) فاسأل أهل العلم وبعثتك. المحتوى يحتاج مراجعة مختص قبل النشر العام.</p>');
   function hjChooseHTML() {
     return '<div class="wrap"><div class="top"><div class="brand">الحج<small>اختر نوع نسكك أولًا</small></div><button class="icon-btn" data-act="mback" aria-label="رجوع">رجوع ›</button></div>'
-      + '<p class="note">عند اختيارك يظهر لك مسار نسكك بالترتيب. ولكلّ نوع خطواته.</p>'
+      + mLead(HJ_LEAD) + '<p class="note">اختر نوع نسكك، فيظهر لك مساره بالترتيب. ولكلّ نوع خطواته.</p>'
       + Object.keys(HJ_TYPES).map((k) => '<button class="mtyp" data-act="mnType" data-v="' + k + '"><b>' + HJ_TYPES[k].n + '</b><em>' + HJ_TYPES[k].tag + '</em><span>' + HJ_TYPES[k].d + '</span></button>').join('')
       + '<small class="msrc">المصدر: ' + HJ_TYPES_SRC + '</small>'
       + '<p class="note">إن لم تكن متأكدًا من نوع نسكك فاسأل مرشد بعثتك. المحتوى يحتاج مراجعة مختص قبل النشر العام.</p></div>';
@@ -12990,7 +13000,7 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
     const T = HJ_TYPES[m._t], st = m._st === '12' ? '12' : '13';
     const head = '<div class="mtbar"><span>نوع نسكك: <b>' + T.n + '</b></span><button class="chip" data-act="mnChangeType">تغيير النوع</button></div>'
       + '<div class="mstay"><small>المدة في منى بعد يوم النحر</small><div class="seg"><button data-act="mnStay" data-v="12" aria-pressed="' + (st === '12') + '">أتعجّل (أخرج يوم 12)</button><button data-act="mnStay" data-v="13" aria-pressed="' + (st === '13') + '">أتأخّر (أبقى إلى 13)</button></div></div>';
-    return flowHTML('hj', hjPlan(), 'الحج · ' + T.n, 'المناسك بالترتيب من الاستعداد إلى الوداع', '<p class="note">«خذوا عنّي مناسككم» (رواه مسلم). اتبع إرشادات الجهات الرسمية للحج ومرشد بعثتك، وارجع لأهل العلم فيما أشكل. المحتوى يحتاج مراجعة مختص قبل النشر العام.</p>', head);
+    return flowHTML('hj', hjPlan(), 'الحج', 'دليلك العملي', '<p class="note">«خذوا عنّي مناسككم» (رواه مسلم). اتبع إرشادات الجهات الرسمية للحج ومرشد بعثتك، وارجع لأهل العلم فيما أشكل. المحتوى يحتاج مراجعة مختص قبل النشر العام.</p>', head);
   }
   const flowItems = (ns) => (ns === 'um' ? UM_STEPS : hjPlan());
   function manasikAct(a, d) {
@@ -14702,7 +14712,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 191;
+const APP_BUILD = 192;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
