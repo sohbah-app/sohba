@@ -810,9 +810,6 @@ body[data-read=amiri]{--read:'Amiri','Noto Naskh Arabic',serif}
 body[data-font=cairo]{--font:'Cairo',system-ui,sans-serif;--display:'Cairo',system-ui,sans-serif}
 body[data-font=def]{--font:'Tajawal','Cairo',system-ui,sans-serif}
 /* التحديث 50: زر الإيقاف العائم + وضع الاجتماع */
-#stopbar{position:fixed;z-index:99999;top:max(8px,env(safe-area-inset-top));inset-inline:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;background:#7A1F1F;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.35);font-family:var(--font)}
-#stopbar .sbt{font-size:14.5px;font-weight:700;line-height:1.5}
-#stopbar .sbb{flex:0 0 auto;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:#fff;color:#7A1F1F;font:800 16px var(--font);cursor:pointer}
 .meetbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;padding:8px 12px;border:1.5px dashed var(--line);border-radius:14px;font-size:13.5px;color:var(--soft)}
 .meetbar span{flex:1 1 auto;font-weight:700;color:var(--ink)}.meetbar button{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 13px var(--font);cursor:pointer}
 .meetbar.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
@@ -827,9 +824,6 @@ body[data-font=def]{--font:'Tajawal','Cairo',system-ui,sans-serif}
 .mhrsrow .mhrslbl{font-weight:700;flex:none}
 .mhrsrow .mhrs{flex:1;min-width:160px;margin-top:0}
 /* عدّاد الثواني + السجل */
-#stopbar{flex-wrap:wrap;row-gap:6px}
-#stopbar .sbl{display:flex;flex-direction:column;min-width:0;flex:1 1 120px}#stopbar .sbf{font-size:11px;opacity:.8;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#stopbar .sbc{font:800 20px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}
 .evl{display:grid;gap:0}.evr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.7}
 .evr b{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--accent-ink);font-size:12.5px;padding-top:2px}.evr span{min-width:0;overflow-wrap:anywhere}.evr i{font-style:normal}
 .evr.k-user span{font-weight:700}.evr.k-nat0 span{color:var(--soft)}
@@ -1176,19 +1170,6 @@ body[data-mode=teen] .mqc .mqb .mqx,body[data-theme=space] .mqc .mqb .mqx{color:
 .qph{fill:rgba(255,255,255,.14)}.qgd{stroke-dasharray:4 5;opacity:.6}.qlem{opacity:.55}.qdot{fill:#FFD24D;stroke:none}
 .qcal .btn.ghost{color:var(--hero-ink);border-color:rgba(255,255,255,.5);margin-top:6px}
 /* تحديث 129 (تابع): شريط التحكم الصغير الثابت للتلاوات والإذاعة والرقية */
-#rdmini{position:fixed;z-index:99990;top:max(8px,env(safe-area-inset-top));inset-inline:10px;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:#1B3A32;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.35);font-family:var(--font)}
-#rdmini[hidden]{display:none}
-#rdmini .rmt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-#rdmini .rmt b{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rdmini .rmt span{flex:0 0 auto;font-size:13px;opacity:.92;font-variant-numeric:tabular-nums;white-space:nowrap}
-#rdmini input[type=range]{width:100%;direction:ltr;accent-color:#E6B84F;margin:0}
-#rdmini.rm-live input[type=range],#rdmini.rm-live .rmj{display:none}
-#rdmini .rmb{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:6px}
-#rdmini.rm-live .rmb{grid-template-columns:2fr 1fr}
-#rdmini .rmb button{min-width:0;min-height:44px;padding:6px 4px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font:800 15px var(--font);cursor:pointer;white-space:nowrap}
-#rdmini .rmb .rmj{direction:ltr;unicode-bidi:isolate}
-#rdmini .rmb .rmp{background:#E6B84F;color:#1B2A25}
-#rdmini .rmb .rms{background:#fff;color:#7A1F1F}
 
 /* تحديث 133: ورقة التفسير داخل المصحف (نصف الشاشة، الصفحة باينة فوقها، لا تظهر من نفسها) */
 .msheet.taf{background:rgba(0,0,0,.12)}
@@ -1740,12 +1721,6 @@ html.andr body:not(:has(.mr))::before{background:#1B3A32;z-index:99995}
 .mqc.on .btn.ghost{color:var(--hero)}
 /* المشغّلان أسفل الشاشة */
 #rdmini,#stopbar{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));max-width:540px;margin-inline:auto;box-shadow:0 6px 20px rgba(0,0,0,.28)}
-#rdmini.dtop,#stopbar.dtop{top:max(8px,env(safe-area-inset-top));bottom:auto}
-#stopbar{background:#1B3A32;border:1.5px solid #E6B84F;padding:6px 10px;gap:8px;border-radius:16px}
-#stopbar .sbl{flex:1 1 auto}#stopbar .sbt{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#stopbar .sbf{direction:rtl;font-size:11.5px}
-#stopbar .sbc{font-size:14px;font-weight:700}
-#stopbar .sbb{min-height:40px;padding:4px 16px;font-size:15px;color:#1B3A32}
 body.has-dock .wrap{padding-bottom:calc(104px + var(--dockh,0px))}
 body.has-dock .sheet .wrap{padding-bottom:calc(40px + var(--dockh,0px) + env(safe-area-inset-bottom))}
 body.has-dock .toast{bottom:calc(96px + var(--dockh,0px))}
@@ -1819,6 +1794,24 @@ body.night[data-mode] .mpanel.ess .mgc.mini i{background:linear-gradient(135deg,
 .wrap.fam .tin{border:1.5px solid color-mix(in srgb,var(--hero) 55%,var(--line));color:var(--ink);font-weight:700}
 .wrap.fam .tin::placeholder{color:color-mix(in srgb,var(--ink) 78%,var(--card));opacity:1;font-weight:600}
 body.night[data-mode] .wrap.fam .tin{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+/* تحديث 189: مشغّل واحد صغير لكل الأصوات (#rdmini للأناشيد والإذاعة، #stopbar للأذان وباقي الأصوات) */
+#rdmini,#stopbar{position:fixed;z-index:99999;inset-inline:12px;max-width:440px;margin-inline:auto;display:flex;flex-direction:column;gap:4px;padding:7px 9px;border-radius:14px;background:#1B3A32;border:1.5px solid #E6B84F;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+#rdmini{z-index:99990}
+#rdmini[hidden]{display:none}
+#rdmini .rmt,#stopbar .rmt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#rdmini .rmt b,#stopbar .rmt b{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rdmini .rmt span,#stopbar .rmt span{flex:0 0 auto;font-size:12px;opacity:.92;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rdmini input[type=range],#stopbar input[type=range]{width:100%;height:16px;direction:ltr;accent-color:#E6B84F;margin:0;padding:0}
+#rdmini .rmb,#stopbar .rmb{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.1fr;gap:5px}
+#rdmini .rmb button,#stopbar .rmb button{min-width:0;min-height:36px;padding:3px 4px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font:800 13px var(--font);cursor:pointer;white-space:nowrap}
+#rdmini .rmb .rmj,#stopbar .rmb .rmj{direction:ltr;unicode-bidi:isolate}
+#rdmini .rmb .rmp,#stopbar .rmb .rmp{background:#E6B84F;color:#1B2A25}
+#rdmini .rmb .rms,#stopbar .rmb .rms{background:#fff;color:#7A1F1F}
+#rdmini.rm-live input[type=range],#rdmini.rm-live .rmj{display:none}
+#rdmini.rm-live .rmb{grid-template-columns:2fr 1fr}
+#stopbar.rm-only input[type=range],#stopbar.rm-only .rmj,#stopbar.rm-only .rmp{display:none}
+#stopbar.rm-only .rmb{grid-template-columns:1fr}
+#rdmini.dtop,#stopbar.dtop{top:max(8px,env(safe-area-inset-top));bottom:auto}
 
 </style>
 </head>
@@ -8567,7 +8560,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   function clipPlay(url, start, len, vol, fi, fo) {
     try { if (TL.on && TL.playing) tlPause(); } catch (e) { /* قبل تحميل المشغّل */ } /* لا يتكلم شيئان معًا: تقف التلاوة مؤقتًا */
     fi = fi || 0.8; fo = fo || 1;
-    const a = new Audio(); a.preload = 'auto'; a.src = url; a.volume = 0; let tm = null, started = false;
+    const a = new Audio(); a.preload = 'auto'; a.src = url; a.volume = 0; a._len = len; let tm = null, started = false;
     /* بديل عند منع الموبايل لتشغيل <audio> بلا لمس: نفك الملف ونشغّله عبر WebAudio (يعمل بعد أول لمسة) */
     const web = () => {
       clearInterval(tm); const ctx = audio(); if (!ctx || a._stopped) { if (!a._stopped) a.dispatchEvent(new Event('error')); return; }
@@ -8582,21 +8575,22 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
       }).catch(() => { a.dispatchEvent(new Event('error')); });
     };
     const op = a.pause.bind(a);
-    a.pause = () => { a._stopped = true; clearInterval(tm); if (a._src) { try { a._src.onended = null; a._src.stop(); } catch (e) { /* تجاهل */ } a._src = null; a._wp = false; a.dispatchEvent(new Event('pause')); } try { op(); } catch (e) { /* تجاهل */ } };
+    a.pause = () => { const held = a._hold; a._hold = false; a._stopped = true; clearInterval(tm); if (a._src) { try { a._src.onended = null; a._src.stop(); } catch (e) { /* تجاهل */ } a._src = null; a._wp = false; a.dispatchEvent(new Event('pause')); } try { op(); } catch (e) { /* تجاهل */ } if (held) a.dispatchEvent(new Event('pause')); };
     const go = () => {
       if (started) return; started = true;
       try { if (start > 0) a.currentTime = start; } catch (e) { /* تجاهل */ }
+      a._start = a.currentTime || 0;
       let pr; try { pr = a.play(); } catch (e) { web(); return; }
       if (pr && pr.catch) pr.catch(() => { if (!a._stopped) web(); });
-      const t1 = Date.now();
       tm = setInterval(() => {
-        const el = (Date.now() - t1) / 1000; let v = vol;
+        if (a._hold) return;
+        const el = a.currentTime - (a._start || 0); let v = vol;
         if (el < fi) v = vol * el / fi; else if (el > len - fo) v = vol * Math.max(0, (len - el) / fo);
         try { a.volume = Math.max(0, Math.min(1, v)); } catch (e) { /* تجاهل */ }
         if (el >= len || a.ended) { clearInterval(tm); try { a.pause(); } catch (e) { /* تجاهل */ } }
       }, 100);
     };
-    a.addEventListener('canplay', go, { once: true }); a.addEventListener('pause', () => clearInterval(tm)); a.load();
+    a.addEventListener('canplay', go, { once: true }); a.addEventListener('pause', () => { if (!a._hold) clearInterval(tm); }); a.load();
     setTimeout(() => { if (!started && !a._stopped) { started = true; web(); } }, 1800); // آيفون: لا يحمّل <audio> بلا لمس
     return a;
   }
@@ -8613,7 +8607,13 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   /* ---------- التسلسل: لا يتكلم شيئان معًا ---------- */
   let activeSeq = 0, callOn = false, toneGapUntil = 0;
   function waitEl(a, maxS) {
-    return new Promise((res) => { let d = false; const f = () => { if (!d) { d = true; res(); } }; a.addEventListener('ended', f); a.addEventListener('pause', f); a.addEventListener('error', f); setTimeout(f, ((maxS || 60) + 5) * 1000); });
+    return new Promise((res) => {
+      let d = false, used = 0, iv = 0; const max = (maxS || 60) + 5;
+      const f = () => { if (!d) { d = true; clearInterval(iv); res(); } };
+      a.addEventListener('ended', f); a.addEventListener('pause', () => { if (!a._hold) f(); }); a.addEventListener('error', f);
+      /* المهلة لا تُحسب أثناء «إيقاف مؤقت»، ولا تقطع صوتًا ما زال يعمل بعد الرجوع 10 ثوانٍ. متوقف 10 دقائق: ينتهي */
+      iv = setInterval(() => { if (a._hold) { if (Date.now() - a._holdAt > 600000) a.pause(); return; } used += 0.5; if ((used > max && a.paused) || used > max * 3) f(); }, 500);
+    });
   }
   // الفواصل الزمنية (بالثواني) وسقف تكرار النشيد (بالدقائق، 0 = بلا حد): قابلة للضبط من الإعدادات
   const GAP_DEF = () => ({ gapA: 1.5, gapV: 1, gapR: S.mode === 'child' ? 45 : 60, capR: 5, capW: 6 });
@@ -8765,7 +8765,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   function playUrl(url) {
     return new Promise((res) => {
       let done = false; const fin = (v) => { if (!done) { done = true; res(v); } };
-      try { const a = clipPlay(url, 0, 120, vol('volV'), 0.05, 0.3); curAudio = a; a.addEventListener('ended', () => fin(true)); a.addEventListener('pause', () => fin(true)); a.addEventListener('error', () => fin(false)); setTimeout(() => fin(true), 125000); } catch (e) { fin(false); }
+      try { const a = clipPlay(url, 0, 120, vol('volV'), 0.05, 0.3); curAudio = a; a.addEventListener('ended', () => fin(true)); a.addEventListener('pause', () => { if (!a._hold) fin(true); }); a.addEventListener('error', () => fin(false)); setTimeout(() => { if (!a._hold) fin(true); }, 125000); } catch (e) { fin(false); }
     });
   }
   function playClip(slot) {
@@ -8775,7 +8775,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
       const c = (S.vclip || {})[slot] || {}; const ln = c.l || 60; let done = false; const fin = (v) => { if (!done) { done = true; res(v); } };
       try {
         const a = clipPlay(VOICES[slot], c.s || 0, ln, vol('volV'), 0.12, 0.5); curAudio = a;
-        a.addEventListener('ended', () => fin(true)); a.addEventListener('pause', () => fin(true)); a.addEventListener('error', () => fin(false));
+        a.addEventListener('ended', () => fin(true)); a.addEventListener('pause', () => { if (!a._hold) fin(true); }); a.addEventListener('error', () => fin(false));
         setTimeout(() => fin(true), (ln + 6) * 1000);
       } catch (e) { fin(false); }
     });
@@ -9385,7 +9385,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   const QG_WOMEN_ICON = womenEmblem('#1B3A32', '#F2C45A', '#A87A22');
   const QG_LOCK_ICON = '<g class="lk"><circle cx="19" cy="18.6" r="5" fill="#4B5560" stroke="#fff" stroke-width=".8"/><rect x="16.7" y="18" width="4.6" height="3.5" rx=".7" fill="#fff" stroke="none"/><path d="M17.600 18v-1.1a1.400 1.400 0 0 1 2.8 0V18" fill="none" stroke="#fff" stroke-width=".8"/></g>';
   function womenTileHTML() {
-    const open = S.gender === 'f' && womenAge();
+    const open = womenAllowed();
     return '<button class="qg qg-women' + (open ? '' : ' locked') + '" data-act="wTile" aria-label="' + (open ? 'قسم النساء' : 'قسم النساء (مقفل)') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="wf">' + QG_WOMEN_ICON + '</g>' + (open ? '' : QG_LOCK_ICON) + '</svg><span>النساء</span></button>';
   }
   /* أيقونة «في اجتماع»: جرس مع خط قطري (كتم مؤقت)، لتظهر بجانب «مساجد قريبة» بدل شريط الرئيسية المنفصل (طلب صريح 29 ديسمبر 2026) */
@@ -11604,7 +11604,7 @@ function qrReadGray(g, W, H) {
    الخادم: Cloudflare Worker + D1 بحساب المالك (family-server/). كل شيء يعمل بلا حسابات: مفتاح عشوائي طويل لكل جهاز. */
 const FAM_API = 'https://sohba-family.sohbah-app.workers.dev';
 const FAM_PK = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-const SOHBA_DL = 'https://github.com/sohbah-app/sohba/releases/latest/download/Sohba.apk';
+const SOHBA_DL = 'https://github.com/sohbah-app/sohba/releases/download/test/Sohba-test.apk';
 const FAM_PN = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
 let F = store.get('qurra.fam', null) || { role: '' };
 F.wh = F.wh || {};
@@ -11944,7 +11944,7 @@ function famActSync(a, d) { if (typeof a === 'string' && a.indexOf('fam') === 0 
    يفتح شاشة رنّة كاملة بالصوت حتى لو كان جهاز صاحبك مقفولًا أو التطبيق مغلقًا عنده (الخادم نفسه خادم متابعة الأسرة). */
 const FRD_KN = { fajr: 'الفجر', qiyam: 'القيام' };
 const FRD_SN = { n13: 'يا عباد الله جدّوا', n12: 'تراه يدري', n18: 'في حب', n11: 'لي صاحب', ayah: 'آية قرآنية', chime: 'جرس التذكير', quran_adhan: 'الأذان' };
-const FRD_SUB = { n13: 'نشيد', n12: 'نشيد', n18: 'نشيد', n11: 'نشيد', get ayah() { return frdKind === 'qiyam' ? 'الإسراء ٧٩' : 'الإسراء ٧٨'; }, chime: 'رنّة هادئة', quran_adhan: 'أذانك المختار' };
+const FRD_SUB = { n13: 'الرنّة الأساسية', n12: 'نشيد', n18: 'نشيد', n11: 'نشيد', get ayah() { return frdKind === 'qiyam' ? 'الإسراء ٧٩' : 'الإسراء ٧٨'; }, chime: 'رنّة هادئة', quran_adhan: 'أذانك المختار' };
 let D = store.get('qurra.frd', null);
 let frdMsg = '', frdBusy = false, frdAddOn = false, frdAddCode = '', frdKind = 'fajr', frdSound = store.get('qurra.frdSnd', 'n13'), frdConfirm = '', frdList = null, frdLt = 0;
 let frdScanOn = false, frdScanStream = null, frdScanTimer = 0, frdScanBusy = false, frdScanLast = '';
@@ -13124,7 +13124,17 @@ function usActSync(a, d) { if (typeof a === 'string' && a.indexOf('us') === 0 &&
       + '<button class="mgc" data-act="hgo" data-v="fam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.4c3 0 5.5 2 5.5 5.2"/></svg><b>متابعة الأسرة</b><small>تابع صلاة أولادك، أو اربط جهازك بأسرتك</small></button>'
       + '</div></div>';
   }
-  function shareText() { return APP + ': تطبيق مجاني بلا إعلانات وبلا حسابات: تذكير بأوقات الصلاة، مصحف المدينة، أذكار، سبحة، قبلة. صدقة جارية، نسألكم الدعاء.'; }
+  /* نص المشاركة (تحديث 189): ميزات موجودة فعلًا، بلا ادّعاء «أول تطبيق» */
+  function shareText() {
+    return [APP + ' 🌿 كل ما يعينك على صلاتك في تطبيق واحد، مجاني وبلا إعلانات:',
+      '🔕 يكتم هاتفك وقت الصلاة ويعيد الصوت وحده',
+      '⏰ أصحابك يرنّون لك وقت الفجر من داخل التطبيق',
+      '📖 ختماتك: قراءة واستماع وتدبّر، ومصحف معلّم',
+      '📻 إذاعة القرآن الكريم',
+      '🌸 قسم خاص للنساء',
+      '🕌 أذانات وأذكار وسبحة وقبلة',
+      'صدقة جارية، حمّله وشاركه:'].join('\n');
+  }
   /* رمز تحميل ثابت (28 ديسمبر 2026): رابط release/latest لا يتغيّر مع التحديثات، يصلح لطباعته أو مشاركته مرة واحدة للأبد. */
   function dlqrHTML() {
     let qr = ''; try { qr = qrSvg(SOHBA_DL, 230); } catch (e) { /* تجاهل */ }
@@ -14619,7 +14629,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 188;
+const APP_BUILD = 189;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -14633,6 +14643,13 @@ function evlog(kind, text) {
 
 /* ---------- تتبّع كل صوت ويب (الأذان، الأناشيد، الأصوات، المعاينات) ---------- */
 const AUD = new Set();
+/* تحديث 189: «إيقاف مؤقت» من المشغّل الموحّد (el._hold) يُبقي الصوت في مكانه، وأي صوت جديد يُنهي المتوقف فلا يتراكبان */
+const nativePause = HTMLMediaElement.prototype.pause;
+function sndHold(el) { el._hold = true; el._holdAt = Date.now(); nativePause.call(el); }
+function sndResume(el) { try { const p = el.play(); if (p && p.catch) p.catch(() => toast('تعذّر استكمال الصوت')); } catch (e) { /* تجاهل */ } }
+function releaseHeld(except) { AUD.forEach((e) => { if (e !== except && e._hold) { try { e.pause(); } catch (x) { /* تجاهل */ } e._hold = false; AUD.delete(e); } }); }
+const sndSpan = (el) => { const base = el._start || 0, full = isFinite(el.duration) ? Math.max(0, el.duration - base) : 0; return { base, total: el._len ? Math.min(el._len, full) : full }; };
+function sndSeek(el, pos) { const s = sndSpan(el); if (!s.total) return; try { el.currentTime = s.base + Math.max(0, Math.min(pos, s.total - 0.3)); } catch (e) { /* تجاهل */ } }
 function audLabel(el) {
   const s = el.currentSrc || el.src || '';
   if (/^(data|blob):/.test(s)) return { k: 'مقطع مدمج', f: '' };
@@ -14645,12 +14662,13 @@ function audLabel(el) {
   HTMLMediaElement.prototype.play = function () {
     const el = this;
     try {
+      el._hold = false; if (el.tagName !== 'VIDEO') releaseHeld(el);
       if (!el.__tr && el.tagName !== 'VIDEO') { /* الفيديو يتحكم فيه المشاهد بنفسه */
         el.__tr = 1;
         const off = (why) => { if (AUD.delete(el)) { const l = audLabel(el); evlog('aud', '■ ' + why + ' عند ' + fmtS((Date.now() - el.__t0) / 1000) + ' · ' + l.k + (l.f ? ' (' + l.f + ')' : '')); } };
         el.addEventListener('playing', () => { if (!AUD.has(el)) { AUD.add(el); el.__t0 = Date.now(); el.__s0 = el.currentTime || 0; const l = audLabel(el); evlog('aud', '▶ بدأ ' + l.k + (l.f ? ' (' + l.f + ')' : '') + (el.__s0 > 0.4 ? ' من الثانية ' + fmtS(el.__s0) + ' في الملف' : '')); } });
         el.addEventListener('ended', () => off('انتهى'));
-        el.addEventListener('pause', () => { if (!el.ended) off('أوقف'); });
+        el.addEventListener('pause', () => { if (!el.ended && !el._hold) off('أوقف'); });
         el.addEventListener('error', () => off('خطأ'));
       }
     } catch (e) { /* تجاهل */ }
@@ -14673,7 +14691,7 @@ async function nvPoll() {
   try {
     const r = await pw.playing(), was = !!(nvInfo && nvInfo.on);
     nvInfo = r && r.on ? { on: true, what: r.what || 'الأذان', startedAt: +r.startedAt || Date.now(), dur: +r.dur || 0, raw: r.raw || '' } : null;
-    if (nvInfo && !was) { try { radioPause('تذكير'); } catch (e2) { /* تجاهل */ } }
+    if (nvInfo && !was) { releaseHeld(); try { radioPause('تذكير'); } catch (e2) { /* تجاهل */ } }
     if (nvInfo && !was) evlog('nat', '▶ المشغّل الأصلي: ' + nvInfo.what + (nvInfo.raw ? ' (' + nvInfo.raw + ')' : '') + (nvInfo.dur ? ' · طوله ' + fmtS(nvInfo.dur / 1000) : ''));
   } catch (e) { nvInfo = null; }
 }
@@ -14687,7 +14705,7 @@ async function audioBusy() { try { if (nvPW()) await nvPoll(); } catch (e) { /* 
 /* ---------- الشريط العائم: عدّاد الثواني + زر الإيقاف ---------- */
 /* تحديث 129: صوت الإذاعة والتلاوات له شريط تحكّمه الخاص (#rdmini)، فلا يظهر له الشريط الأحمر. باقي الأصوات (أذان، نغمة، نشيد، تذكير) كما هي */
 const rdOwn = (el) => { try { return !!((typeof RD !== 'undefined' && RD.kind && RD.au === el) || (typeof TL !== 'undefined' && TL.el === el)); } catch (e) { return false; } }; /* تلاوة المصحف لها شريطها */
-function webPlayingBar() { let best = null; AUD.forEach((el) => { if (!rdOwn(el) && !el.paused && !el.ended && el.__t0 && (!best || el.__t0 < best.__t0)) best = el; }); return best; }
+function webPlayingBar() { let best = null; AUD.forEach((el) => { if (!rdOwn(el) && (!el.paused || el._hold) && !el.ended && el.__t0 && (!best || el.__t0 < best.__t0)) best = el; }); return best; }
 function soundNowBar() {
   try { if (activeSeq) return true; } catch (e) { /* تجاهل */ }
   if (webPlayingBar()) return true;
@@ -14697,7 +14715,7 @@ function soundNowBar() {
 function barModel() {
   if (nvInfo && nvInfo.on) return { what: nvInfo.what, file: nvInfo.raw, el: (Date.now() - nvInfo.startedAt) / 1000, dur: nvInfo.dur / 1000, pos: null };
   const el = webPlayingBar();
-  if (el) { const l = audLabel(el), e = (Date.now() - el.__t0) / 1000, off = el.currentTime - (el.__s0 || 0); return { what: l.k, file: l.f, el: e, dur: 0, pos: (el.__s0 || 0) > 0.4 ? el.currentTime : null, off }; }
+  if (el) { const l = audLabel(el), e = (Date.now() - el.__t0) / 1000, off = el.currentTime - (el.__s0 || 0); const sp = sndSpan(el), sk = !!sp.total && !el._wp; return { what: l.k, file: l.f, el: sk ? Math.max(0, el.currentTime - sp.base) : e, dur: sk ? sp.total : 0, pos: (el.__s0 || 0) > 0.4 ? el.currentTime : null, off, node: sk ? el : null }; }
   if (soundNowBar()) { if (!barT0) barT0 = Date.now(); return { what: 'صوت التذكير', file: '', el: (Date.now() - barT0) / 1000, dur: 0, pos: null }; }
   return null;
 }
@@ -14706,7 +14724,7 @@ async function stopEverything() {
   evlog('user', 'ضغطت «إيقاف الصوت»' + (function () { const m = barModel(); return m ? ' عند ' + fmtS(m.el) + ' · ' + m.what + (m.file ? ' (' + m.file + ')' : '') : ''; })());
   try { stopAudio(); } catch (e) { /* تجاهل */ }
   try { radioStop('إيقاف الصوت'); } catch (e) { /* تجاهل */ }
-  try { AUD.forEach((el) => { try { el.pause(); } catch (e) { /* تجاهل */ } }); } catch (e) { /* تجاهل */ }
+  try { releaseHeld(); AUD.forEach((el) => { try { el.pause(); } catch (e) { /* تجاهل */ } }); } catch (e) { /* تجاهل */ }
   try { const pw = nvPW(); if (pw && typeof pw.playStop === 'function') await pw.playStop(); } catch (e) { /* تجاهل */ }
   nvInfo = null; barT0 = 0; if (wasTest) renderLayer(); /* يعود زر الصف إلى «استمع» */ stopBarRefresh(); toast('أوقف الصوت');
 }
@@ -14718,19 +14736,32 @@ function barName(f) {
   const k = base(f); if (!k) return '';
   try { const x = nshList().find((y) => base(y.file) === k); return x ? String(x.name).split(' — ')[0] : ''; } catch (e) { return ''; }
 }
+/* تحديث 189: نفس مشغّل الأناشيد لكل صوت: إيقاف مؤقت، ‎−10، ‎+10، إيقاف، وشريط يُسحب. صوت المشغّل الأصلي للهاتف لا يقبل إلا «إيقاف» */
+let barNode = null, barDrag = false;
+function stopBarBuild() {
+  const el = document.createElement('div'); el.id = 'stopbar'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'مشغّل الصوت');
+  el.innerHTML = '<div class="rmt"><b class="sbt"></b><span class="sbc" dir="ltr"></span></div><input type="range" class="sbr" min="0" max="1" value="0" step="1" aria-label="موضع التشغيل">'
+    + '<div class="rmb"><button type="button" class="rmp"></button><button type="button" class="rmj" data-s="-10" aria-label="رجوع 10 ثوان">−10</button><button type="button" class="rmj" data-s="10" aria-label="تقديم 10 ثوان">+10</button><button type="button" class="rms">إيقاف</button></div>';
+  el.querySelector('.rmp').addEventListener('click', () => { const n = barNode; if (!n) return; if (n._hold) sndResume(n); else sndHold(n); stopBarRefresh(); });
+  el.querySelectorAll('.rmj').forEach((b) => b.addEventListener('click', () => { const n = barNode; if (!n) return; sndSeek(n, n.currentTime - sndSpan(n).base + Number(b.dataset.s)); stopBarRefresh(); }));
+  el.querySelector('.rms').addEventListener('click', stopEverything);
+  const r = el.querySelector('.sbr');
+  r.addEventListener('input', () => { barDrag = true; });
+  r.addEventListener('change', () => { barDrag = false; if (barNode) sndSeek(barNode, Number(r.value)); stopBarRefresh(); });
+  document.body.appendChild(el); return el;
+}
 function stopBarRefresh() {
   const m = barModel(); let el = document.getElementById('stopbar');
-  if (!m) { barT0 = 0; if (el) { el.remove(); dockSync(); } return; }
+  if (!m) { barT0 = 0; barNode = null; barDrag = false; if (el) { el.remove(); dockSync(); } return; }
   const an = (adhanTest && adhanTestId && ADH[adhanTestId]) ? String(ADH[adhanTestId].name) : ''; /* تجربة أذان من المكتبة: نعرض اسم المؤذن */
-  const key = m.what + '|' + m.file + '|' + an;
-  if (!el || el.dataset.w !== key) {
-    if (!el) { el = document.createElement('div'); el.id = 'stopbar'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
-    el.dataset.w = key;
-    const nm = an || barName(m.file);
-    el.innerHTML = '<div class="sbl"><span class="sbt">' + esc(nm || m.what) + '</span><small class="sbf">' + (an ? 'يعمل الآن' : nm ? 'نشيد · يعمل الآن' : 'يعمل الآن') + '</small></div><b class="sbc" dir="ltr"></b><button type="button" class="sbb">إيقاف</button>';
-    el.querySelector('.sbb').addEventListener('click', stopEverything);
-  }
-  const c = el.querySelector('.sbc'); if (c) c.textContent = fmtS(m.el) + (m.dur ? ' / ' + fmtS(m.dur) : '');
+  if (!el) el = stopBarBuild();
+  barNode = m.node || null;
+  el.classList.toggle('rm-only', !barNode);
+  const nm = an || barName(m.file) || m.what, t = el.querySelector('.sbt'); if (t.textContent !== nm) t.textContent = nm;
+  const pp = el.querySelector('.rmp'), lab = barNode && barNode._hold ? '▶ استكمال' : '⏸ إيقاف مؤقت'; if (pp.textContent !== lab) pp.textContent = lab;
+  const r = el.querySelector('.sbr');
+  if (barNode && !barDrag) { r.max = Math.max(1, Math.round(m.dur)); r.value = Math.round(m.el); }
+  el.querySelector('.sbc').textContent = fmtS(m.el) + (m.dur ? ' / ' + fmtS(m.dur) : '');
   dockSync();
 }
 setInterval(() => { if (!document.hidden) stopBarRefresh(); }, 250);
@@ -14933,7 +14964,10 @@ function taatAct(a, d) {
   const dowOf = (k) => { const y = fromKey(k); return new Date(Date.UTC(y.y, y.m - 1, y.d)).getUTCDay(); };
   const W0 = () => { S.w = S.w || {}; S.w.cyc = S.w.cyc || []; return S.w; };
   const womenAge = () => !(S.age > 0 && S.age < 9); // من سن ٩؛ ومن لم تُدخل عمرها لا تُحجب عنها
-  const womenOn = () => S.gender === 'f' && womenAge() && !(S.w && S.w.hide);
+  /* 189: القسم مفتوح للجميع مؤقتًا ليجرّبه محمد — يُعاد false في التحديث التالي (190) */
+  const WOMEN_TEST_OPEN = true;
+  const womenAllowed = () => WOMEN_TEST_OPEN || (S.gender === 'f' && womenAge());
+  const womenOn = () => womenAllowed() && !(S.w && S.w.hide);
 
   /* ---------- الدورة ---------- */
   const cycSorted = () => W0().cyc.slice().sort((a, b) => (a.s < b.s ? -1 : 1));
@@ -15196,8 +15230,7 @@ function taatAct(a, d) {
       case 'wShow': { W0().hide = false; save(); renderApp(); return true; }
       /* مربع «النساء» في الرئيسية (تحديث 187): يفتح للنساء فقط، ومقفل عند الرجال */
       case 'wTile': {
-        if (S.gender !== 'f') { toast('قسم النساء للسيدات فقط'); return true; }
-        if (!womenAge()) { toast('يُفتح هذا القسم من سن ٩'); return true; }
+        if (!womenAllowed()) { toast(S.gender !== 'f' ? 'قسم النساء للسيدات فقط' : 'يُفتح هذا القسم من سن ٩'); return true; }
         if (S.w && S.w.hide) { W0().hide = false; save(); }
         tab = 'more'; mv = 'mine'; av = null; wf = null; renderApp(); window.scrollTo(0, 0); return true;
       }
