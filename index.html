@@ -893,6 +893,7 @@ body[data-font=def]{--font:'Tajawal','Cairo',system-ui,sans-serif}
 .qg-women .wf,.qg-women .wf *{stroke-linecap:round}
 .qg-women.locked .wf{filter:grayscale(1);opacity:.55}
 .qg-women.locked span{opacity:.6}
+.whero{display:block;width:104px;height:104px;margin:2px auto 8px}
 .focus .nx{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--hero-soft);opacity:.95}
 .week .wkh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
 .week .wkh h3{margin:0}.week .wkh span{font-size:12px;color:var(--soft)}
@@ -9381,8 +9382,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   ];
   const QG_MOSQUE_ICON = '<path d="M12 2v3M9 9a3 3 0 0 1 6 0v3H9zM4 21V11l3-2 2 2v10M18 21V11l-2-2-2 2v10M2 21h20"/>';
   const QG_SOHBA_ICON = '<path d="M2 23V11.5C2 6.6 8.2 5 12 2.4c3.8 2.6 10 4.2 10 9.1V23z" fill="#1B3A32" stroke="#C9962E" stroke-width=".9"/><path d="M4.6 21.8H19.4" stroke="#C9962E" stroke-width=".9"/><g fill="none" stroke="#F2C45A"><path d="M6.8 20.3H15.4" stroke-width="1.5"/><path d="M9 18.1 16.6 18.8" stroke-width="1.9"/><path d="M8.9 17.6C8.4 15.2 9 12.9 10.6 11.6" stroke-width="2.6"/></g><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#1B3A32" stroke-width="2"/><path d="M11 12.6 11.9 15.6 15.6 17.5" fill="none" stroke="#F2C45A" stroke-width="1"/><circle cx="12.1" cy="9.1" r="1.9" fill="#F2C45A" stroke="none"/><path d="M10.2 8.5C10.3 6.2 13.9 6.3 14.1 8.9z" fill="#FFF8E6" stroke="none"/><circle class="fin" cx="12" cy="1.3" r="1.1"/><path class="sig g1" d="M9.2 3.4a3.4 3.4 0 0 1 0-3.6M14.8 3.4a3.4 3.4 0 0 0 0-3.6"/><path class="sig g2" d="M6.8 4.4a6 6 0 0 1 0-5.4M17.2 4.4a6 6 0 0 0 0-5.4"/>'; /* مسجد وبداخله مصلٍّ خاشع في جلسة الصلاة، وإشارة تخرج من أعلاه */
-  /* أيقونة قسم النساء (تحديث 187): سيدة محجبة بنفس روح أيقونة صحبة؛ عليها قفل لغير النساء */
-  const QG_WOMEN_ICON = '<path d="M2 23V11.5C2 6.6 8.2 5 12 2.4c3.8 2.6 10 4.2 10 9.1V23z" fill="#1B3A32" stroke="#C9962E" stroke-width=".9"/><circle class="fin" cx="12" cy="1.3" r="1.1"/><path d="M12 6C9 6 7.5 8.400 7.500 11.200c0 1.900-.3 3.200-1.100 4.700C5.500 17.500 5 19.200 5.2 21.400h13.600c.2-2.2-.3-3.900-1.200-5.500-.8-1.5-1.100-2.800-1.100-4.700C16.500 8.400 15 6 12 6z" fill="#F2C45A" stroke="none"/><path d="M12 8.300c1.7 0 2.75 1.3 2.750 3.1 0 2-1.350 3.600-2.750 3.600s-2.750-1.600-2.750-3.600c0-1.800 1.050-3.100 2.750-3.100z" fill="#FFF8E6" stroke="none"/><path d="M10.2 11.300q.55.5 1.1 0M12.700 11.300q.55.5 1.1 0M11.1 13.200q.9.7 1.800 0" fill="none" stroke="#1B3A32" stroke-width=".5"/><path d="M9.100 13.400C9.800 16.400 13 17.600 16.700 15.900M7 18.500C9.700 20 13.600 20.100 17.600 18.300" fill="none" stroke="#B9862A" stroke-width=".8"/><path d="M4.6 21.8H19.4" stroke="#C9962E" stroke-width=".9"/>';
+  const QG_WOMEN_ICON = womenEmblem('#1B3A32', '#F2C45A', '#A87A22');
   const QG_LOCK_ICON = '<g class="lk"><circle cx="19" cy="18.6" r="5" fill="#4B5560" stroke="#fff" stroke-width=".8"/><rect x="16.7" y="18" width="4.6" height="3.5" rx=".7" fill="#fff" stroke="none"/><path d="M17.600 18v-1.1a1.400 1.400 0 0 1 2.8 0V18" fill="none" stroke="#fff" stroke-width=".8"/></g>';
   function womenTileHTML() {
     const open = S.gender === 'f' && womenAge();
@@ -14619,7 +14619,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 187;
+const APP_BUILD = 188;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -15048,6 +15048,15 @@ function taatAct(a, d) {
     ['عند انتهاء الدم', 'إذا ذهب قدر الحيضة غسلتِ الدم واغتسلتِ وصلّيتِ، ثم تقضين الصيام الفائت.', 'متفق عليه (حديث فاطمة بنت أبي حبيش).'],
     ['إن استمر الدم أو اضطرب', 'قد يكون استحاضة أو غير ذلك، والتطبيق لا يحكم فيه. اسألي مختصة أو مختصًا (وبعض الحالات تحتاج طبيبة).', ''],
   ];
+  /* أيقونة قسم النساء (تحديث 188، اختيار محمد): محجبة بلا ملامح بوردتين ذهبيتين. رقم ٢ لمربع الرئيسية، ورقم ٣ أعلى القسم */
+  function womenEmblem(bg, main, line) {
+    const fl = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + [0, 72, 144, 216, 288].map((a) => '<ellipse cx="0" cy="-12" rx="10" ry="12.5" fill="#FFFDF6" stroke="' + line + '" stroke-width="1.8" transform="rotate(' + a + ')"/>').join('') + '<circle r="7.5" fill="' + line + '"/></g>';
+    return '<g transform="scale(.1)" stroke="none"><path d="M20 230V115C20 66 82 50 120 22C158 50 220 66 220 115V230Z" fill="' + bg + '" stroke="#C9962E" stroke-width="8" stroke-linejoin="round"/><circle cx="120" cy="13" r="10" fill="#C9962E"/>'
+      + '<path d="M120 50C160 50 181 80 180 114C179 134 173 147 169 155C184 172 203 188 209 226H31C37 190 55 172 71 155C65 144 60 130 60 113C60 78 82 50 120 50Z" fill="' + main + '"/>'
+      + '<path d="M120 70C143 70 156 90 156 112C156 139 139 160 120 160C101 160 84 139 84 112C84 90 97 70 120 70Z" fill="#FFF3D6"/>'
+      + '<path d="M165 158C145 188 108 201 62 204" fill="none" stroke="' + line + '" stroke-width="5" stroke-linecap="round"/>'
+      + fl(75, 92, 1.15) + fl(63, 124, .68) + '</g>';
+  }
   function mineHTML() {
     const w = W0(), k = todayK(), c = periodNow(), pr = predict(), oi = owedInfo(), paused = periodPaused();
     const st = c ? '<div class="wst on"><small>اليوم</small><b>أنتِ في أيام العذر</b><span>اليوم ' + ar(kDiff(c.s, k) + 1) + (c.e ? ' · تنتهي ' + wBoth(c.e) : ' · لم تُسجَّل نهايتها بعد') + '</span></div>'
@@ -15063,7 +15072,7 @@ function taatAct(a, d) {
     const set = '<div class="sec"><h3>الخصوصية والإعدادات</h3><p>كل ما تكتبينه محفوظ على هذا الجهاز فقط، بلا حساب ولا إرسال لأي جهة. ومسح بيانات المتصفح يمسحه.</p>'
       + '<div class="chk">' + chk('wPause', w.pause !== false, 'أوقفي تذكير الصلاة تلقائيًا أيام الدورة') + chk('wDhikr', w.remDhikr !== false, 'ذكّريني بالذكر والدعاء في هذه الأيام') + '</div>'
       + '<div class="btns"><button class="btn ghost" data-act="wHide">إخفاء هذا الكرت</button></div></div>';
-    return '<div class="wrap">' + backBar('خاص بي', 'يظهر لكِ وحدكِ') + st + pausedNote + quick + form + pred + (hist ? '<div class="sec"><h3>تسجيلاتي</h3>' + hist + '</div>' : '') + qd + rules + set + '</div>';
+    return '<div class="wrap">' + backBar('خاص بي', 'يظهر لكِ وحدكِ') + '<svg class="whero" viewBox="0 0 24 24" aria-hidden="true">' + womenEmblem('#FBF3DF', '#D9A441', '#8A621A') + '</svg>' + st + pausedNote + quick + form + pred + (hist ? '<div class="sec"><h3>تسجيلاتي</h3>' + hist + '</div>' : '') + qd + rules + set + '</div>';
   }
   function wFormHTML() {
     const cal = wf.cal, ty = todayY(), hy = hnow().y;
