@@ -9033,7 +9033,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   }
 
   /* ---------- الصوت ---------- */
-  let ac = null, curAudio = null, seq = 0;
+  let ac = null, curAudio = null, seq = 0, liveAdhan = 0; /* 212: رقم تسلسل أذان الصلاة الحقيقي وهو شغال */
   function audio() {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
     if (ac.state === 'suspended') ac.resume().catch(() => {});
@@ -9200,7 +9200,8 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
   }
   function stopAdhanTest() { if (adhanTest) { try { adhanTest.pause && adhanTest.pause(); } catch (e) { /* تجاهل */ } adhanTest = null; adhanTestId = ''; } }
   // معاينات الصوت (أذان، نغمة، مقاطع، عرض تجريبي) تتوقف تلقائيًا عند الخروج منها؛ أما نداء الصلاة الفعلي فلا يُقطع
-  function stopPreviews() { if (ov && !ov.demo) return; if (ov && ov.demo) { stopDemo(); } else stopAudio(); }
+  /* 212 (بلاغ محمد 31/12): أذان الصلاة الحقيقي لا يقطعه تصغير الشباك ولا التنقل بين الصفحات؛ يقف بزرار «إيقاف» فقط */
+  function stopPreviews() { if (liveAdhan && liveAdhan === seq) return; if (ov && !ov.demo) return; if (ov && ov.demo) { stopDemo(); } else stopAudio(); }
   function stopAudio() { stopAdhanTest(); seq++; callOn = false; if (curAudio) { try { curAudio.pause(); } catch (e) { /* تجاهل */ } curAudio = null; } try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* تجاهل */ } }
   function pickVoice(per) {
     const vs = (window.speechSynthesis.getVoices() || []).filter((x) => /^ar/i.test(x.lang)); if (!vs.length) return null;
@@ -9406,7 +9407,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     if (stage === 'pre' || stage === 'prep') { banner = { t: 'بعد ' + extra.min + ' دقائق: صلاة ' + pname(win.key, dk), b: stage === 'prep' ? 'تهيّأ الآن: الوضوء والسجادة.' : 'وقت كافٍ لتتوضأ وتتهيأ.' }; setTimeout(() => { banner = null; renderLayer(); }, 9000); if (!webAudioOff()) playStage(stage, win.key, pname(win.key, dk)); renderLayer(); return; }
     /* وقت الأذان: صوت فقط بلا شاشة تعترض المصلّي. شاشة «قمتُ للصلاة؟» تبدأ بعد 20 دقيقة من الأذان */
     try { evlog('ov', 'مرحلة ' + stage + ' · صلاة ' + pname(win.key, dk) + (stage === 'call' ? ' (صوت فقط)' : ' (شاشة)')); } catch (e) { /* تجاهل */ }
-    if (stage === 'call') { if (!webAudioOff()) playStage(stage, win.key, pname(win.key, dk)); pcAlert(win, dk, stage); renderApp(); try { stopBarRefresh(); } catch (e) { /* تجاهل */ } return; }
+    if (stage === 'call') { if (!webAudioOff()) { const run = playStage(stage, win.key, pname(win.key, dk)), my = seq; liveAdhan = my; run.catch(() => {}).then(() => { if (liveAdhan === my) liveAdhan = 0; }); } pcAlert(win, dk, stage); renderApp(); try { stopBarRefresh(); } catch (e) { /* تجاهل */ } return; }
     try { if (TL.on && TL.playing) tlPause(); } catch (e) { /* تجاهل */ }
     ov = { id: key, k: win.key, dk, stage, mode: 'call', demo: false, win, since: now() };
     renderLayer(); if (!webAudioOff()) playStage(stage, win.key, pname(win.key, dk)); pcAlert(win, dk, stage);
@@ -9423,6 +9424,8 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
     if (ov && ov.mode === 'praying' && t - ov.since > 30 * MIN) { ov.mode = 'confirm'; renderLayer(); }
     if (ov && ov.demo) return;
     if (periodGuard(t)) return;
+    /* 212: شاشة «قمتُ للصلاة؟ / هل صلّيت؟» المتروكة من صلاة انتهى وقتها كانت تمنع أذان الصلاة التالية على جهاز مفتوح */
+    if (ov && ov.win && t >= ov.win.end && (ov.mode === 'praying' || ov.mode === 'confirm' || ov.mode === 'celebrate')) { ov = null; renderLayer(); }
     if (ov && (ov.mode === 'praying' || ov.mode === 'confirm' || ov.mode === 'celebrate')) return;
     for (const d of [PT.addDays(ymd, -1), ymd]) {
       const dk = PT.dateKey(d); const W = dayWins(d);
@@ -15483,7 +15486,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 211;
+const APP_BUILD = 212;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
