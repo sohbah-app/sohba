@@ -9356,7 +9356,7 @@ try { var d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.get
 
   /* ---------- سلّم التذكير ---------- */
   /* مواعيد الأصوات: لكل بند تشغيل/إيقاف وإزاحة. before/prep/ending: m = الدقائق قبل الموعد؛ والبقية sh = إزاحة بالدقائق عن الموعد الأساسي */
-  const VT_DEF = { before: { on: true, m: 10 }, prep: { on: true, m: 5 }, ending: { on: false, m: 15 }, sunan: { on: false }, adhkar: { on: false } }; /* تحديث 144: الافتراضي أقل إزعاجًا: قرب نهاية الوقت والسنن والأذكار اختيارية */
+  const VT_DEF = { before: { on: true, m: 10 }, prep: { on: false, m: 5 }, ending: { on: false, m: 15 }, sunan: { on: false }, adhkar: { on: false } }; /* تحديث 144: الافتراضي أقل إزعاجًا: قرب نهاية الوقت والسنن والأذكار اختيارية */
   const vt = (id) => Object.assign({ on: true, sh: 0 }, VT_DEF[id] || {}, (S.vt || {})[id] || {});
   function buildEvents(win) {
     const ev = []; const add = (id, t, stage) => ev.push({ id, t, stage });
@@ -15148,11 +15148,11 @@ function nshAllOff() {
 function baseApply(full) {
   S.toneRepeat = false; S.callFlow = 'base'; S.toneOn = false; /* تحديث 109: لا أناشيد افتراضيًا، والنشيد اختياري */
   const v = full ? {} : Object.assign({}, S.vt || {});
-  v.before = Object.assign({}, v.before, { on: true, m: 10 }); v.prep = Object.assign({}, v.prep, { on: S.mode === 'child', m: 5 }); S.vt = v;
+  v.before = Object.assign({}, v.before, { on: true, m: 10 }); v.prep = Object.assign({}, v.prep, { on: false, m: 5 }); S.vt = v;
   nshAllOff(); /* تحديث 132: لا نشيد يومي يعمل افتراضيًا (لا يا إله الكون ولا يا طالب الحق ولا غيرهما)؛ أناشيد العيد كما هي */
   S.adhanMode = 'full'; S.nshFull = true; /* الأذان والأناشيد كاملة افتراضيا؛ زر «الطول» يبدلها إلى المختصر */
   S.nagMax = 1; S.thirdsRem = false; S.ishraqRem = false; S.duhaRem = false; S.birds = false; v.ending = Object.assign({}, v.ending, { on: false }); v.sunan = Object.assign({}, v.sunan, { on: false }); v.adhkar = Object.assign({}, v.adhkar, { on: false }); S.greetOn = false; S.vt = v;
-  S.baseV = 8; custNshOff(); save(); nativeSoon();
+  S.baseV = 9; custNshOff(); save(); nativeSoon();
 }
 /* تحديث 141 (طلب محمد 17/12): «يا إله الكون» كان يعمل يوميًا 18:00 قبل العشاء كموعد بساعة (S.cust) ولم يمسّه إيقاف الأناشيد الافتراضي؛ نوقف كل موعد مخصص نشيده n03 (يبقى محفوظًا ويمكن تشغيله من «مواعيدي») */
 function custNshOff() { if (Array.isArray(S.cust)) S.cust = S.cust.map((c) => (c && c.nsh === 'n03' && c.on ? Object.assign({}, c, { on: false }) : c)); }
@@ -15167,11 +15167,13 @@ function baseMigrate() {
   if (S.baseV < 6) { custNshOff(); S.baseV = 6; save(); nativeSoon(); }
   /* تحديث 144 (طلب محمد 18/12، الناس تشتكي من كثرة التنبيهات): يبقى «اقتربت الصلاة» والأذان وتذكير واحد بعد الصلاة؛ والباقي مطفأ افتراضيًا (قرب نهاية الوقت، السنن، الأذكار، التذكير الثاني فما بعده، تحية فتح التطبيق) ويُفعَّل من «التحكم في كل شيء». مرة واحدة فقط */
   if (S.baseV < 7) {
-    const v = Object.assign({}, S.vt || {}); ['ending', 'sunan', 'adhkar'].forEach((id) => { v[id] = Object.assign({}, v[id], { on: false }); }); v.prep = Object.assign({}, v.prep, { on: S.mode === 'child' }); S.vt = v;
+    const v = Object.assign({}, S.vt || {}); ['ending', 'sunan', 'adhkar'].forEach((id) => { v[id] = Object.assign({}, v[id], { on: false }); }); v.prep = Object.assign({}, v.prep, { on: false }); S.vt = v;
     S.nagMax = 1; S.greetOn = false; S.baseV = 7; save(); try { fired.clear(); primeFired(); } catch (e) { /* تجاهل */ } nativeSoon();
   }
   /* تحديث 145 (طلب محمد 18/12): الإشراق والضحى وعصافيرهما اختيارية (مطفأة افتراضيًا)؛ الوتر والجمعة كما هما */
   if (S.baseV < 8) { S.thirdsRem = false; S.ishraqRem = false; S.duhaRem = false; S.birds = false; S.baseV = 8; save(); try { fired.clear(); primeFired(); } catch (e) { /* تجاهل */ } nativeSoon(); }
+  /* تحديث 215 (طلب محمد 31/12): لا تنبيه «التهيؤ» قبل الصلاة بـ5 دقايق؛ يبقى «قبل الصلاة» بـ10 والأذان و«صليت؟» مرة. يُطفأ مرة واحدة للجميع، ومن أراده يشغّله من «التذكيرات» */
+  if (S.baseV < 9) { const v = Object.assign({}, S.vt || {}); v.prep = Object.assign({}, v.prep, { on: false }); S.vt = v; S.baseV = 9; save(); try { fired.clear(); primeFired(); } catch (e) { /* تجاهل */ } nativeSoon(); }
 }
 function playerHTML() {
   let ok = false; try { ok = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SohbaPower); } catch (e) { ok = false; }
@@ -15607,7 +15609,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 214;
+const APP_BUILD = 215;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
