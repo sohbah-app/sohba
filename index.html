@@ -15609,7 +15609,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 215;
+const APP_BUILD = 216;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -16650,7 +16650,7 @@ function rdStart(kind, name, url, list, li, rec, pos, left) {
 function rdGo(i) {
   if (!RD.list.length || i < 0 || i >= RD.list.length) return;
   const n = RD.list[i], rec = RD.rec, nm = rdRecObj(rec)[1] + ' · سورة ' + SN[n];
-  const au = RD.au; if (!au) return; RD.li = i; RD.name = nm; RD.userPaused = false; au.src = rdUrl(rec, n); const pr = au.play(); if (pr && pr.catch) pr.catch(() => {}); try { evlog('radio', 'تشغيل: ' + nm); } catch (e) { /* تجاهل */ } renderApp();
+  const au = RD.au; if (!au) return; if (RD.kind === 'rec') { S.rdLast = { rec, n }; save(); } RD.li = i; RD.name = nm; RD.userPaused = false; au.src = rdUrl(rec, n); const pr = au.play(); if (pr && pr.catch) pr.catch(() => {}); try { evlog('radio', 'تشغيل: ' + nm); } catch (e) { /* تجاهل */ } renderApp();
 }
 function rdSleep(min) {
   if (RD.sleepT) { clearTimeout(RD.sleepT); RD.sleepT = 0; RD.sleepAt = 0; }
@@ -16690,7 +16690,7 @@ function radioHTML() {
       + (RD.radOpen ? (RD.all ? '<input type="search" id="rd-q" class="qsearch" placeholder="ابحث باسم الإذاعة" autocomplete="off"><div class="rdl" id="rd-allist">' + rdAllHTML('') + '</div>' : '<p class="muted">جارٍ تحميل القائمة من mp3quran.net…</p>') + '<div class="btns"><button class="btn ghost" data-act="rdDiag">اختبار الاتصال</button></div>' + (RD.diag ? '<div class="rdwarn" id="rd-diag">' + RD.diag + '</div>' : '') : '') + '</div>'
       + foldSec('rd-add', 'أضف إذاعة بنفسك', '<p class="muted">مثل إذاعة القدس: ألصق رابط البث (http أو https) واسمها.</p><label class="f" for="rd-n">الاسم</label><input type="text" id="rd-n" autocomplete="off"><label class="f" for="rd-u">رابط البث</label><input type="url" id="rd-u" dir="ltr" autocomplete="off" placeholder="https://"><div class="btns"><button class="btn" data-act="rdAdd">إضافة</button></div>');
   } else {
-    const r = rdRecObj(S.rdRec || 'alafasy'); const curSura = (RD.kind === 'rec' && RD.rec === r[0] && RD.list.length) ? RD.list[RD.li] : (S.rdLast && S.rdLast.rec === r[0] ? S.rdLast.n : 0);
+    const r = rdRecObj(S.rdRec || 'alafasy'); const curSura = (RD.kind === 'rec' && RD.list.length) ? RD.list[RD.li] : (S.rdLast ? S.rdLast.n : 0); /* 216: السورة المختارة تفضل مختارة مع أي شيخ */
     const sc = 114 - (RD_MISS[r[0]] || []).length;
     const cur = S.rdRec || 'alafasy', favs = rdFavs(), isFav = favs.indexOf(cur) >= 0;
     const rb = (x) => '<button data-act="rdRec" data-id="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>';
@@ -16765,6 +16765,12 @@ function ruqyahHTML() {
     + loc + au + '<div class="sec"><h3>المكتوب</h3>' + sec + '</div>' + rdSleepHTML()
     + '<p class="note">النصوص من القرآن والسنة، وتحتاج مراجعة متخصص قبل النشر العام. الصوت من mp3quran.net.</p></div>';
 }
+/* تشغيل تلاوة من سورة n وما بعدها بصوت القارئ rec */
+function rdPlaySura(rec, n) {
+  const l = []; for (let i = n; i <= 114; i++) if (rdHas(rec, i)) l.push(i);
+  if (!l.length) return;
+  S.rdLast = { rec, n: l[0] }; save(); rdStart('rec', rdRecObj(rec)[1] + ' · سورة ' + SN[l[0]], rdUrl(rec, l[0]), l, 0, rec);
+}
 function radAct(a, d) {
   switch (a) {
     case 'rdAll': RD.radOpen = !RD.radOpen; renderApp(); if (RD.radOpen && !RD.all) rdLoadAll(); return true;
@@ -16777,10 +16783,16 @@ function radAct(a, d) {
     case 'rdRadio': { const s = rdStations().find((x) => x.id === d.id); if (!s) return true; if (RD.kind === 'radio' && RD.name === s.n) { radioStop('بطلب المستخدم'); renderApp(); } else rdStart('radio', s.n, s.u); return true; }
     case 'rdAdd': { const n = ($('#rd-n') || {}).value || '', u = (($('#rd-u') || {}).value || '').trim(); if (!n.trim() || !/^https?:\/\/\S+$/i.test(u)) { toast('اكتب الاسم ورابطًا يبدأ بـ http أو https'); return true; } S.rdCus = (S.rdCus || []).concat([{ n: n.trim(), u }]).slice(-12); save(); renderApp(); toast('أُضيفت الإذاعة · تم الحفظ ✓'); return true; }
     case 'rdDel': { const i = +String(d.id).slice(1); S.rdCus = (S.rdCus || []).filter((x, j) => j !== i); save(); if (RD.kind === 'radio') radioStop('حذف'); renderApp(); return true; }
-    case 'rdRec': S.rdRec = d.id; save(); renderApp(); return true;
+    case 'rdRec': { /* 216 (طلب محمد): اختيار الشيخ يشغّل نفس السورة المختارة بصوته فورًا */
+      S.rdRec = d.id; save();
+      const n = (RD.kind === 'rec' && RD.list.length) ? RD.list[RD.li] : (S.rdLast ? S.rdLast.n : 0);
+      if (!n || (RD.kind === 'rec' && RD.rec === d.id)) { renderApp(); return true; }
+      if (!rdHas(d.id, n)) { toast('سورة ' + SN[n] + ' غير متوفرة لهذا القارئ. اختر شيخًا آخر أو سورة أخرى.'); renderApp(); return true; }
+      rdPlaySura(d.id, n); return true;
+    }
     case 'rdAllToggle': RD.allOpen = !RD.allOpen; renderApp(); return true;
     case 'rdFav': { const id = S.rdRec || 'alafasy', f = rdFavs().slice(), i = f.indexOf(id); if (i >= 0) { if (f.length <= 1) { toast('اترك قارئًا واحدًا على الأقل في المفضلة.'); return true; } f.splice(i, 1); } else { if (f.length >= 8) { toast('المفضلة ثمانية كحد أقصى. أزل واحدًا أولًا.'); return true; } f.push(id); } S.rdFav = f; save(); renderApp(); return true; }
-    case 'rdSura': case 'rdSuraSel': { const n = a === 'rdSura' ? +d.n : +(($('#rd-s') || {}).value || 1), rec = S.rdRec || 'alafasy', l = []; for (let i = n; i <= 114; i++) if (rdHas(rec, i)) l.push(i); if (!l.length) return true; const n1 = l[0]; S.rdLast = { rec, n: n1 }; save(); rdStart('rec', rdRecObj(rec)[1] + ' · سورة ' + SN[n1], rdUrl(rec, n1), l, 0, rec); return true; }
+    case 'rdSura': case 'rdSuraSel': rdPlaySura(S.rdRec || 'alafasy', a === 'rdSura' ? +d.n : +(($('#rd-s') || {}).value || 1)); return true;
     case 'rqRec': S.rqRec = d.id; save(); renderApp(); return true;
     case 'rqPlay': { const x = RQ_LISTS[+d.i]; if (!x) return true; const rec = S.rqRec && RQ_RECS.indexOf(S.rqRec) >= 0 ? S.rqRec : 'alafasy'; rdStart('ruq', rdRecObj(rec)[1] + ' · سورة ' + SN[x[1][0]], rdUrl(rec, x[1][0]), x[1], 0, rec); return true; }
     case 'rqFile': { const x = rqLocal().find((y) => y.id === d.id); if (!x) return true; if (RD.kind === 'ruqf' && RD.fid === x.id) { radioStop('بطلب المستخدم'); renderApp(); return true; } if (!pkReady('ruq-' + x.id)) { pkStart('ruq-' + x.id); return true; } rdStart('ruqf', x.name, pkURL('ruq-' + x.id, x.file), [], 0, '', (S.rqPos && S.rqPos[x.id]) || 0); RD.fid = x.id; RD.dur = x.dur; return true; }
