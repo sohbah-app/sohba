@@ -2,17 +2,17 @@
    - القشرة (index وmanifest والأيقونات): تُخزَّن عند التثبيت وتُحدَّث بهدوء في الخلفية.
    - صفحات المصحف والأصوات: تُخزَّن عند أول استخدام (لا تُحمَّل كلها دفعة واحدة).
    VERSION يُستبدل عند كل بناء، فيتجدد التخزين عند صدور نسخة جديدة. */
-const VERSION = '202612311301-c52309f4';
+const VERSION = '202612311505-68cc867e';
 const SHELL = 'qurra-shell-' + VERSION, MEDIA = 'qurra-media-v1';
 /* 207: ملفات تغيّر محتواها بنفس الاسم تُحذف من التخزين القديم مرة واحدة */
-const STALE_MEDIA = ['/assets/tone/fajr.mp3'];
+const STALE_MEDIA = ['/assets/tone/fajr.mp3', '/assets/tone/qiyam.mp3', '/assets/tone/birds.mp3', '/assets/adhan/a458122.mp3', '/assets/adhan/a673506.mp3']; /* 214: رُفع علوّها */
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('qurra-shell-') && k !== SHELL).map((k) => caches.delete(k)))).then(() => caches.open(MEDIA)).then(async (c) => { if (await c.match('./stale-207')) return; for (const q of await c.keys()) if (STALE_MEDIA.some((f) => q.url.endsWith(f))) await c.delete(q); await c.put('./stale-207', new Response('1')); }).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('qurra-shell-') && k !== SHELL).map((k) => caches.delete(k)))).then(() => caches.open(MEDIA)).then(async (c) => { if (await c.match('./stale-214')) return; for (const q of await c.keys()) if (STALE_MEDIA.some((f) => q.url.endsWith(f))) await c.delete(q); await c.put('./stale-214', new Response('1')); }).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const r = e.request; if (r.method !== 'GET') return;
