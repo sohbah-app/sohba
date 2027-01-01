@@ -2,7 +2,7 @@
    - القشرة (index وmanifest والأيقونات): تُخزَّن عند التثبيت وتُحدَّث بهدوء في الخلفية.
    - صفحات المصحف والأصوات: تُخزَّن عند أول استخدام (لا تُحمَّل كلها دفعة واحدة).
    VERSION يُستبدل عند كل بناء، فيتجدد التخزين عند صدور نسخة جديدة. */
-const VERSION = '202701011650-14dd4f5a';
+const VERSION = '202701012025-ad83cbea';
 const SHELL = 'qurra-shell-' + VERSION, MEDIA = 'qurra-media-v1';
 /* 207: ملفات تغيّر محتواها بنفس الاسم تُحذف من التخزين القديم مرة واحدة */
 const STALE_MEDIA = ['/assets/tone/fajr.mp3', '/assets/tone/qiyam.mp3', '/assets/tone/birds.mp3', '/assets/adhan/a458122.mp3', '/assets/adhan/a673506.mp3']; /* 214: رُفع علوّها */
