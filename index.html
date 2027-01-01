@@ -2223,7 +2223,9 @@ body.desk.desktouch:not(.deskrail){--dkw:212px}
 @media (prefers-reduced-motion:reduce){.khtabs button.khg{animation:none;box-shadow:0 0 9px 1px color-mix(in srgb,var(--glw) 55%,transparent)}}
 /* 225: «تحديث جديد متوفر» برتقالي يفتح ويغمق من جوّه (بلا ضي من برّه)؛ يظهر فقط عند وجود نسخة أحدث */
 .updchip.new,.duo>.updchip.new,body.night[data-mode] .duo>.updchip.new{background:#DB6A00;border-color:#DB6A00;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);animation:updBlink 1.8s ease-in-out infinite}
-@keyframes updBlink{0%,100%{background-color:#F07F0A;border-color:#F07F0A}50%{background-color:#AD4300;border-color:#AD4300}}
+@keyframes updBlink{0%,100%{background-color:#F07F0A;border-color:#F07F0A}50%{background-color:#D31F1F;border-color:#D31F1F}}
+/* 236 (طلب محمد): يومض أورنج/أحمر حتى لو «إظهار الحركة» مقفول في ويندوز أو الموبايل، عشان النسخة الجديدة تتشاف */
+@media (prefers-reduced-motion:reduce){.updchip.new,.duo>.updchip.new,body.night[data-mode] .duo>.updchip.new{animation:updBlink 1.8s ease-in-out infinite!important}}
 /* 224: اختيار علوّ التذكيرات */
 .mhrs.m3{grid-template-columns:repeat(3,1fr)}
 .mhrs.m3 button:last-child:nth-child(odd){grid-column:auto}
@@ -13224,14 +13226,14 @@ function updPageHTML() {
 }
 async function updCheck(force) {
   try {
-    if (!force && Date.now() - (UPD.t || 0) < 30 * 60e3) return;
+    if (!force && Date.now() - (UPD.t || 0) < 9 * 60e3) return;
     if (navigator.onLine === false) { if (force) { UPD.msg = 'لا يوجد اتصال بالإنترنت.'; updRedraw(); } return; }
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, to = ctl && setTimeout(() => ctl.abort(), 9000);
     let r; try { r = await fetch(UPD_JSON + '?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined }); } finally { if (to) clearTimeout(to); }
     if (!r.ok) { if (force) { UPD.msg = 'تعذّر الوصول إلى الخادم الآن.'; updRedraw(); } return; }
     const j = await r.json(); const n = +(j && j.build); if (!n) return;
-    UPD.n = n; UPD.apk = (j.apk || '').indexOf('https://github.com/sohbah-app/sohba/') === 0 ? j.apk : UPD_APK_DEF; UPD.exe = (j.exe || '').indexOf('https://github.com/sohbah-app/sohba/') === 0 ? j.exe : UPD_EXE_DEF;
-    UPD.t = Date.now(); UPD.msg = force ? (n > APP_BUILD ? '' : 'أنت على أحدث نسخة.') : UPD.msg; updSave(); updRedraw();
+    const was = UPD.n; UPD.n = n; UPD.apk = (j.apk || '').indexOf('https://github.com/sohbah-app/sohba/') === 0 ? j.apk : UPD_APK_DEF; UPD.exe = (j.exe || '').indexOf('https://github.com/sohbah-app/sohba/') === 0 ? j.exe : UPD_EXE_DEF;
+    UPD.t = Date.now(); UPD.msg = force ? (n > APP_BUILD ? '' : 'أنت على أحدث نسخة.') : UPD.msg; updSave(); if (force || was !== n) updRedraw(); /* لا نعيد رسم الصفحة كل ١٠ دقايق بلا سبب */
   } catch (e) { if (force) { UPD.msg = 'تعذّر التحقق الآن. أعد المحاولة.'; updRedraw(); } /* لا إنترنت: نعيد المحاولة لاحقًا */ }
 }
 function updExeDownload() {
@@ -13306,7 +13308,9 @@ function updAct(a) {
   if (a === 'updLater') { if (updUI.st !== 'dl' && updUI.st !== 'inst') updUI = { st: '', pct: 0, msg: '' }; UPD.laterN = UPD.n; UPD.later = Date.now() + 864e5; updSave(); renderApp(); return true; }
   return false;
 }
-setTimeout(() => updCheck(false), 6000);
+/* 236: نتحقق عند كل فتح، ثم كل ١٠ دقايق وصحبة فاتحة (على الكمبيوتر تظل فاتحة أيامًا)، عشان الزر ينوّر وحده */
+setTimeout(() => { UPD.t = 0; updCheck(false); }, 6000);
+setInterval(() => updCheck(false), 10 * 60e3);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   setTimeout(() => updCheck(false), 1500);
@@ -16029,7 +16033,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 235;
+const APP_BUILD = 236;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
