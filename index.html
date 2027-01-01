@@ -2322,6 +2322,9 @@ body:not(.tvmode) .mpanel .mpg>*{flex:0 0 calc(33.333% - 3px)}
 body:not(.tvmode) .mpanel .mpg.two>*{flex-basis:calc(50% - 2px)}
 @media (min-width:700px){body:not(.tvmode) .mpanel .mpg{gap:10px}body:not(.tvmode) .mpanel .mpg>*,body:not(.tvmode) .mpanel .mpg.two>*{flex-basis:calc(20% - 8px)}}
 
+/* 235 (طلب محمد): مربعات أسفل الرئيسية على نفس خطَّي العمودين اللي فوقها (نفس العرض ونفس الفاصل) */
+body.desk .wrap.dkhome.two>.dkcol.below{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -16026,7 +16029,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 234;
+const APP_BUILD = 235;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
