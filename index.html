@@ -2405,6 +2405,13 @@ body.night[data-mode][data-npal]:not([data-npal=def]) .wjudge .wv{background:var
   #desk button[data-v=sohba] svg .fin{animation:livtw 2.4s ease-in-out infinite!important}
 }
 
+/* 239 (بلاغ محمد: ريلمي 11 برو): لما «حجم العرض» في الموبايل مكبّر الشاشة بتضيق، وأزرار الرأس كانت بتخرج برّه فتعرّض الصفحة كلها.
+   دلوقتي الأزرار تنزل سطر تاني وتتوزّع بالتساوي */
+.hfold>.top{flex-wrap:wrap;row-gap:8px}
+.hfold>.top .topbtns{flex:1 0 auto;justify-content:flex-end}
+@media (max-width:345px){.hfold>.top .topbtns{flex-basis:100%}.hfold>.top .topbtns>.icon-btn{flex:1 1 0;width:auto!important;min-width:0!important}}
+@media (max-width:345px){.week .wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.week .wk .wd small{font-size:10px;white-space:nowrap}.wk .wd .ring{width:30px;height:30px}.wk .wd .ring b{width:23px;height:23px}}
+
 </style>
 </head>
 <body data-mode="teen">
@@ -16144,7 +16151,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 238;
+const APP_BUILD = 239;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
