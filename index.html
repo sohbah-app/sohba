@@ -16212,7 +16212,7 @@ try {
    الرصد: عدّاد ثواني حيّ لأي صوت يعمل، وسجل بكل ما حدث (ويب + المشغّل الأصلي)،
    وتقرير يُنسخ ويُرسل. الهدف: أن تقول «عند الثانية 30 حصل كذا» فأعرف أي ملف وأي سبب.
    ====================================================================== */
-const APP_BUILD = 241;
+const APP_BUILD = 242;
 const fmtS = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 const fmtHMS = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
@@ -16287,7 +16287,7 @@ async function audioBusy() { try { if (nvPW()) await nvPoll(); } catch (e) { /* 
 
 /* ---------- الشريط العائم: عدّاد الثواني + زر الإيقاف ---------- */
 /* تحديث 129: صوت الإذاعة والتلاوات له شريط تحكّمه الخاص (#rdmini)، فلا يظهر له الشريط الأحمر. باقي الأصوات (أذان، نغمة، نشيد، تذكير) كما هي */
-const rdOwn = (el) => { try { return !!((typeof RD !== 'undefined' && RD.kind && RD.au === el) || (typeof TL !== 'undefined' && TL.el === el)); } catch (e) { return false; } }; /* تلاوة المصحف لها شريطها */
+const rdOwn = (el) => { try { return !!((typeof RD !== 'undefined' && RD.kind && (RD.au === el || (el.__np && RD.au === el.__np))) || (typeof TL !== 'undefined' && TL.el === el)); } catch (e) { return false; } }; /* تلاوة المصحف لها شريطها */
 function webPlayingBar() { let best = null; AUD.forEach((el) => { if (!rdOwn(el) && (!el.paused || el._hold) && !el.ended && el.__t0 && (!best || el.__t0 < best.__t0)) best = el; }); return best; }
 function soundNowBar() {
   try { if (activeSeq) return true; } catch (e) { /* تجاهل */ }
@@ -16329,7 +16329,7 @@ function pvKey(f) {
   return b;
 }
 function pvKeyOf(el) {
-  try { if (el === RD.au) return RD.kind === 'nsh' ? pvKey(el.src) : 'rd_' + RD.kind; } catch (e) { /* قبل التهيئة */ }
+  try { if (el === RD.au || (el && el.__np && el.__np === RD.au)) return RD.kind === 'nsh' ? pvKey(el.src) : 'rd_' + RD.kind; } catch (e) { /* قبل التهيئة */ }
   try { if (el === TL.el) return 'talim'; } catch (e) { /* قبل التهيئة */ }
   const s = String((el && (el.currentSrc || el.src)) || '');
   if (/^data:/.test(s)) return 'clip';
@@ -17241,13 +17241,103 @@ function radioPause(why) {
     }
   }, 3000);
 }
+/* ---------- 242: على أندرويد صوت الإذاعة والتلاوات يخرج من مشغّل أندرويد نفسه (داخل خدمة الخلفية) فلا يتوقف بقفل الشاشة ----------
+   هذا الكائن يتصرّف مثل عنصر الصوت في الصفحة حتى لا يتغيّر باقي الكود. أي فشل في مشغّل أندرويد قبل خروج الصوت = نرجع لمشغّل الصفحة كما كان. */
+const npPW = () => { try { const p = nvPW(); return p && typeof p.npPlay === 'function' ? p : null; } catch (e) { return null; } };
+const rdRemote = (u) => /^https?:\/\//i.test(u) && !/^https?:\/\/(localhost|127\.|\[::1\])/i.test(u);
+let npSeq = 0, npCur = null, npHooked = false;
+class NvAudio {
+  constructor(p, live) {
+    this.p = p; this.live = live; this.web = null; this.id = 0; this._src = ''; this._loaded = ''; this._paused = true; this._ended = false;
+    this._dur = NaN; this._t = 0; this._vol = 1; this._err = null; this._l = {}; this._tm = 0; this._wait = 0; this._heard = false; this.preload = 'none';
+    this.networkState = 2; this.readyState = 0;
+    if (!npHooked) { npHooked = true; try { const r = p.addListener('np', (e) => { const a = npCur; if (a && e && e.id === a.id) a._native(e); }); if (r && r.catch) r.catch(() => {}); } catch (x) { /* تجاهل */ } }
+  }
+  addEventListener(n, f, o) { (this._l[n] = this._l[n] || []).push({ f, once: !!(o && o.once) }); }
+  _emit(n) { const l = this._l[n]; if (!l) return; l.slice().forEach((x) => { if (x.once) l.splice(l.indexOf(x), 1); try { x.f.call(this); } catch (e) { /* تجاهل */ } }); }
+  _later(n) { setTimeout(() => this._emit(n), 0); }
+  get src() { return this._src; }
+  set src(v) { this._src = v; this._t = 0; this._ended = false; if (this.web) this.web.src = v; }
+  get currentSrc() { return this._src; }
+  get paused() { return this.web ? this.web.paused : this._paused; }
+  get ended() { return this.web ? this.web.ended : this._ended; }
+  get duration() { return this.web ? this.web.duration : this._dur; }
+  get error() { return this.web ? this.web.error : this._err; }
+  get currentTime() { return this.web ? this.web.currentTime : this._t; }
+  set currentTime(v) { if (this.web) { this.web.currentTime = v; return; } this._t = +v || 0; if (this.id) this._ctl('seek', { pos: Math.round(this._t * 1000) }); }
+  get volume() { return this._vol; }
+  set volume(v) { this._vol = v; if (this.web) this.web.volume = v; else if (this.id) this._ctl('vol', { volume: v }); }
+  _ctl(cmd, x) { try { const r = this.p.npCtl(Object.assign({ id: this.id, cmd }, x || {})); if (r && r.catch) r.catch(() => {}); } catch (e) { /* تجاهل */ } }
+  _on_() { this.__t0 = this.__t0 || Date.now(); this.__s0 = this._t; try { AUD.add(this); } catch (e) { /* تجاهل */ } }
+  _off_() { this.__t0 = 0; try { AUD.delete(this); } catch (e) { /* تجاهل */ } clearInterval(this._tm); this._tm = 0; }
+  _poll() {
+    if (this._tm || this.live) return;
+    this._tm = setInterval(() => { if (npCur !== this || this.web) { clearInterval(this._tm); this._tm = 0; return; }
+      try { const id = this.id; this.p.npStat({ id }).then((r) => { if (r && id === this.id && r.pos >= 0) this._t = r.pos / 1000; }).catch(() => {}); } catch (e) { /* تجاهل */ } }, 1000);
+  }
+  play() {
+    if (this.web) return this.web.play();
+    if (!rdRemote(this._src)) return this._toWeb();
+    this._paused = false; this._ended = false;
+    try { pvApply(this); } catch (e) { /* تجاهل */ }
+    if (this.id && this._loaded === this._src) { this._ctl('play'); this._on_(); this._poll(); this._later('play'); return Promise.resolve(); }
+    const id = this.id = ++npSeq; this._loaded = this._src; npCur = this; this._dur = NaN; this._err = null; this._heard = false; this.readyState = 0;
+    clearInterval(this._tm); this._tm = 0; clearTimeout(this._wait);
+    this._wait = setTimeout(() => { if (this.id === id && !this._heard && !this._paused) this._toWeb(); }, 9000);
+    try { const r = this.p.npPlay({ id, url: this._src, start: Math.round(this._t * 1000), volume: this._vol, live: this.live }); if (r && r.catch) r.catch(() => { if (this.id === id) this._toWeb(); }); } catch (e) { return this._toWeb(); }
+    this._later('play');
+    return Promise.resolve();
+  }
+  pause() {
+    clearTimeout(this._wait);
+    if (this.web) { this.web.pause(); return; }
+    if (this._paused) return;
+    this._paused = true; this._off_(); if (this.id) this._ctl('pause'); this._later('pause');
+  }
+  removeAttribute(n) { if (n === 'src') this._src = ''; }
+  load() {
+    if (this._src) { if (this.web) this.web.load(); return; }
+    clearTimeout(this._wait); this._off_();
+    if (this.web) { try { this.web.removeAttribute('src'); this.web.load(); } catch (e) { /* تجاهل */ } }
+    else if (this.id) this._ctl('stop');
+    this._paused = true; this._loaded = '';
+  }
+  _native(e) {
+    if (this.web) return;
+    if (e.ev === 'meta') { this._dur = !this.live && e.dur > 0 ? e.dur / 1000 : Infinity; this.readyState = 4; this._emit('loadedmetadata'); }
+    else if (e.ev === 'playing') { this._heard = true; clearTimeout(this._wait); this._paused = false; this._on_(); this._poll(); this._emit('playing'); }
+    else if (e.ev === 'pause') { this._paused = true; this._off_(); this._emit('pause'); }
+    else if (e.ev === 'play') { this._paused = false; this._on_(); this._poll(); this._emit('play'); }
+    else if (e.ev === 'ended') { this._paused = true; this._ended = true; this._off_(); this._emit('ended'); }
+    else if (e.ev === 'error') {
+      if (!this._heard) { this._toWeb(); return; }
+      this._paused = true; this._off_(); this._err = { code: 2, message: 'native ' + (e.code || 0) }; this._loaded = ''; this._emit('error');
+    }
+  }
+  _toWeb() {
+    if (this.web || !this._src) return Promise.resolve();
+    clearTimeout(this._wait); this._off_(); if (this.id) this._ctl('stop'); if (npCur === this) npCur = null;
+    try { evlog('radio', 'مشغّل أندرويد لم يبدأ: رجعنا لمشغّل الصفحة'); } catch (e) { /* تجاهل */ }
+    const w = new Audio(); w.preload = 'none'; w.__np = this; w.src = this._src; this.web = w;
+    ['loadedmetadata', 'playing', 'play', 'pause', 'ended', 'error'].forEach((n) => w.addEventListener(n, () => this._emit(n)));
+    if (this._t > 1) w.addEventListener('loadedmetadata', () => { try { w.currentTime = this._t; } catch (e) { /* تجاهل */ } }, { once: true });
+    const pr = w.play(); if (pr && pr.catch) pr.catch(() => {}); return pr || Promise.resolve();
+  }
+}
+function rdMk(url, live) {
+  const p = npPW();
+  const au = p && rdRemote(url) ? new NvAudio(p, live) : new Audio();
+  au.preload = 'none'; au.src = url; return au;
+}
+/* لو الصفحة اتحمّلت من جديد والمشغّل لسه شغال من قبلها نوقفه */
+setTimeout(() => { try { const p = npPW(); if (p && !npCur) { const r = p.npCtl({ id: 0, cmd: 'stop' }); if (r && r.catch) r.catch(() => {}); } } catch (e) { /* تجاهل */ } }, 1500);
 function rdStart(kind, name, url, list, li, rec, pos, left, tried) {
   tried = tried || 0;
   try { stopAudio(); } catch (e) { /* تجاهل */ }
   try { if (TL.on) tlStop(true); } catch (e) { /* تجاهل */ }
   const keep = RD.sleepT, keepAt = RD.sleepAt; RD.sleepT = 0; rdQaHold = true; radioStop(); rdQaHold = false; RD.sleepT = keep; RD.sleepAt = keepAt;
   if (left > 0) { RD.sleepAt = now() + left; RD.sleepT = setTimeout(() => { RD.sleepT = 0; RD.sleepAt = 0; radioStop('مؤقت النوم'); renderApp(); }, left); }
-  const au = new Audio(); au.preload = 'none'; au.src = url; RD.au = au; RD.kind = kind; RD.name = name; RD.list = list || []; RD.li = li || 0; RD.rec = rec || '';
+  const au = rdMk(url, kind === 'radio'); RD.au = au; RD.kind = kind; RD.name = name; RD.list = list || []; RD.li = li || 0; RD.rec = rec || '';
   if (pos > 1) au.addEventListener('loadedmetadata', () => { try { au.currentTime = pos; } catch (e) { /* تجاهل */ } }, { once: true });
   au.addEventListener('pause', () => { if (RD.au === au) { if (RD.userPaused) qaOff(); try { renderApp(); } catch (e) { /* تجاهل */ } } }); au.addEventListener('play', () => { if (RD.au === au) { qaOn(RD.name); try { renderApp(); } catch (e) { /* تجاهل */ } } });
   au.addEventListener('ended', () => { if (RD.au === au && RD.kind === 'nsh' && typeof nslNext === 'function' && nslNext()) return; if (RD.au === au && RD.list.length && RD.li + 1 < RD.list.length) rdGo(RD.li + 1); else if (RD.au === au) { radioStop('انتهى'); renderApp(); } });
@@ -17266,7 +17356,7 @@ function rdStart(kind, name, url, list, li, rec, pos, left, tried) {
       const nx = tried + 1 < 4 ? nextLive() : '';
       if (nx) { rdStart('radio', name, nx, [], 0, '', 0, 0, tried + 1); return; }
       toast('الإذاعة لا ترد الآن. جرّب إذاعة أخرى.'); radioStop('لا ترد'); renderApp();
-    }, 12000);
+    }, au instanceof NvAudio ? 18000 : 12000);
   }
   au.addEventListener('error', () => {
     if (RD.au !== au) return; clearTimeout(au._wd);
